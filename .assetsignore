@@ -4,5 +4,6 @@
 .DS_Store
 .wrangler
 node_modules
+README.md
 wrangler.jsonc
 wrangler.toml
