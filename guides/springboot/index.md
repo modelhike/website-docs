@@ -4,23 +4,23 @@ Generate the GraphQL version of the HelpDesk Support service. Use the same model
 
 ## Prerequisites
 
-[Build the ModelHike CLI](/quickstart/index.md#get-the-repository-and-build-modelhike). Install JDK 17 and have `mongod` available locally. The build needs access to the Gradle distribution and dependency repositories.
+[Install the ModelHike CLI](/quickstart/index.md#install-the-cli), then follow [Get the example model](/quickstart/index.md#get-the-example-model) to download `helpdesk.modelhike`. Install JDK 17 and have `mongod` available locally. The generated application build needs access to the Gradle distribution and dependency repositories.
 
 ## Preview the Java project
 
-Run from the repository root:
+Run from the directory containing `helpdesk.modelhike`:
 
 ```sh
-bin/modelhike dry-run --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike dry-run --input helpdesk.modelhike \
   --container HelpDesk --blueprint api-springboot-monorepo
 ```
 
-The preview lists **37 files**, including the Gradle wrapper and the Support GraphQL schema.
+The preview lists the files for the Support GraphQL service, including the Gradle wrapper and schema.
 
 ## Generate and inspect the schema
 
 ```sh
-bin/modelhike generate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike generate --input helpdesk.modelhike \
   --container HelpDesk --blueprint api-springboot-monorepo --output out/helpdesk-spring
 
 cd out/helpdesk-spring/HelpDesk

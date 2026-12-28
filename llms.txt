@@ -10,20 +10,20 @@
 
 - [Core concepts](/concepts/index.md): Understand models, validation, blueprints, and bounded verification before you write your first model.
 - [Write your first model](/guides/model/index.md): Start with a blank file, define entities and relationships, and generate your first code.
-- [Try the model lab](/model-lab/index.md): Edit HelpDesk, run the actual ModelHike engine, and inspect diagnostics and verification evidence in your browser.
-- [Complete HelpDesk example](/guides/helpdesk-example/index.md): Copy one model, run the generated REST API, and verify the same model in the playground.
-- [Open HelpDesk in the playground](/playground/index.md): Load the HelpDesk model and explore its behavior in the offline browser playground.
+- [Live Lab](/lab/index.md): Edit HelpDesk, run the actual ModelHike engine in your browser, and inspect diagnostics and verification evidence.
+- [Complete HelpDesk example](/guides/helpdesk-example/index.md): Copy one model, run the generated REST API, and verify the same model in Live Lab.
+- [Run the CLI playground locally](/playground/index.md): Use the installed CLI to serve the separate offline WASM playground on localhost.
 - [FAQ](/faq/index.md): Short answers about ModelHike, blueprints, verification, AI agents, and supported platforms.
 - [Windows setup](/windows/index.md): Set up Blood and the ModelHike workspace on Windows.
 
 ## Learn modeling
 
 - [Add behavior to your model](/guides/model-behavior/index.md): Write a ticket lifecycle, test a business rule, and guard transitions.
-- [Verify the HelpDesk lifecycle](/guides/verify/index.md): Use the playground to explore the ticket lifecycle and read the verification result.
+- [Verify the HelpDesk lifecycle](/guides/verify/index.md): Use Live Lab to explore the ticket lifecycle and read the verification result.
 
 ## Guides
 
-- [Quickstart](/quickstart/index.md): Build the ModelHike CLI and turn the HelpDesk model into a running React scaffold.
+- [Quickstart](/quickstart/index.md): Install the ModelHike CLI and turn the HelpDesk model into a running React scaffold.
 - [Generate and inspect files](/guides/generate/index.md): Choose a blueprint, preview the output, and generate files when ready.
 - [Review model changes](/guides/review-model-changes/index.md): Find affected references, compare generated files, and set a validation gate in CI.
 - [Run the HelpDesk REST API](/guides/nestjs/index.md): Generate the HelpDesk NestJS service and send REST requests against local MongoDB.

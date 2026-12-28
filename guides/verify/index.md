@@ -4,21 +4,21 @@ Use the completed HelpDesk model to simulate a ticket, inspect a blocked action,
 
 ## Verify the completed model
 
-1. [Start the playground with HelpDesk](/playground/index.md#start-the-playground). Confirm the selected fixture ends in `helpdesk`.
-1. Choose **Model** to see the parse result, then switch to **Verify**.
-1. Run **Verify** with the button on the right. At the default bounds, the result shows **All 7 states exhaustively verified**, **12 transitions**, and **0 invariant violations**.
+1. Open [Live Lab](/lab/index.md). The HelpDesk scenario is loaded in **Model source**.
+1. Click **Run**, then open **Verification** in the Analysis pane.
+1. At the default bounds, the result shows **All 7 states exhaustively verified**, **12 transitions**, and **0 invariant violations**.
 
 The state graph shows the ticket lifecycle from `OPEN` through `IN_PROGRESS` to `RESOLVED`. The state count also reflects the input values explored for urgency.
 
 ## Simulate a ticket
 
-1. Choose **Simulate**. The initial ticket state is `OPEN`.
+1. In the Analysis pane, choose **Simulate**. The initial ticket state is `OPEN`.
 1. Open **Custom / forbidden action**, enter trigger `resolve` and role `agent`, and click **Fire**. The timeline shows a rejection because a ticket can only be resolved from `IN_PROGRESS`. The ticket stays `OPEN`.
 1. Under **Next actions**, click **start** as `agent`, then click **resolve** as `agent`. The live state reaches `RESOLVED`.
 
 ## See what a cutoff looks like
 
-Switch back to **Verify**, open **Bounds and options**, and set **Max states** to `2`. Click **Apply**. The result changes to **Bounded cutoff at 4 states**. The explorer finishes expanding the current state's transitions before stopping, so the reported count can exceed the threshold. Reopen **Bounds and options** and click **Reset** to restore the default exploration bounds.
+Set **Max states** to `2` next to the **Run** button, then click **Run** again. The result changes to **Exploration cut off**. The explorer finishes expanding the current state's transitions before stopping, so the reported count can exceed the threshold. Restore **Max states** to `128` and run again to restore the default exploration bounds.
 
 **Read the verdict in context**
 

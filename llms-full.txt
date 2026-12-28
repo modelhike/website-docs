@@ -18,7 +18,7 @@ Describe entities, APIs, flows, and rules in plain text. Generate React, NestJS,
 
 1. [Verify ticket behavior](/guides/verify/index.md)
 
-   Open the same model in the playground and see which actions move a ticket through its lifecycle.
+   Open Live Lab and see which actions move a ticket through its lifecycle.
 
 ```modelhike
 ===
@@ -45,7 +45,7 @@ export interface Requester {
 
 ## Evaluate a change
 
-[Run the model lab](/model-lab/index.md)
+[Open Live Lab](/lab/index.md)
 
 Edit HelpDesk, reproduce a diagnostic or invariant violation, and inspect the engine's evidence.
 
@@ -61,7 +61,7 @@ Understand models, validation, blueprints, and bounded verification before you s
 
 [Quickstart](/quickstart/index.md)
 
-Build the CLI and generate the HelpDesk React scaffold with Vite.
+Install the CLI and generate the HelpDesk React scaffold with Vite.
 
 [Choose a blueprint](/blueprints/index.md)
 
@@ -95,9 +95,9 @@ Define containers, modules, entities, fields, and relationships in a `.modelhike
 
 Select a blueprint and generate a React, NestJS, or Spring Boot scaffold.
 
-[Verify behavior](/model-lab/index.md)
+[Verify behavior](/lab/index.md)
 
-Explore reachable states, counterexamples, and diagnostics in the browser model lab.
+Explore reachable states, counterexamples, and diagnostics in Live Lab.
 
 [Look up syntax](/reference/dsl/index.md)
 
@@ -127,13 +127,13 @@ See [Choose a blueprint](/blueprints/index.md) and the [blueprint catalog](/blue
 
 ## Verify bounded behavior
 
-Flows, guards, field constraints, and supported rules lower into a canonical semantic IR. The explorer checks reachable states within configured bounds and reports counterexamples when an invariant is violated. The [model lab](/model-lab/index.md) runs the same WebAssembly engine locally in your browser; the [verification reference](/reference/verification/index.md) describes what each evidence level covers.
+Flows, guards, field constraints, and supported rules lower into a canonical semantic IR. The explorer checks reachable states within configured bounds and reports counterexamples when an invariant is violated. [Live Lab](/lab/index.md) runs the same WebAssembly engine in your browser; the [verification reference](/reference/verification/index.md) describes what each evidence level covers.
 
 ## Where to go next
 
 1. Follow [Write your first model](/guides/model/index.md) to build HelpDesk.
 1. Run the [complete HelpDesk example](/guides/helpdesk-example/index.md) for a REST API.
-1. Try [the model lab](/model-lab/index.md) to see a counterexample and fix it.
+1. Try [Live Lab](/lab/index.md) to see a counterexample and fix it.
 1. Review [FAQ](/faq/index.md) questions or look up a command in the [CLI reference](/reference/cli/index.md).
 
 ---
@@ -148,7 +148,7 @@ Start with a blank file and model a small help desk. You'll define a requester, 
 
 If you'd like to run the finished version first, open the [complete HelpDesk example](/guides/helpdesk-example/index.md).
 
-You can read the model and its output before installing anything. To run the commands, [build the CLI](/quickstart/index.md#get-the-repository-and-build-modelhike) and work from the repository root.
+You can read the model and its output before installing anything. To run the commands, [install the CLI](/quickstart/index.md#install-the-cli).
 
 ## Start with one entity
 
@@ -190,8 +190,8 @@ Read it from the outside in:
 Validate the file and generate the frontend:
 
 ```sh
-bin/modelhike validate --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike generate --input out/learn-modeling/helpdesk.modelhike \
+modelhike validate --input out/learn-modeling/helpdesk.modelhike
+modelhike generate --input out/learn-modeling/helpdesk.modelhike \
   --container HelpDesk --output out/learn-modeling/frontend
 ```
 
@@ -223,9 +223,9 @@ Ticket
 Read `Reference@Requester` as “this field refers to a requester.” The name after `@` must resolve to a type in the model. Use `Int` here because urgency is a whole number.
 
 ```sh
-bin/modelhike validate --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike generate --input out/learn-modeling/helpdesk.modelhike \
+modelhike validate --input out/learn-modeling/helpdesk.modelhike
+modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
+modelhike generate --input out/learn-modeling/helpdesk.modelhike \
   --container HelpDesk --output out/learn-modeling/frontend
 ```
 
@@ -255,8 +255,8 @@ Support staff need to create tickets and read them back. Append this block immed
 The opening line begins an attached API section. The `@ apis::` line lists the operations. The final `#` closes the section.
 
 ```sh
-bin/modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike generate --input out/learn-modeling/helpdesk.modelhike \
+modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
+modelhike generate --input out/learn-modeling/helpdesk.modelhike \
   --container HelpDesk --blueprint api-nestjs-monorepo \
   --output out/learn-modeling/rest
 ```
@@ -276,7 +276,7 @@ The second command selects the NestJS blueprint for this run. Open `out/learn-mo
 Temporarily change `Reference@Requester` to `Reference@Requesterr`. Run validation again.
 
 ```sh
-bin/modelhike validate --input out/learn-modeling/helpdesk.modelhike
+modelhike validate --input out/learn-modeling/helpdesk.modelhike
 ```
 
 Expect `W301`. It names the unknown type, the `requester` property on `Ticket`, and the source location. Restore `Reference@Requester` and rerun validation. You should see `Valid: yes`.
@@ -296,11 +296,11 @@ You're done when inspect shows `category: Ref@Category [yes]` and the React prev
 
 ---
 
-# Try the model lab
+# Live Lab
 
-URL: /model-lab/
+URL: /lab/
 
-Edit the [HelpDesk source](/examples/helpdesk.modelhike) and run it in the [browser model lab](/model-lab/). Choose a preset or edit the model, then select **Run** to see the evidence.
+Edit the [HelpDesk source](/examples/helpdesk.modelhike) and run it in [Live Lab](/lab/). Choose a preset or edit the model, then select **Run** to see the evidence.
 
 ---
 
@@ -310,11 +310,17 @@ URL: /guides/helpdesk-example/
 
 # Run the complete HelpDesk example
 
-Start with a single complete model, generate a NestJS service, and create and retrieve a ticket linked to a real requester. [Try the model lab](/model-lab/index.md) to run the same model’s lifecycle and urgency checks directly in your browser.
+Start with a single complete model, generate a NestJS service, and create and retrieve a ticket linked to a real requester. [Try Live Lab](/lab/index.md) to run the same model’s lifecycle and urgency checks directly in your browser.
 
 ## Copy the complete model
 
-The repository includes the [complete model](/examples/helpdesk.modelhike) at `web/website-docs-markdoc/public/examples/helpdesk.modelhike`. The commands below use that file directly. Copy the whole block if you'd like an editable version for your own project.
+Download the [complete model](/examples/helpdesk.modelhike) into your project directory:
+
+```sh
+curl -fsSL https://docs.modelhike.com/examples/helpdesk.modelhike -o helpdesk.modelhike
+```
+
+The block below shows the same model if you want to inspect or edit it.
 
 ```modelhike
 ===
@@ -353,11 +359,11 @@ state RESOLVED
 
 ## Generate and build the API
 
-On Windows, start with [Windows setup](/windows/index.md). [Build the ModelHike CLI](/quickstart/index.md#get-the-repository-and-build-modelhike) and make sure [Bun 1.5 or later](https://bun.sh/docs/installation) and MongoDB are available. Run from the repository root:
+On Windows, start with [Windows setup](/windows/index.md). Install the CLI using the [quickstart instructions](/quickstart/index.md#install-the-cli), then make sure [Bun 1.5 or later](https://bun.sh/docs/installation) and MongoDB are available. Run from the directory containing `helpdesk.modelhike`:
 
 ```sh
-bin/modelhike validate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike
-bin/modelhike generate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike validate --input helpdesk.modelhike
+modelhike generate --input helpdesk.modelhike \
   --container HelpDesk --blueprint api-nestjs-monorepo \
   --output out/helpdesk-api
 cd out/helpdesk-api/HelpDesk
@@ -365,7 +371,7 @@ bun install
 bun --bun run build
 ```
 
-Validation should report `Valid: yes`. The explicit blueprint flag selects NestJS for this run. The source model's default `web-react-app` target still works for generating the frontend types. The NestJS run writes **52 files**, including request examples in `apps/support/src/ticket/requests.http`.
+Validation should report `Valid: yes`. The explicit blueprint flag selects NestJS for this run. The source model's default `web-react-app` target still works for generating the frontend types. The generated project includes request examples in `apps/support/src/ticket/requests.http`.
 
 ## Start MongoDB and the Support service
 
@@ -436,30 +442,29 @@ The response contains the stored ticket. Stop the API and MongoDB with Ctrl-C wh
 
 ## Verify the lifecycle in the same model
 
-Run the [playground command for HelpDesk](/playground/index.md#start-the-playground). The same file loads automatically. Click **Verify**. With the default bounds, the three lifecycle states are reachable and the guards block negative urgency inputs. Switch to **Simulate** to step from `OPEN` to `RESOLVED` as an agent.
+Open [Live Lab](/lab/index.md) to verify the same model in your browser. Click **Run**, then inspect **Verification**. With the default bounds, the three lifecycle states are reachable and the guards block negative urgency inputs. Switch to **Simulate** to step from `OPEN` to `RESOLVED` as an agent.
 
-Use the REST service for persistence and the playground for lifecycle verification. The three generated ticket endpoints handle create, list, and get-by-ID.
+Use the REST service for persistence and Live Lab for lifecycle verification. The three generated ticket endpoints handle create, list, and get-by-ID. For the separate local CLI-served WASM playground, see [Run the CLI playground locally](/playground/index.md).
 
 ---
 
-# Open HelpDesk in the playground
+# Run the CLI playground locally
 
 URL: /playground/
 
-# Open HelpDesk in the playground
+# Run the CLI playground locally
 
-Use the same [HelpDesk model](/examples/helpdesk.modelhike) as the generation guides. The offline playground starts with the ticket lifecycle loaded.
+The CLI can serve a separate offline WASM playground on localhost. This is a manual local workflow; the browser-based Live Lab is available directly in the [documentation site](/lab/index.md).
 
 ## Start the playground
 
-After [building the CLI](/quickstart/index.md#get-the-repository-and-build-modelhike), run this from the repository root:
+Install the CLI using the [Quickstart](/quickstart/index.md#install-the-cli), then download the [HelpDesk model](/examples/helpdesk.modelhike) as `helpdesk.modelhike` by following [Get the example model](/quickstart/index.md#get-the-example-model). Run this from the directory containing the file:
 
 ```sh
-bin/modelhike wasm-playground --no-open \
-  --input web/website-docs-markdoc/public/examples/helpdesk.modelhike
+modelhike wasm-playground --no-open --input helpdesk.modelhike
 ```
 
-Open <http://127.0.0.1:4801>. The fixture menu should select `web/website-docs-markdoc/public/examples/helpdesk`. The editor begins with the `HelpDesk` container, and the state graph includes `OPEN`, `IN_PROGRESS`, and `RESOLVED`. Open **Spec & Code → Generated files** to browse the React, NestJS, or Spring Boot output; click a file to fetch its content.
+Open <http://127.0.0.1:4801>. The fixture menu should select `helpdesk`. The editor begins with the `HelpDesk` container, and the state graph includes `OPEN`, `IN_PROGRESS`, and `RESOLVED`. Open **Spec & Code → Generated files** to browse the React, NestJS, or Spring Boot output; click a file to fetch its content.
 
 **An older playground session is already running**
 
@@ -467,9 +472,9 @@ Stop that command with Ctrl-C, start the command above, and refresh the browser.
 
 ## Load your own HelpDesk edits
 
-To test the file you wrote, pass its path to the same command. For the modeling tutorial, use `--input out/learn-modeling/helpdesk.modelhike`. You can also paste your edits into **Model source** and run verification in the browser.
+Pass the model's path to the same command. For the modeling tutorial, use `--input out/learn-modeling/helpdesk.modelhike`. The local playground editor can also accept pasted edits for verification and simulation.
 
-[Verify the HelpDesk lifecycle](/guides/verify/index.md) · [Playground command reference](/reference/cli/index.md#wasm-playground)
+[Verify the HelpDesk lifecycle in Live Lab](/guides/verify/index.md) · [CLI playground command reference](/reference/cli/index.md#wasm-playground)
 
 ---
 
@@ -487,15 +492,19 @@ ModelHike is a deterministic model-driven code-generation toolchain. You describ
 
 ## Do I need Blood to use ModelHike?
 
-Yes for building the CLI and the generated examples in this documentation. The [quickstart](/quickstart/index.md) pins Blood **0.0.25** and Clang 16 or newer. Windows users should follow the [Windows setup guide](/windows/index.md).
+For Homebrew installation, Blood **0.0.25** is used to build the CLI; the installed executable does not need Blood at runtime. Source builds also need Blood, Clang 16 or newer, and `just`. See [Quickstart](/quickstart/index.md) for installation and supported platforms.
+
+## How do I install ModelHike?
+
+The recommended path is Homebrew: install Blood **0.0.25**, then run `brew install modelhike/tap/modelhike`. Follow the [Quickstart](/quickstart/index.md#install-the-cli) for setup details. Windows users can install through Homebrew on Linux inside [WSL](/windows/index.md).
 
 ## What is a blueprint?
 
-A blueprint is a folder of templates and scripts that controls what ModelHike generates for a container. The official blueprints target React, NestJS, and Spring Boot; see [Choose a blueprint](/blueprints/index.md) and [Author a blueprint](/blueprints/authoring/index.md).
+A blueprint is a folder of templates and scripts that controls what ModelHike generates for a container. The three public project blueprints are React frontend, NestJS API, and Spring Boot API. Live Lab's WASM runtime embeds additional internal targets that are not standalone project blueprints; see [Choose a blueprint](/blueprints/index.md) and [Author a blueprint](/blueprints/authoring/index.md).
 
 ## What does verification cover?
 
-Verification lowers supported entities, flows, rules, and constraints into a semantic IR and explores reachable behavior within explicit bounds. It reports violations and counterexamples for the supported fragment; constructs outside that fragment are listed as opaque or unsupported. See the [verification reference](/reference/verification/index.md) and [model lab](/model-lab/index.md) for the evidence shown in the browser.
+Verification lowers supported entities, flows, rules, and constraints into a semantic IR and explores reachable behavior within explicit bounds. It reports violations and counterexamples for the supported fragment; constructs outside that fragment are listed as opaque or unsupported. See the [verification reference](/reference/verification/index.md) and [Live Lab](/lab/index.md) for the evidence shown in the browser.
 
 ## How does ModelHike work with AI agents?
 
@@ -507,7 +516,7 @@ Yes. Put a folder with a `main.ss` entry point and templates in a local blueprin
 
 ## Does ModelHike run on Windows?
 
-The documented path is WSL; see [Windows setup](/windows/index.md). Blood also ships an experimental native Windows compiler, but the native ModelHike workspace build is unverified.
+The documented path is WSL with Homebrew on Linux; see [Windows setup](/windows/index.md). The CLI is not supported as a native Windows installation.
 
 ## Where is the CLI reference?
 
@@ -521,7 +530,7 @@ URL: /windows/
 
 # Windows setup
 
-Use Windows Subsystem for Linux (WSL) to build ModelHike and run the HelpDesk examples. The workspace build uses `just` and the Blood devtools workspace overlay through a POSIX shell.
+Use Windows Subsystem for Linux (WSL) to install ModelHike through Homebrew on Linux and run the HelpDesk examples. Native Windows CLI installation is not supported.
 
 ## Install WSL
 
@@ -533,25 +542,32 @@ wsl --install
 
 Restart Windows, open Ubuntu, and create your Linux user when prompted. See [Microsoft’s WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install) for other distributions and installation troubleshooting.
 
-## Set up the toolchain in WSL
+## Install ModelHike in WSL
 
-1. Install Git, Clang 16 or newer, and `just` 1.58.0 in your Linux distribution.
-1. Download the Linux archive matching your WSL architecture from the [Blood 0.0.25 release](https://github.com/anomalyco/blood/releases/tag/v0.0.25). Add the directory containing the extracted `blood` binary to your Linux `PATH`.
-1. If you plan to run the HelpDesk frontend or API, install [Bun 1.5 or later](https://bun.sh/docs/installation) inside WSL as well.
+1. Install Homebrew on Linux in your WSL distribution. Follow the [official instructions](https://docs.brew.sh/Homebrew-on-Linux) and install the listed Linux prerequisites.
 
-In your WSL shell, check that the build tools are available:
+1. Install Blood **0.0.25** with the [official installer](https://github.com/anomalyco/blood/releases/tag/v0.0.25):
+
+   ```sh
+   curl -fsSLO https://raw.githubusercontent.com/anomalyco/blood/v0.0.25/tools/install/install.sh
+   sh install.sh --version 0.0.25
+   export PATH="$HOME/.blood/bin:$PATH"
+   blood --version
+   ```
+
+1. Install ModelHike and initialize Homebrew in the current shell:
 
 ```sh
-git --version
-clang --version
-blood --version
+brew install modelhike/tap/modelhike
+eval "$(brew shellenv)"
+modelhike --help
 ```
 
-Confirm that Blood reports `0.0.25`, then follow [Get the repository and build ModelHike](/quickstart/index.md#get-the-repository-and-build-modelhike) in the same WSL shell.
+The Homebrew formula supports Linux x86-64 and arm64 and installs LLVM as a dependency. For running generated frontend or API examples, also install [Bun 1.5 or later](https://bun.sh/docs/installation) inside WSL. See the [Quickstart](/quickstart/index.md) for the HelpDesk model and CLI commands.
 
-## Native Blood on Windows
+## Build from source
 
-Blood 0.0.25 also ships an experimental native Windows x86-64 compiler. To try it, download the Windows ZIP from the [Blood release](https://github.com/anomalyco/blood/releases/tag/v0.0.25), extract it, and add the directory containing `blood.exe` to your Windows `PATH`. Open a new PowerShell window and run `blood --version`. The native ModelHike workspace build remains unverified.
+Contributors can follow [Build from source](/quickstart/index.md#build-from-source) inside WSL. The native Windows Blood compiler is experimental and is not a supported ModelHike installation path.
 
 ---
 
@@ -563,7 +579,7 @@ URL: /guides/model-behavior/
 
 Use the HelpDesk model from [Write your first model](/guides/model/index.md) to describe how a ticket moves through support. Then add a business rule, see a counterexample, and change the model so the invalid action is rejected.
 
-The [complete HelpDesk example](/guides/helpdesk-example/index.md) has the finished file in one block. Use the [model lab](/model-lab/index.md) to try the counterexample directly in these docs.
+The [complete HelpDesk example](/guides/helpdesk-example/index.md) has the finished file in one block. Use [Live Lab](/lab/index.md) to try the counterexample directly in these docs.
 
 ## Add a ticket lifecycle
 
@@ -586,8 +602,8 @@ state RESOLVED
 
 Before running it, predict whether an agent can resolve a ticket while it is still open.
 
-1. [Start the playground](/playground/index.md#start-the-playground). Choose **+ Blank model** from the fixture menu.
-1. Paste the entire HelpDesk file into **Model source**. Click the **Verify** run button. In the state graph, look for `OPEN → IN_PROGRESS → RESOLVED`.
+1. Open [Live Lab](/lab/index.md) and paste the entire HelpDesk file into **Model source**.
+1. Click **Run**, then open **Verification**. In the state graph, look for `OPEN → IN_PROGRESS → RESOLVED`.
 1. Switch to **Simulate**. From `OPEN`, the next action is **start**. Click it, then click **resolve**. The live state reaches `RESOLVED`. Use **Reset** to return to `OPEN`.
 
 The model allows `resolve` from `IN_PROGRESS`. To allow a direct path, you would need to declare a separate transition beginning at `OPEN`.
@@ -600,7 +616,7 @@ In the `Ticket` entity, replace the `urgency` field with this line:
 - urgency: Int { urgency >= 0 }
 ```
 
-The expression in braces is a **field constraint**. It says what must be true whenever the field has a value. Paste the updated file into the playground, switch to **Verify**, and run it again with the default bounds. Look for **Invariant violated in 1 step**. The witness shows that `start` can leave a ticket with `urgency=-1`.
+The expression in braces is a **field constraint**. It says what must be true whenever the field has a value. Paste the updated file into Live Lab, click **Run**, and inspect **Verification** again with the default bounds. Look for **Invariant violated in 1 step**. The witness shows that `start` can leave a ticket with `urgency=-1`.
 
 The field constraint describes what values are valid. A transition guard gives an action a condition it must meet before it can change the state.
 
@@ -613,7 +629,7 @@ Replace the two transition lines with these:
 \__ IN_PROGRESS -> RESOLVED : resolve {urgency >= 0} [agent]
 ```
 
-Paste the revised model and verify again with the same bounds. The playground should report **Verified** and **0 invariant violations**. Open **Transitions & rejected attempts** to see the negative input being blocked. The conditions appear on both transitions because the playground explores input values at each step.
+Paste the revised model into Live Lab and verify again with the same bounds. It should report **Verified** and **0 invariant violations**. Open **Transitions & rejected attempts** to see the negative input being blocked. The conditions appear on both transitions because the explorer checks input values at each step.
 
 **What the result covers**
 
@@ -637,21 +653,21 @@ Use the completed HelpDesk model to simulate a ticket, inspect a blocked action,
 
 ## Verify the completed model
 
-1. [Start the playground with HelpDesk](/playground/index.md#start-the-playground). Confirm the selected fixture ends in `helpdesk`.
-1. Choose **Model** to see the parse result, then switch to **Verify**.
-1. Run **Verify** with the button on the right. At the default bounds, the result shows **All 7 states exhaustively verified**, **12 transitions**, and **0 invariant violations**.
+1. Open [Live Lab](/lab/index.md). The HelpDesk scenario is loaded in **Model source**.
+1. Click **Run**, then open **Verification** in the Analysis pane.
+1. At the default bounds, the result shows **All 7 states exhaustively verified**, **12 transitions**, and **0 invariant violations**.
 
 The state graph shows the ticket lifecycle from `OPEN` through `IN_PROGRESS` to `RESOLVED`. The state count also reflects the input values explored for urgency.
 
 ## Simulate a ticket
 
-1. Choose **Simulate**. The initial ticket state is `OPEN`.
+1. In the Analysis pane, choose **Simulate**. The initial ticket state is `OPEN`.
 1. Open **Custom / forbidden action**, enter trigger `resolve` and role `agent`, and click **Fire**. The timeline shows a rejection because a ticket can only be resolved from `IN_PROGRESS`. The ticket stays `OPEN`.
 1. Under **Next actions**, click **start** as `agent`, then click **resolve** as `agent`. The live state reaches `RESOLVED`.
 
 ## See what a cutoff looks like
 
-Switch back to **Verify**, open **Bounds and options**, and set **Max states** to `2`. Click **Apply**. The result changes to **Bounded cutoff at 4 states**. The explorer finishes expanding the current state's transitions before stopping, so the reported count can exceed the threshold. Reopen **Bounds and options** and click **Reset** to restore the default exploration bounds.
+Set **Max states** to `2` next to the **Run** button, then click **Run** again. The result changes to **Exploration cut off**. The explorer finishes expanding the current state's transitions before stopping, so the reported count can exceed the threshold. Restore **Max states** to `128` and run again to restore the default exploration bounds.
 
 **Read the verdict in context**
 
@@ -667,35 +683,52 @@ URL: /quickstart/
 
 # Quickstart
 
-Build the ModelHike CLI, validate the [HelpDesk model](/examples/helpdesk.modelhike), and generate and run a React scaffold. HelpDesk defines requesters, tickets, and a ticket lifecycle. Its container selects the `web-react-app` blueprint.
+Install ModelHike with Homebrew, validate a model, and generate a React scaffold. HelpDesk defines requesters, tickets, and a ticket lifecycle. Its container selects the `web-react-app` blueprint.
 
-## Prerequisites
+Want to try it before installing? [Open Live Lab](/lab/index.md) to edit HelpDesk and run the browser-based WASM engine.
 
-- Blood **0.0.25** and Clang **16 or newer**. Get the build for your platform from the [pinned Blood release](https://github.com/anomalyco/blood/releases/tag/v0.0.25).
-- `just` **1.58.0** and a POSIX shell on macOS arm64, Linux x86-64-v3 or arm64, or Windows with WSL. If you’re on Windows, follow the [Windows setup guide](/windows/index.md) before starting Step 1.
-- [Bun 1.5 or later](https://bun.sh/docs/installation) for installing and running the generated frontend.
+## Install the CLI
 
-## Get the repository and build ModelHike
+### Requirements
 
-Run these commands from a directory where you keep your projects. If you already have a clone, enter it and start with `git submodule update`.
+- [Homebrew](https://brew.sh/). On Windows, use WSL and [install Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux).
+- Blood **0.0.25** is required while Homebrew builds the CLI. The installed `modelhike` executable is self-contained and does not need Blood at runtime.
+- [Bun 1.5 or later](https://bun.sh/docs/installation) is needed to install and run the generated React frontend.
+
+The formula supports macOS 15 or later on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux. Intel macOS and native Windows are not supported. For Windows, follow the [WSL setup guide](/windows/index.md).
+
+Install Blood 0.0.25 with its official installer:
 
 ```sh
-git clone https://github.com/modelhike/modelhike-monorepo.git
-cd modelhike-monorepo
-git submodule update --init --recursive
-
+curl -fsSLO https://raw.githubusercontent.com/anomalyco/blood/v0.0.25/tools/install/install.sh
+sh install.sh --version 0.0.25
+export PATH="$HOME/.blood/bin:$PATH"
 blood --version
-just workspace pkg fetch
-just build-cli
 ```
 
-You should see `blood 0.0.25` and `ok: built modelhike_cli.main`. Run the next steps from the repository root.
+Then install ModelHike and initialize Homebrew in this shell:
+
+```sh
+brew install modelhike/tap/modelhike
+eval "$(brew shellenv)"
+modelhike --help
+```
+
+If Blood 0.0.25 is missing, `brew install` stops and prints these installer instructions. If `modelhike` is not found, run `eval "$(brew shellenv)"` in the current shell. Add the relevant `export` and `eval` lines to your shell startup file if you want them in future terminals.
+
+### Get the example model
+
+Download the same HelpDesk model used in the guides:
+
+```sh
+curl -fsSL https://docs.modelhike.com/examples/helpdesk.modelhike -o helpdesk.modelhike
+```
 
 ## Validate the model and check readiness
 
 ```sh
-bin/modelhike validate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike
-bin/modelhike preflight --input web/website-docs-markdoc/public/examples/helpdesk.modelhike
+modelhike validate --input helpdesk.modelhike
+modelhike preflight --input helpdesk.modelhike
 ```
 
 Validation should report `Valid: yes` and zero diagnostics. Preflight should report `Ready: yes` and show `HelpDesk → web-react-app`.
@@ -703,12 +736,12 @@ Validation should report `Valid: yes` and zero diagnostics. Preflight should rep
 ## Preview and generate the files
 
 ```sh
-bin/modelhike dry-run --input web/website-docs-markdoc/public/examples/helpdesk.modelhike --container HelpDesk
-bin/modelhike generate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike dry-run --input helpdesk.modelhike --container HelpDesk
+modelhike generate --input helpdesk.modelhike \
   --container HelpDesk --output out/helpdesk-react
 ```
 
-The preview reports `Preview files: 12` and `Persisted: no`. Generation writes the 12 files under `out/helpdesk-react/HelpDesk/`, including `src/types/Requester.ts`, `src/types/Ticket.ts`, and `src/data/mockData.ts`.
+The preview reports `Preview files: 12` and `Persisted: no`. Generation writes the files under `out/helpdesk-react/HelpDesk/`, including the model-driven React types and mock data.
 
 ## Run the generated frontend
 
@@ -718,11 +751,11 @@ bun install
 bun --bun run dev
 ```
 
-Open the local URL Vite prints, typically <http://localhost:5173/>. The React blueprint gives the scaffold the default heading **Example App**. The HelpDesk domain types are in `src/types/Requester.ts` and `src/types/Ticket.ts`. Vite compiles the React entry point when the browser requests it.
+Open the local URL Vite prints, typically <http://localhost:5173/>. The React blueprint gives the scaffold the default heading **Example App**.
 
 **Opening the HTML file directly?**
 
-Open the address from Vite in your browser. The generated `index.html` loads `/src/main.tsx`, a TypeScript module that needs Vite.
+Open the address from Vite in your browser. The generated `index.html` loads a TypeScript module that needs Vite.
 
 ## Build the production bundle
 
@@ -735,9 +768,22 @@ bun --bun run preview
 
 A successful build writes `dist/index.html` and bundled assets. Open the preview URL printed by Vite, typically <http://localhost:4173/>.
 
+## Build from source
+
+Contributors can build the CLI from the monorepo. This path requires Blood **0.0.25**, Clang **16 or newer**, `just` **1.58.0**, Git, and a POSIX shell:
+
+```sh
+git clone https://github.com/modelhike/modelhike-monorepo.git
+cd modelhike-monorepo
+git submodule update --init --recursive
+just workspace pkg fetch
+just build-cli
+bin/modelhike --help
+```
+
 ## Read next
 
-[Write the HelpDesk model yourself](/guides/model/index.md), [run its REST API](/guides/helpdesk-example/index.md), or [verify the ticket lifecycle](/playground/index.md).
+[Write the HelpDesk model yourself](/guides/model/index.md), [run its REST API](/guides/helpdesk-example/index.md), or [verify its lifecycle in Live Lab](/guides/verify/index.md). To run the distinct CLI-served WASM playground manually, see [Run the CLI playground locally](/playground/index.md).
 
 ---
 
@@ -747,14 +793,14 @@ URL: /guides/generate/
 
 # Generate and inspect files
 
-Preview a container before writing its generated files. Run these examples from the repository root after [building the CLI](/quickstart/index.md#get-the-repository-and-build-modelhike).
+Preview a container before writing its generated files. Install the CLI with the [quickstart instructions](/quickstart/index.md#install-the-cli), then follow [Get the example model](/quickstart/index.md#get-the-example-model) to download `helpdesk.modelhike`.
 
 ## Check the input
 
 Give ModelHike a model file or a directory of model files. For directory input, it loads the models in deterministic order and picks up nearby `common.modelhike` and `main.tconfig` support files.
 
 ```sh
-bin/modelhike preflight --input web/website-docs-markdoc/public/examples/helpdesk.modelhike
+modelhike preflight --input helpdesk.modelhike
 ```
 
 Check that preflight reports `Ready: yes` and the intended blueprint appears next to your container. For input from stdin or details on support files, see [input resolution](/reference/cli/index.md#input-resolution).
@@ -762,7 +808,7 @@ Check that preflight reports `Ready: yes` and the intended blueprint appears nex
 ## Preview the output
 
 ```sh
-bin/modelhike dry-run --input web/website-docs-markdoc/public/examples/helpdesk.modelhike --container HelpDesk
+modelhike dry-run --input helpdesk.modelhike --container HelpDesk
 ```
 
 Add `--format json` for automation. The result includes `files`, `diagnostics`, and `persisted`.
@@ -770,7 +816,7 @@ Add `--format json` for automation. The result includes `files`, `diagnostics`, 
 ## Write the files
 
 ```sh
-bin/modelhike generate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike generate --input helpdesk.modelhike \
   --container HelpDesk --output out/helpdesk-react
 ```
 
@@ -786,13 +832,13 @@ URL: /guides/review-model-changes/
 
 Review a HelpDesk refactor the way you would review an API change. Use the model to find affected references, compare rendered files, and decide which evidence belongs in the pull request.
 
-Run the commands from the repository root after [building the CLI](/quickstart/index.md#get-the-repository-and-build-modelhike). The example renames `Requester` to `Reporter` in a separate copy.
+Install the CLI with the [quickstart instructions](/quickstart/index.md#install-the-cli), then follow [Get the example model](/quickstart/index.md#get-the-example-model) to save it as `helpdesk.modelhike`. The example renames `Requester` to `Reporter` in a separate copy.
 
 ## Check the impact before editing
 
 ```sh
-bin/modelhike what-depends-on Requester \
-  --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike what-depends-on Requester \
+  --input helpdesk.modelhike \
   --change rename --new-name Reporter --format json
 ```
 
@@ -802,15 +848,15 @@ Inspect `breakingChanges` for `Ticket.requester`. The report includes both the p
 
 ```sh
 mkdir -p out/helpdesk-review/revised
-sed 's/Requester/Reporter/g' web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+sed 's/Requester/Reporter/g' helpdesk.modelhike \
   > out/helpdesk-review/revised/helpdesk.modelhike
 
-bin/modelhike validate --input out/helpdesk-review/revised/helpdesk.modelhike
-bin/modelhike inspect Ticket --input out/helpdesk-review/revised/helpdesk.modelhike
+modelhike validate --input out/helpdesk-review/revised/helpdesk.modelhike
+modelhike inspect Ticket --input out/helpdesk-review/revised/helpdesk.modelhike
 
-bin/modelhike generate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike generate --input helpdesk.modelhike \
   --container HelpDesk --output out/helpdesk-review/before
-bin/modelhike generate --input out/helpdesk-review/revised/helpdesk.modelhike \
+modelhike generate --input out/helpdesk-review/revised/helpdesk.modelhike \
   --container HelpDesk --output out/helpdesk-review/after
 
 git diff --no-index -- out/helpdesk-review/before/HelpDesk out/helpdesk-review/after/HelpDesk
@@ -822,16 +868,19 @@ Review both the model change and the files it affects. Repeat the generation wit
 
 ## Run validation and preview in CI
 
-Use the repository's pinned Blood version and a fresh checkout. After building the CLI, run these commands as a CI step:
+Provision the CI runner with Homebrew and Blood 0.0.25, then install the released CLI with the [quickstart steps](/quickstart/index.md#install-the-cli). The runner needs network access to install ModelHike and download the model. Run these commands as a CI step:
 
 ```sh
 set -eu
-model=web/website-docs-markdoc/public/examples/helpdesk.modelhike
+brew install modelhike/tap/modelhike
+eval "$(brew shellenv)"
+curl -fsSL https://docs.modelhike.com/examples/helpdesk.modelhike -o helpdesk.modelhike
+model=helpdesk.modelhike
 mkdir -p out/helpdesk-ci
 
-bin/modelhike validate --input "$model" --format json \
+modelhike validate --input "$model" --format json \
   > out/helpdesk-ci/validation.json
-bin/modelhike dry-run --input "$model" --container HelpDesk --format json \
+modelhike dry-run --input "$model" --container HelpDesk --format json \
   > out/helpdesk-ci/preview.json
 ```
 
@@ -839,7 +888,7 @@ Run CI with the same blueprint and target used for review. Archive both JSON fil
 
 ## Review behavioral changes separately
 
-Open the [model lab](/model-lab/index.md), paste the revised model, and run the check with the same bounds as the baseline. For this rename, compare the reported lifecycle and any diagnostics. For a guard change, review the reachable states, blocked actions, and any counterexample. Keep the bounds with the report so a reviewer can reproduce it.
+Open [Live Lab](/lab/index.md), paste the revised model, and run the check with the same bounds as the baseline. For this rename, compare the reported lifecycle and any diagnostics. For a guard change, review the reachable states, blocked actions, and any counterexample. Keep the bounds with the report so a reviewer can reproduce it.
 
 Reviewers can use the model report to reason about lifecycle behavior. The [REST](/guides/helpdesk-example/index.md) and [GraphQL](/guides/springboot/index.md) walkthroughs show how to exercise the generated services separately.
 
@@ -851,7 +900,7 @@ URL: /guides/nestjs/
 
 # Run the HelpDesk REST API
 
-The [complete HelpDesk example](/guides/helpdesk-example/index.md) is the NestJS walkthrough. It takes the same model used in the React quickstart and the playground, generates the Support service, then stores and retrieves a ticket linked to its requester.
+The [complete HelpDesk example](/guides/helpdesk-example/index.md) is the NestJS walkthrough. It takes the same model used in the React quickstart and Live Lab, generates the Support service, then stores and retrieves a ticket linked to its requester.
 
 - [Generate and build the Support service](/guides/helpdesk-example/index.md#generate-and-build-the-api)
 - [Start MongoDB and the service](/guides/helpdesk-example/index.md#start-mongodb-and-the-support-service)
@@ -872,23 +921,23 @@ Generate the GraphQL version of the HelpDesk Support service. Use the same model
 
 ## Prerequisites
 
-[Build the ModelHike CLI](/quickstart/index.md#get-the-repository-and-build-modelhike). Install JDK 17 and have `mongod` available locally. The build needs access to the Gradle distribution and dependency repositories.
+[Install the ModelHike CLI](/quickstart/index.md#install-the-cli), then follow [Get the example model](/quickstart/index.md#get-the-example-model) to download `helpdesk.modelhike`. Install JDK 17 and have `mongod` available locally. The generated application build needs access to the Gradle distribution and dependency repositories.
 
 ## Preview the Java project
 
-Run from the repository root:
+Run from the directory containing `helpdesk.modelhike`:
 
 ```sh
-bin/modelhike dry-run --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike dry-run --input helpdesk.modelhike \
   --container HelpDesk --blueprint api-springboot-monorepo
 ```
 
-The preview lists **37 files**, including the Gradle wrapper and the Support GraphQL schema.
+The preview lists the files for the Support GraphQL service, including the Gradle wrapper and schema.
 
 ## Generate and inspect the schema
 
 ```sh
-bin/modelhike generate --input web/website-docs-markdoc/public/examples/helpdesk.modelhike \
+modelhike generate --input helpdesk.modelhike \
   --container HelpDesk --blueprint api-springboot-monorepo --output out/helpdesk-spring
 
 cd out/helpdesk-spring/HelpDesk
@@ -947,15 +996,15 @@ URL: /troubleshooting/
 
 # Troubleshooting
 
-## Blood refuses the workspace toolchain pin
+## Source build: Blood refuses the workspace toolchain pin
 
-Run `blood --version` and use **0.0.25** for this checkout. Newer compilers can reject the pin or the dependency lock. See the [quickstart prerequisites](/quickstart/index.md#prerequisites).
+For a source build, run `blood --version` and use **0.0.25** for this checkout. Newer compilers can reject the pin or the dependency lock. A Homebrew-installed `modelhike` binary is self-contained and does not need Blood at runtime. See the [quickstart prerequisites](/quickstart/index.md#install-the-cli).
 
-If a dependency error asks you to fetch packages, run `just workspace pkg fetch` from the repository root with the pinned compiler.
+If a source-build dependency error asks you to fetch packages, run `just workspace pkg fetch` from the monorepo root with the pinned compiler.
 
 ## Preflight can't find a blueprint
 
-Check the selected container's `#blueprint(name)` tag and compare the name with the output of `bin/modelhike list-blueprints`. When you pass `--blueprint` explicitly, include `--container` to identify the container to render.
+Check the selected container's `#blueprint(name)` tag and compare the name with the output of `modelhike list-blueprints`. When you pass `--blueprint` explicitly, include `--container` to identify the container to render.
 
 ## The generated index.html opens a blank page
 
@@ -969,7 +1018,7 @@ bun --bun run dev
 
 ## The HelpDesk production build reports TS2304
 
-If the generated `src/types/Ticket.ts` contains an undeclared `Reference`, rebuild the CLI with the current blueprint, generate into a fresh output directory, and run `bun --bun run build` there. The generated `requester` property should use `Partial<import('./Requester').Requester>`.
+If the generated `src/types/Ticket.ts` contains an undeclared `Reference`, upgrade ModelHike and generate into a fresh output directory before running `bun --bun run build` there. With Homebrew, upgrade using `brew upgrade modelhike/tap/modelhike`; a source-built CLI should be rebuilt from its updated source. The generated `requester` property should use `Partial<import('./Requester').Requester>`.
 
 ## Find a model diagnostic
 
@@ -980,8 +1029,8 @@ Run validation with `--format json` to see the diagnostic codes and any availabl
 For a HelpDesk model that refers to `Requesterr` when it declares `Requester`, use the JSON diagnostics to locate the property. Preview the repair, then apply the corrected spelling in your source.
 
 ```sh
-bin/modelhike validate --input path/to/model.modelhike --format json
-bin/modelhike fix --input path/to/model.modelhike --codes W301
+modelhike validate --input path/to/model.modelhike --format json
+modelhike fix --input path/to/model.modelhike --codes W301
 ```
 
 Rerun validation and preflight after you save the fix. The repair prints the corrected model. See the [fix command](/reference/cli/index.md#fix) for exact behavior.
@@ -1010,15 +1059,13 @@ URL: /blueprints/
 
 # Choose a blueprint
 
-A blueprint controls the files ModelHike generates from a container. The CLI ships with these five targets. Each ships a `blueprint.json` capability manifest; `bin/modelhike list-blueprints --format json` reports its kind, language, playground mode, and supported features.
+A blueprint controls the files ModelHike generates from a container. Three public project blueprints are shown here. Live Lab's WASM runtime also embeds internal targets that are not standalone project blueprints. `modelhike list-blueprints --format json` reports CLI capability metadata, including runtime targets.
 
-| Blueprint                    | Use it to generate                                                                                                                                                                                                                                                                      | Stack                              |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `playground-mock-backend-js` | A portable mock backend in JavaScript with simulated storage/HTTP/DB/notifications, including CRUD, validation, defaults, rules, flows, module-level APIs, DTO collections, push subscriptions, generated CodeLogic execution, lossless model document exposure, and coverage reporting | Plain JavaScript                   |
-| `playground-mock-ui-js`      | A runnable browser UI mock with entity/DTO tables and forms, custom actions, queries, flow controls, UIViews, and activity events, backed by the Model Lab API bridge or `fetch('/api/v1')`                                                                                             | Plain JavaScript                   |
-| `api-nestjs-monorepo`        | An API monorepo with CRUD operations                                                                                                                                                                                                                                                    | NestJS, TypeScript, MongoDB        |
-| `api-springboot-monorepo`    | A reactive API monorepo with GraphQL and custom operation stubs                                                                                                                                                                                                                         | Spring Boot, Java, GraphQL, Gradle |
-| `web-react-app`              | A frontend scaffold with types, mock data, and model-driven services or views when declared                                                                                                                                                                                             | Vite, React, TypeScript            |
+| Blueprint                 | Use it to generate                                                                          | Stack                              |
+| ------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `api-nestjs-monorepo`     | An API monorepo with CRUD operations                                                        | NestJS, TypeScript, MongoDB        |
+| `api-springboot-monorepo` | A reactive API monorepo with GraphQL and custom operation stubs                             | Spring Boot, Java, GraphQL, Gradle |
+| `web-react-app`           | A frontend scaffold with types, mock data, and model-driven services or views when declared | Vite, React, TypeScript            |
 
 ## Same model, different targets
 
@@ -1100,31 +1147,12 @@ input ReferenceInput {
 }
 ```
 
-The `playground-mock-ui-js` blueprint generates a standalone browser UI mock:
+## Inspect blueprint metadata
 
-- `index.html` loads `styles.css` and `ui.js`.
-- `ui.js` embeds the lossless model document and semantic model and renders entity/DTO tables, create/edit/delete forms, custom action forms, custom-property queries, flow transitions, push subscriptions, UIView previews, and an activity log.
-- In the Model Lab **UI** tab, the generated files run in a sandboxed iframe and `window.ModelHikeApi.request(...)` is bridged to the worker's `playground-mock-backend-js` app. Standalone output falls back to `fetch('/api/v1')` and works alongside the generated backend `server.mjs`.
+The command includes capability metadata for internal WASM runtime targets as well as the public project blueprints above. Use the three public project blueprints for standalone generated applications.
 
 ```sh
-modelhike generate --input helpdesk.modelhike --container HelpDesk \
-  --blueprint playground-mock-ui-js --output out/ui
-```
-
-```js
-export const MODEL = {
-  "semantics": { /* entities, flows, rules from the model */ },
-  "apis": [ /* create, list, get-by-id, ... */ ]
-};
-
-// createApp().handle({ method: "POST", path: "/api/v1/ticket", body })
-// validates, applies rules and invariants, and stores in memory.
-```
-
-## See the available targets
-
-```sh
-bin/modelhike list-blueprints
+modelhike list-blueprints --format json
 ```
 
 ## Select a blueprint
@@ -1142,8 +1170,6 @@ To change how a project renders, start with [Author a blueprint](/blueprints/aut
 - [Build the React frontend](/quickstart/index.md)
 - [Run the NestJS API against MongoDB](/guides/nestjs/index.md)
 - [Run the Spring Boot GraphQL service](/guides/springboot/index.md)
-- Generate the portable JavaScript API with `--blueprint playground-mock-backend-js` and call it from the Model Lab’s API tab or from Node with `node server.mjs`
-- Generate the browser mock UI with `--blueprint playground-mock-ui-js` and run it from the Model Lab’s UI tab or serve it next to the generated backend
 
 ---
 

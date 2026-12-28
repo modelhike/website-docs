@@ -4,7 +4,7 @@ Start with a blank file and model a small help desk. You'll define a requester, 
 
 If you'd like to run the finished version first, open the [complete HelpDesk example](/guides/helpdesk-example/index.md).
 
-You can read the model and its output before installing anything. To run the commands, [build the CLI](/quickstart/index.md#get-the-repository-and-build-modelhike) and work from the repository root.
+You can read the model and its output before installing anything. To run the commands, [install the CLI](/quickstart/index.md#install-the-cli).
 
 ## Start with one entity
 
@@ -46,8 +46,8 @@ Read it from the outside in:
 Validate the file and generate the frontend:
 
 ```sh
-bin/modelhike validate --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike generate --input out/learn-modeling/helpdesk.modelhike \
+modelhike validate --input out/learn-modeling/helpdesk.modelhike
+modelhike generate --input out/learn-modeling/helpdesk.modelhike \
   --container HelpDesk --output out/learn-modeling/frontend
 ```
 
@@ -79,9 +79,9 @@ Ticket
 Read `Reference@Requester` as “this field refers to a requester.” The name after `@` must resolve to a type in the model. Use `Int` here because urgency is a whole number.
 
 ```sh
-bin/modelhike validate --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike generate --input out/learn-modeling/helpdesk.modelhike \
+modelhike validate --input out/learn-modeling/helpdesk.modelhike
+modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
+modelhike generate --input out/learn-modeling/helpdesk.modelhike \
   --container HelpDesk --output out/learn-modeling/frontend
 ```
 
@@ -111,8 +111,8 @@ Support staff need to create tickets and read them back. Append this block immed
 The opening line begins an attached API section. The `@ apis::` line lists the operations. The final `#` closes the section.
 
 ```sh
-bin/modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
-bin/modelhike generate --input out/learn-modeling/helpdesk.modelhike \
+modelhike inspect Ticket --input out/learn-modeling/helpdesk.modelhike
+modelhike generate --input out/learn-modeling/helpdesk.modelhike \
   --container HelpDesk --blueprint api-nestjs-monorepo \
   --output out/learn-modeling/rest
 ```
@@ -132,7 +132,7 @@ The second command selects the NestJS blueprint for this run. Open `out/learn-mo
 Temporarily change `Reference@Requester` to `Reference@Requesterr`. Run validation again.
 
 ```sh
-bin/modelhike validate --input out/learn-modeling/helpdesk.modelhike
+modelhike validate --input out/learn-modeling/helpdesk.modelhike
 ```
 
 Expect `W301`. It names the unknown type, the `requester` property on `Ticket`, and the source location. Restore `Reference@Requester` and rerun validation. You should see `Valid: yes`.

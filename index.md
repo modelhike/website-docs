@@ -14,7 +14,7 @@ Describe entities, APIs, flows, and rules in plain text. Generate React, NestJS,
 
 1. [Verify ticket behavior](/guides/verify/index.md)
 
-   Open the same model in the playground and see which actions move a ticket through its lifecycle.
+   Open Live Lab and see which actions move a ticket through its lifecycle.
 
 ```modelhike
 ===
@@ -41,7 +41,7 @@ export interface Requester {
 
 ## Evaluate a change
 
-[Run the model lab](/model-lab/index.md)
+[Open Live Lab](/lab/index.md)
 
 Edit HelpDesk, reproduce a diagnostic or invariant violation, and inspect the engine's evidence.
 
@@ -57,7 +57,7 @@ Understand models, validation, blueprints, and bounded verification before you s
 
 [Quickstart](/quickstart/index.md)
 
-Build the CLI and generate the HelpDesk React scaffold with Vite.
+Install the CLI and generate the HelpDesk React scaffold with Vite.
 
 [Choose a blueprint](/blueprints/index.md)
 

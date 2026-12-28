@@ -10,9 +10,9 @@ Define containers, modules, entities, fields, and relationships in a `.modelhike
 
 Select a blueprint and generate a React, NestJS, or Spring Boot scaffold.
 
-[Verify behavior](/model-lab/index.md)
+[Verify behavior](/lab/index.md)
 
-Explore reachable states, counterexamples, and diagnostics in the browser model lab.
+Explore reachable states, counterexamples, and diagnostics in Live Lab.
 
 [Look up syntax](/reference/dsl/index.md)
 
@@ -42,11 +42,11 @@ See [Choose a blueprint](/blueprints/index.md) and the [blueprint catalog](/blue
 
 ## Verify bounded behavior
 
-Flows, guards, field constraints, and supported rules lower into a canonical semantic IR. The explorer checks reachable states within configured bounds and reports counterexamples when an invariant is violated. The [model lab](/model-lab/index.md) runs the same WebAssembly engine locally in your browser; the [verification reference](/reference/verification/index.md) describes what each evidence level covers.
+Flows, guards, field constraints, and supported rules lower into a canonical semantic IR. The explorer checks reachable states within configured bounds and reports counterexamples when an invariant is violated. [Live Lab](/lab/index.md) runs the same WebAssembly engine in your browser; the [verification reference](/reference/verification/index.md) describes what each evidence level covers.
 
 ## Where to go next
 
 1. Follow [Write your first model](/guides/model/index.md) to build HelpDesk.
 1. Run the [complete HelpDesk example](/guides/helpdesk-example/index.md) for a REST API.
-1. Try [the model lab](/model-lab/index.md) to see a counterexample and fix it.
+1. Try [Live Lab](/lab/index.md) to see a counterexample and fix it.
 1. Review [FAQ](/faq/index.md) questions or look up a command in the [CLI reference](/reference/cli/index.md).

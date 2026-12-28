@@ -1,6 +1,6 @@
 # Run the HelpDesk REST API
 
-The [complete HelpDesk example](/guides/helpdesk-example/index.md) is the NestJS walkthrough. It takes the same model used in the React quickstart and the playground, generates the Support service, then stores and retrieves a ticket linked to its requester.
+The [complete HelpDesk example](/guides/helpdesk-example/index.md) is the NestJS walkthrough. It takes the same model used in the React quickstart and Live Lab, generates the Support service, then stores and retrieves a ticket linked to its requester.
 
 - [Generate and build the Support service](/guides/helpdesk-example/index.md#generate-and-build-the-api)
 - [Start MongoDB and the service](/guides/helpdesk-example/index.md#start-mongodb-and-the-support-service)
