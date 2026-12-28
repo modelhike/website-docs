@@ -1,0 +1,16 @@
+{
+  "name": "modelhike-docs",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": false
+  },
+  "routes": [
+    {
+      "pattern": "docs.modelhike.com",
+      "custom_domain": true
+    }
+  ]
+}
