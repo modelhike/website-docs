@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a1128">
+  <link rel="preload" href="/brand/wremena-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/brand/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Agents | ModelHike Docs</title>
+  <meta name="description" content="Agents reference for ModelHike.">
+  <link rel="canonical" href="https://docs.modelhike.com/reference/dsl/agents/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ModelHike Docs">
+  <meta property="og:title" content="Agents | ModelHike Docs">
+  <meta property="og:description" content="Agents reference for ModelHike.">
+  <meta property="og:url" content="https://docs.modelhike.com/reference/dsl/agents/">
+  <meta property="og:image" content="https://docs.modelhike.com/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agents | ModelHike Docs">
+  <meta name="twitter:description" content="Agents reference for ModelHike.">
+  <meta name="twitter:image" content="https://docs.modelhike.com/brand/og.png">
+  <link rel="icon" href="/brand/modelhike-mark.svg">
+  <link rel="alternate" type="text/markdown" href="/reference/dsl/agents/index.md">
+  <link rel="stylesheet" href="/assets/client-4ypp2epz.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.modelhike.com/#organization","name":"ModelHike","url":"https://modelhike.com/","logo":"https://docs.modelhike.com/brand/modelhike-mark.svg"},{"@type":"WebSite","@id":"https://docs.modelhike.com/#website","name":"ModelHike Docs","url":"https://docs.modelhike.com","publisher":{"@id":"https://docs.modelhike.com/#organization"}},{"@type":"TechArticle","headline":"Agents | ModelHike Docs","description":"Agents reference for ModelHike.","url":"https://docs.modelhike.com/reference/dsl/agents/","mainEntityOfPage":"https://docs.modelhike.com/reference/dsl/agents/","isPartOf":{"@id":"https://docs.modelhike.com/#website"},"publisher":{"@id":"https://docs.modelhike.com/#organization"}}]}</script>
+</head>
+<body>
+  <div id="docs-root"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><div class="masthead-inner"><a class="wordmark" href="/" aria-label="ModelHike documentation home"><span class="brand-icon" aria-hidden="true"></span>ModelHike <span class="brand-docs">Docs</span></a><div id="search-island" class="island"><button data-hk="search-00" type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><dialog data-hk="search-01" class="search-dialog" aria-labelledby="search-title"><h2 id="search-title" class="sr-only">Search documentation</h2><div class="search-dialog-top"><span class="search-icon search-input-icon" aria-hidden="true"></span><form role="search"><input aria-label="Search query" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" aria-activedescendant="search-result-0" placeholder="Search commands, guides, and syntax…" type="search" role="combobox" value=""></form><button class="search-close" type="button" aria-label="Close search"><kbd>esc</kbd></button></div><div class="search-results"><div class="search-results-head"><span class="search-results-label">Jump to</span><!--$--><!--/--></div><!--$--><!--/--><ul id="search-results" role="listbox" aria-label="Search results"><li data-hk="search-040" id="search-result-0" role="option" aria-selected="true"><a href="/model-lab/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Try the model lab</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-043" id="search-result-1" role="option" aria-selected="false"><a href="/quickstart/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Quickstart</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-046" id="search-result-2" role="option" aria-selected="false"><a href="/reference/cli/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>CLI commands</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-049" id="search-result-3" role="option" aria-selected="false"><a href="/reference/dsl/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>DSL specifications</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li></ul></div><div class="search-footer" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span class="search-footer-spacer"></span><span>ModelHike Docs</span></div></dialog></div><a class="github-link" href="https://github.com/modelhike/modelhike-monorepo">GitHub <span aria-hidden="true">↗</span></a></div><nav class="masthead-nav" aria-label="Primary"><a href="/guides/model/">Guides</a><a href="/reference/cli/" aria-current="page">Reference</a><a href="/blueprints/">Blueprints</a><a href="/model-lab/">Model lab</a></nav></header><div class="site-grid"><aside class="desktop-nav"><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav></aside><div class="mobile-navigation"><details class="mobile-nav"><summary>Browse documentation</summary><!--$--><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav><!--/--></details></div><main id="main" class="doc-content" tabindex="-1"><!--$--><div class="breadcrumb-bar"><p class="breadcrumb"><a href="/">Docs</a><span aria-hidden="true">/</span><!--$--><a href="/reference/dsl/">DSL specifications</a><!--/--><span aria-hidden="true">/</span><span aria-current="page">Agents</span></p></div><!--/--><!--$--><div class="mobile-doc-actions"><div class="doc-actions" role="group" aria-label="Page actions"><!--$--><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/agents/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/agent.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/agents/index.md">Markdown</a></div></div><!--/--><!--$--><details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#agent-as-module">Agent as Module</a></li><li><a href="#system-prompt-code-block-syntax">System Prompt (Code Block Syntax)</a></li><li><a href="#tools-class-like-definitions">Tools (Class-Like Definitions)</a></li><li class="toc-nested"><a href="#delegation-keywords">Delegation keywords</a></li><li><a href="#sub-agents-deeper-nesting-with-">Sub-Agents (Deeper Nesting with ====)</a></li></ul></nav></details><!--/--><!--$--><article ><h1 id="modelhike-agent-dsl-specification-v3" >ModelHike Agent DSL Specification (v3)</h1><p ><strong >Module underline:</strong> <code >=== agent name (attribs) ===</code> with <code >~~~~~~</code> underneath <strong >Purpose:</strong> Declare AI agents as modules containing tools, sub-agents, skills, knowledge, commands, and guardrails.</p><hr /><h2 id="agent-as-module" ><a class="heading-link" href="#agent-as-module"><!--$-->Agent as Module<!--/--><span aria-hidden="true">#</span></a></h2><p >An agent IS a module. Config goes in parentheses. The <code >~~~~~~</code> underline signals AI-driven.</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>=== Support Agent (agent, model=claude-sonnet-4) ===
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</code></pre></div><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Attribute</th><th >Purpose</th><th >Values</th></tr></thead><tbody ><tr ><td ><code >agent</code></td><td >Marks module as agent</td><td >Required</td></tr><tr ><td ><code >model</code></td><td >LLM model</td><td ><code >claude-sonnet-4</code>, <code >claude-haiku-4-5</code></td></tr><tr ><td ><code >temperature</code></td><td >0.0 (deterministic) to 1.0 (creative)</td><td >Float</td></tr><tr ><td ><code >memory</code></td><td >Memory strategy</td><td ><code >conversation</code>, <code >session</code>, <code >persistent</code>, <code >none</code></td></tr><tr ><td ><code >@ max-turns::</code></td><td >Turn limit</td><td >Integer</td></tr><tr ><td ><code >@ fallback::</code></td><td >When agent can't help</td><td >Action description</td></tr></tbody></table></div><hr /><h2 id="system-prompt-code-block-syntax" ><a class="heading-link" href="#system-prompt-code-block-syntax"><!--$-->System Prompt (Code Block Syntax)<!--/--><span aria-hidden="true">#</span></a></h2><p >Base prompt always active. Conditional prompts appended when their condition is true.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code>```system-prompt
+<span class="mh-type">You</span> are a customer support agent for <span class="mh-inv">{company.name}</span>.
+<span class="mh-type">Always</span> be empathetic and solution-oriented.
+<span class="mh-type">Escalate</span> <span class="c-key">if</span> the issue involves legal threats or safety concerns.
+```
+
+```system-prompt customer.tier == <span class="c-str">&quot;ENTERPRISE&quot;</span>
+<span class="mh-type">Enterprise</span> customer. <span class="mh-type">Account</span> manager: <span class="mh-inv">{customer.accountManager.name}</span>.
+<span class="mh-type">SLA</span>: <span class="c-num">1</span> hour. <span class="mh-type">Offer</span> premium resolution options.
+```
+
+```system-prompt time.hour &gt;= <span class="c-num">22</span> || time.hour &lt; <span class="c-num">6</span>
+<span class="mh-type">Outside</span> business hours. <span class="mh-type">No</span> human agents available.
+<span class="mh-type">Create</span> priority ticket for morning follow-up on urgent issues.
+```
+
+```system-prompt channel == <span class="c-str">&quot;CHAT&quot;</span>
+<span class="mh-type">Keep</span> responses concise. <span class="mh-type">Max</span> <span class="c-num">2</span>-<span class="c-num">3</span> sentences per message.
+```</code></pre></div><p >Multiple conditions can match simultaneously. All matching prompts are appended to the base.</p><hr /><h2 id="tools-class-like-definitions" ><a class="heading-link" href="#tools-class-like-definitions"><!--$-->Tools (Class-Like Definitions)<!--/--><span aria-hidden="true">#</span></a></h2><p >Each tool: a name, description (<code >--</code> lines the LLM reads), and a single method. Optional delegation line.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Get Order</span>
+<span class="mh-cmt">=========</span>
+<span class="mh-cmt">-- Retrieve a customer's order by ID. Returns order details</span>
+<span class="mh-cmt">-- including items, status, shipping, and payment.</span>
+<span class="mh-mark">~</span> <span class="mh-key">getOrder(orderId</span>: <span class="mh-type">Id</span>) : <span class="mh-type">Order</span>
+
+<span class="mh-name">Cancel Order</span>
+<span class="mh-cmt">============</span>
+<span class="mh-cmt">-- Cancel an active order. Only works for DRAFT or SUBMITTED.</span>
+<span class="mh-mark">~</span> <span class="mh-key">cancelOrder(orderId</span>: <span class="mh-type">Id</span>, reason: <span class="mh-type">String</span>) : <span class="mh-type">Order</span>
+
+<span class="mh-name">Check Return Eligibility</span>
+<span class="mh-cmt">========================</span>
+<span class="mh-cmt">-- Evaluate return eligibility against policy rules. Pure evaluation.</span>
+<span class="mh-mark">~</span> <span class="mh-key">checkEligibility(orderId</span>: <span class="mh-type">Id</span>) : <span class="mh-type">Eligibility</span>
+<span class="mh-rule">|</span> decide @<span class="c-str">&quot;Return Eligibility Rules&quot;</span> with (order)
+
+<span class="mh-name">Process Return</span>
+<span class="mh-cmt">==============</span>
+<span class="mh-cmt">-- Execute full return workflow: validate, label, pickup, refund.</span>
+<span class="mh-mark">~</span> <span class="mh-key">processReturn(orderId</span>: <span class="mh-type">Id</span>, reason: <span class="mh-type">String</span>) : <span class="mh-type">ReturnResult</span>
+<span class="mh-rule">|</span> run @<span class="c-str">&quot;Return Processing Flow&quot;</span> with (order, reason)
+
+<span class="mh-name">Search Support Articles</span>
+<span class="mh-cmt">=======================</span>
+<span class="mh-cmt">-- Search knowledge base for relevant support articles.</span>
+<span class="mh-mark">~</span> <span class="mh-key">searchArticles(query</span>: <span class="mh-type">String</span>) : <span class="mh-type">Article</span>[]
+<span class="mh-rule">|</span> source @<span class="c-str">&quot;Support Knowledge Base&quot;</span>
+
+<span class="mh-name">Investigate Order</span>
+<span class="mh-cmt">=================</span>
+<span class="mh-cmt">-- Delegate complex investigation to the Order Investigator sub-agent.</span>
+<span class="mh-mark">~</span> <span class="mh-key">investigate(orderId</span>: <span class="mh-type">Id</span>) : <span class="mh-type">InvestigationResult</span>
+<span class="mh-rule">|</span> invoke @<span class="c-str">&quot;Order Investigator&quot;</span> with (orderId)
+
+<span class="mh-name">Escalate to Human</span>
+<span class="mh-cmt">=================</span>
+<span class="mh-cmt">-- Transfer conversation to human agent with summary.</span>
+<span class="mh-mark">~</span> <span class="mh-key">escalate(reason</span>: <span class="mh-type">String</span>, summary: <span class="mh-type">String</span>) : <span class="mh-type">EscalationResult</span></code></pre></div><h3 id="delegation-keywords" ><a class="heading-link" href="#delegation-keywords"><!--$-->Delegation keywords<!--/--><span aria-hidden="true">#</span></a></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Delegation</th><th >Direction</th><th >Calls</th></tr></thead><tbody ><tr ><td ><code >decide @"Rules"</code></td><td >AI -> Deterministic</td><td ><code >??????</code> rule set</td></tr><tr ><td ><code >run @"Flow"</code></td><td >AI -> Deterministic</td><td ><code >>>>>>></code> flow</td></tr><tr ><td ><code >source @"Knowledge"</code></td><td >AI -> Knowledge</td><td >Knowledge config</td></tr><tr ><td ><code >mcp @"Server"</code></td><td >AI -> External</td><td >MCP server</td></tr><tr ><td ><code >invoke @"Sub-agent"</code></td><td >AI -> AI</td><td >Sub-agent (own context)</td></tr><tr ><td ><code >invoke @"Agent"</code></td><td >Deterministic -> AI</td><td >Agent (from inside a flow)</td></tr><tr ><td >(none)</td><td >Direct service call</td><td >Bound by convention</td></tr></tbody></table></div><hr /><h2 id="sub-agents-deeper-nesting-with-" ><a class="heading-link" href="#sub-agents-deeper-nesting-with-"><!--$-->Sub-Agents (Deeper Nesting with <code >====</code>)<!--/--><span aria-hidden="true">#</span></a></h2><p >Sub-agents use <code >====</code> (four equals) instead of <code >===</code> (three equals), visually signaling they're one level deeper than the parent agent module. They get their own context window.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Support Agent (agent, model=claude-sonnet-4) ===</span>
+<span class="mh-cmt">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span>
+
+<span class="mh-cmt">// ... system prompts, tools ...</span>
+
+<span class="mh-cmt">==== Order Investigator (sub-agent, model=claude-sonnet-4) ====</span>
+<span class="mh-cmt">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span>
+
+```system-prompt
+<span class="mh-type">You</span> investigate order issues. <span class="mh-type">Examine</span> order history, payment,
+shipping, and prior tickets. <span class="mh-type">Return</span> structured findings.</code></pre></div><p >@ output:: | findings: String | recommended-action: String &lt;"refund", "reship", "escalate", "no-action"> | confidence: Float</p><p >Get Order History ================= -- Full order lifecycle history. ~ getOrderHistory(orderId: Id) : OrderHistory</p><p >Get Payment Status ================== -- Payment and refund history. ~ getPaymentStatus(orderId: Id) : PaymentStatus</p><p >Get Shipping Timeline ===================== -- Shipping events and tracking. ~ getShippingTimeline(orderId: Id) : ShippingTimeline</p><p >==== Refund Evaluator (sub-agent, model=claude-sonnet-4) ====</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>
+```system-prompt
+Evaluate refund requests. Consider order age, reason, customer history,
+and policy compliance. Be fair but detect abuse patterns.
+```
+
+@ output::
+| eligible: Boolean
+| amount: Float
+| reason: String
+| requires-approval: Boolean
+
+Check Policy
+============
+-- Check return eligibility against rules.
+~ checkPolicy(order: Order) : Eligibility
+| decide @&quot;Return Eligibility Rules&quot; with (order)
+
+Get Customer History
+====================
+-- Customer order and return history for pattern detection.
+~ getCustomerHistory(customerId: Id) : CustomerHistory
+```
+
+### Nesting depth convention
+
+| Level | Syntax | Example |
+|-------|--------|---------|
+| System | `= System =` | Top-level system boundary |
+| Container | `== Container ==` | Deployment unit |
+| Module | `=== Module ===` | Functional grouping |
+| **Agent** | `=== Agent (agent) ===` with `~~~~~~` | AI module |
+| **Sub-agent** | `==== Sub-agent (sub-agent) ====` with `~~~~~~` | Nested AI module |
+
+The deeper `====` signals at a glance: this is a child of the parent `===` agent. You see the nesting without reading any attributes.
+
+Parent invokes sub-agents through tools with `| invoke @&quot;Sub-agent Name&quot;`:
+
+```modelhike
+Investigate Order
+=================
+-- Delegate complex investigation to the Order Investigator sub-agent.
+~ investigate(orderId: Id) : InvestigationResult
+| invoke @&quot;Order Investigator&quot; with (orderId)
+```
+
+---
+
+## Knowledge Sources (Config Objects with `::::::::`)
+
+Knowledge sources are config objects, just like calendars, sequences, and currency. They use the `::::::::` underline with a `(knowledge, type)` attribute. This is consistent: config objects are standalone settings referenced by `@&quot;Name&quot;`.
+
+```modelhike
+Support Knowledge Base (knowledge, vector-store)
+:::::::::::::::::::::::::::::::::::::::::::::::::
+-- Searchable support articles and troubleshooting guides.
+-- Accessed via tools with `| source @&quot;Support Knowledge Base&quot;`.
+provider    = pinecone
+embedding   = text-embedding-3-small
+ingest:
+| paths: /docs/support/**/*.md
+| refresh: on-change
+| chunking: 500 tokens, overlap: 50
+retrieval:
+| top-k: 5
+| min-similarity: 0.75
+| reranking: true
+
+
+Return Policy (knowledge, static)
+::::::::::::::::::::::::::::::::::
+-- Complete return policy. Injected into agent context when relevant.
+documents = /docs/policies/returns.md, /docs/policies/refunds.md
+inject-when = conversation mentions &quot;return&quot; or &quot;refund&quot;
+
+
+FAQ Database (knowledge, structured)
+:::::::::::::::::::::::::::::::::::::
+-- FAQ entity data searched by question similarity.
+source    = FAQ entity where status == &quot;PUBLISHED&quot;
+match-on  = question (text similarity)
+return    = answer, category, lastUpdated
+
+
+Project Codebase (knowledge, code-index)
+:::::::::::::::::::::::::::::::::::::::::
+-- Indexed codebase for code-aware agents.
+paths   = /src/**/*.ts, /src/**/*.py
+exclude = node_modules, __pycache__, .git
+refresh = on-change
+chunking = function-level
+```
+
+### Knowledge types
+
+| Type | How it works | Accessed via |
+|------|--------------|--------------|
+| `vector-store` | Chunked, embedded, similarity-searched | Tool with `\| source @&quot;Name&quot;` |
+| `static` | Full text injected when condition matches | `inject-when` (automatic, no tool needed) |
+| `structured` | Queried against entity/DB data | Tool with `\| source @&quot;Name&quot;` |
+| `code-index` | Function-level code index | Tool with `\| source @&quot;Name&quot;` |
+
+### Why config, not entity
+
+Knowledge sources don't have CRUD. Users don't create/edit them through the app. They're system configuration: &quot;this is where your docs live, this is how to index them.&quot; Same reasoning as calendars and sequences.
+
+### Referencing from agent tools
+
+```modelhike
+Search Support Articles
+=======================
+-- Search the knowledge base for relevant support articles.
+~ searchArticles(query: String) : Article[]
+| source @&quot;Support Knowledge Base&quot;
+```
+
+`static` knowledge with `inject-when` needs no tool. It's auto-injected into the system prompt context when the condition matches.
+
+---
+
+## Skills (Inline Prompts + Script Files)
+
+Skills can be defined three ways: external SKILL.md reference, inline prompt code block, or attached script file. Mix and match.
+
+### External SKILL.md reference
+
+```modelhike
+Data Analysis (skill)
+=====================
+-- Analyze uploaded data files. Charts, statistics, trends.
+@ skill-file:: /skills/data-analysis/SKILL.md
+@ capabilities:: analyze-csv, generate-chart, statistical-summary
+@ requires:: code-execution, file-system
+```
+
+### Inline prompt (no external file)
+
+```modelhike
+Email Drafter (skill)
+=====================
+-- Draft professional emails based on context and intent.
+@ capabilities:: draft-email, improve-tone, shorten
+
+```skill-prompt draft-email
+Given the following context:
+- Recipient: {recipient}
+- Purpose: {purpose}
+- Key points: {keyPoints}
+- Tone: {tone}
+
+Draft a professional email. Include subject line.
+Keep it concise unless the purpose requires detail.
+```
+
+```skill-prompt improve-tone
+Rewrite this email to be more {targetTone}:
+
+{originalEmail}
+
+Preserve all factual content. Only change tone and phrasing.
+```
+
+```skill-prompt shorten
+Condense this email to under {maxWords} words while keeping
+all essential information:
+
+{originalEmail}
+```
+```
+
+Each `skill-prompt capabilityName` is an inline prompt definition for a named capability. The skill exposes these as callable capabilities without needing an external file.
+
+### Attached script for deterministic execution
+
+```modelhike
+Code Formatter (skill)
+======================
+-- Format and lint code files according to project standards.
+@ capabilities:: format, lint, fix-imports
+@ requires:: file-system
+
+@ script:: /skills/code-formatter/formatter.ts
+| -- TypeScript file that runs deterministically.
+| -- Exported functions map to capabilities:
+| -- export function format(filePath: string): FormattedResult
+| -- export function lint(filePath: string): LintResult
+| -- export function fixImports(filePath: string): FixResult
+```
+
+```modelhike
+CSV Processor (skill)
+=====================
+-- Parse, clean, and transform CSV data.
+@ capabilities:: parse, clean, transform, validate
+
+@ script:: /skills/csv-processor/processor.py
+| -- Python script for deterministic data processing.
+| -- def parse(file_path: str) -&gt; ParseResult
+| -- def clean(data: dict, rules: dict) -&gt; CleanResult
+| -- def transform(data: dict, mapping: dict) -&gt; TransformResult
+| -- def validate(data: dict, schema: dict) -&gt; ValidationResult
+```
+
+### Mixed: prompt + script in one skill
+
+```modelhike
+Data Explorer (skill)
+=====================
+-- Explore datasets with AI-guided analysis and deterministic computation.
+@ capabilities:: analyze, visualize, summarize
+@ requires:: code-execution, file-system
+
+```skill-prompt analyze
+Examine this dataset and identify:
+- Column types and distributions
+- Missing data patterns
+- Potential anomalies or outliers
+- Correlations between columns
+
+Dataset path: {filePath}
+Use the compute tool to run statistical calculations.
+```
+
+```skill-prompt summarize
+Summarize the key findings from this dataset analysis:
+{analysisResult}
+
+Write for a {audience} audience. Focus on actionable insights.
+```
+
+@ script:: /skills/data-explorer/compute.ts
+| -- Deterministic computation called by the AI prompts.
+| -- export function statistics(filePath: string): StatsResult
+| -- export function correlations(filePath: string): CorrelationMatrix
+| -- export function histogram(filePath: string, column: string): HistogramData
+```
+
+The AI prompt handles the judgment (&quot;what's interesting in this data?&quot;). The script handles the computation (&quot;calculate the standard deviation&quot;). They compose inside one skill.
+
+---
+
+## MCP Servers
+
+```modelhike
+Stripe (mcp-server)
+===================
+-- Stripe payments, refunds, and customer management.
+@ url:: https://mcp.stripe.com/sse
+@ auth:: api-key (env=STRIPE_MCP_KEY)
+
+GitHub (mcp-server)
+===================
+-- GitHub repos, PRs, issues, and code review.
+@ url:: https://mcp.github.com/sse
+@ auth:: oauth (scope=repo,pull_request)
+```
+
+---
+
+## Slash Commands (with Prompts and Execution)
+
+Slash commands can route to agents, execute direct actions, OR run inline prompts. Three modes.
+
+```modelhike
+# Slash Commands
+
+// ---- Route to agent (conversational) ----
+
+/help:
+| description: &quot;Get help with your order or account&quot;
+| routes-to: self
+
+/return {orderId: Id}:
+| description: &quot;Start a return&quot;
+| routes-to: self with context: &quot;Customer wants to return order {orderId}&quot;
+
+/investigate {orderId: Id}:
+| description: &quot;Deep investigation of an order issue&quot;
+| invoke: @&quot;Order Investigator&quot; with (orderId)
+
+// ---- Execute a direct action (deterministic, no AI) ----
+
+/track {orderId: Id}:
+| description: &quot;Track your order&quot;
+| exec: call @&quot;Get Tracking&quot;.getTracking(orderId)
+
+/cancel {orderId: Id}:
+| description: &quot;Cancel your order&quot;
+| exec: call @&quot;Cancel Order&quot;.cancelOrder(orderId, &quot;User requested via /cancel&quot;)
+
+/status:
+| description: &quot;Check your order status&quot;
+| exec: call orderService.getMyOrders(currentUser())
+
+// ---- Execute with a prompt (AI-driven, scoped) ----
+
+/summarize:
+| description: &quot;Summarize the current conversation&quot;
+| prompt:
+```prompt
+Summarize this conversation in 3-5 bullet points.
+Focus on: what the customer asked, what was resolved, what's still open.
+```
+
+/draft-reply {ticketId: Id}:
+| description: &quot;Draft a reply to a support ticket&quot;
+| prompt:
+```prompt
+Read ticket {ticketId} and draft a professional reply.
+Address the customer's concern directly.
+If a solution exists in the knowledge base, include it.
+If not, explain next steps and set expectations.
+```
+| tools: @&quot;Search Support Articles&quot;, @&quot;Get Order&quot;
+
+/explain {topic}:
+| description: &quot;Explain a product feature or policy&quot;
+| prompt:
+```prompt
+Explain {topic} to the customer in simple terms.
+Reference the relevant policy or documentation.
+Keep it under 200 words.
+```
+| source: @&quot;Support Knowledge Base&quot;, @&quot;FAQ Database&quot;
+
+// ---- Execute with prompt + script (hybrid) ----
+
+/analyze {filePath}:
+| description: &quot;Analyze an uploaded data file&quot;
+| prompt:
+```prompt
+Analyze the data file at {filePath}.
+Run statistics, identify patterns, and summarize findings.
+```
+| skill: @&quot;Data Explorer&quot;
+
+#
+```
+
+### Command execution modes
+
+| Mode | Keyword | What happens |
+|------|---------|--------------|
+| **Route** | `routes-to:` | Starts/continues conversation with agent |
+| **Invoke sub-agent** | `invoke:` | Calls sub-agent, returns structured result |
+| **Direct exec** | `exec:` | Deterministic function call, no AI |
+| **Prompt exec** | `prompt:` with `` ```prompt ``` `` | Runs an inline prompt with optional tools/knowledge |
+| **Skill exec** | `prompt:` + `skill:` | Runs prompt with skill capabilities |
+
+### Prompt commands with tools and knowledge
+
+When a slash command has `prompt:`, you can also specify which tools and knowledge sources it has access to:
+
+| Directive | Purpose |
+|-----------|---------|
+| `tools:` | Which agent tools this prompt can call |
+| `source:` | Which knowledge sources to search |
+| `skill:` | Which skill to use |
+| `output:` | Structured output schema (optional) |
+
+This scoping is important. `/explain` only needs knowledge base access. `/draft-reply` needs knowledge AND order lookup. The slash command declares exactly what the prompt can reach.
+
+---
+
+## AI Workflows (Prompt-Driven Steps)
+
+```modelhike
+Content Creation Workflow (ai-workflow)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;
+@ trigger:: content-request.created
+
+==&gt; Step 1: Research
+
+```prompt
+Research &quot;{request.topic}&quot; thoroughly.
+Focus: {request.focusAreas}. Find 5+ authoritative sources.
+```
+tools: web-search, web-fetch
+output:
+| research: String
+| sources: Source[]
+
+==&gt; Step 2: Draft
+
+```prompt
+Write a {request.contentType} about &quot;{request.topic}&quot;.
+Research: {step1.research}. Tone: {request.tone}. Length: {request.wordCount} words.
+```
+output:
+| draft: String
+
+==&gt; Step 3: Review
+
+```prompt
+Review for accuracy, tone, grammar, SEO ({request.keywords}).
+Provide specific revisions.
+```
+input: {step2.draft}
+output:
+| score: Int (1-10)
+| revisions: Revision[]
+
+|&gt; IF step3.score &lt; 7
+| goto: Step 2
+end
+
+==&gt; Step 4: Publish
+run @&quot;Content Publishing Flow&quot; with (step2.draft, request.channel)
+```
+
+---
+
+## AI Automations (Event-Triggered AI)
+
+```modelhike
+Ticket Auto-Triage (ai-automation)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;
+@ trigger:: support-ticket.created
+@ condition:: ticket.priority != &quot;URGENT&quot;
+@ model:: claude-haiku-4-5
+
+```prompt
+Classify this ticket. Subject: {ticket.subject}. Body: {ticket.body}.
+Determine category, priority, and sentiment.
+```
+
+output:
+| category: String &lt;&quot;billing&quot;, &quot;shipping&quot;, &quot;product&quot;, &quot;account&quot;, &quot;technical&quot;&gt;
+| priority: String &lt;&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;, &quot;urgent&quot;&gt;
+| sentiment: String &lt;&quot;positive&quot;, &quot;neutral&quot;, &quot;frustrated&quot;, &quot;angry&quot;&gt;
+
+then:
+| decide @&quot;Routing Rules&quot; with (output) -&gt; routing
+| call ticketService.assignQueue(ticket.id, routing.queue)
+```
+
+---
+
+## Guardrails
+
+Enforceable constraints on tool use. The blueprint wraps tool calls with pre-checks and monitors conversation state.
+
+```modelhike
+# Guardrails
+
+@ tool-constraints::
+| Cancel Order:       requires confirmation from user
+| Process Return:     blocked when refundAmount &gt; 500 without human approval
+| Escalate to Human:  always allowed
+
+@ require-before::
+| Cancel Order:       must call Get Order first
+| Process Return:     must call Check Return Eligibility first
+
+@ rate-limits::
+| Cancel Order:       max 3 per conversation
+| Process Return:     max 2 per conversation
+
+@ escalation-triggers::
+| on: user says &quot;lawyer&quot; or &quot;legal&quot; or &quot;supervisor&quot; -&gt; escalate
+| on: 3 consecutive low-confidence responses -&gt; escalate
+| on: conversation exceeds 30 turns -&gt; escalate
+
+@ output-rules::
+| max-response-length: 300 tokens
+| must-include-order-number: when discussing an order
+
+#
+```
+
+---
+
+## Bridge Keywords Summary
+
+| Keyword | Direction | Calls |
+|---------|-----------|-------|
+| `decide @&quot;Rules&quot;` | AI -&gt; Deterministic | `??????` rule set |
+| `run @&quot;Flow&quot;` | AI -&gt; Deterministic | `&gt;&gt;&gt;&gt;&gt;&gt;` flow |
+| `source @&quot;Knowledge&quot;` | AI -&gt; Knowledge | `::::::::` knowledge config |
+| `mcp @&quot;Server&quot;` | AI -&gt; External | MCP server |
+| `invoke @&quot;Sub-agent&quot;` | AI -&gt; AI | `====` sub-agent |
+| `invoke @&quot;Agent&quot;` | Deterministic -&gt; AI | `===` agent (from inside a flow) |
+
+---
+
+## The Ten Visual Shapes
+
+```
+=====       Entity / Class          Data
+/===/       DTO                     Projection
+/;;;;;/     UI Layout               Surface
+&gt;&gt;&gt;&gt;&gt;&gt;      Flow (Lifecycle + Wf)   Movement
+??????      Rules / Decisions       Evaluation
+/#####/     Document Template       Output
+::::::::    Config Object           Settings (calendars, sequences, currency, knowledge)
+~~~~~~      Agent / AI              Intelligence
+++++++      Infra Node              Infrastructure
+------      Method                  Behavior
+```</code></pre></div></article><!--/--><!--$--><nav class="lesson-navigation" aria-label="Continue reading"><!--$--><a href="/reference/dsl/ui-views/" rel="prev"><span><span aria-hidden="true">← </span>Previous</span><strong>UI views</strong></a><!--/--><!--$--><a class="next-lesson" href="/reference/dsl/hierarchies/" rel="next"><span>Next<span aria-hidden="true"> →</span></span><strong>Hierarchies</strong></a><!--/--></nav><!--/--></main><!--$--><aside class="contents page-rail" aria-label="Page tools"><!--$--><div class="doc-actions doc-actions-vertical" role="group" aria-label="Page actions"><!--$--><span class="doc-actions-label">Page</span><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/agents/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/agent.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/agents/index.md">Markdown</a></div><!--/--><!--$--><nav aria-label="On this page" class="toc"><strong>On this page</strong><!--$--><ul><li><a href="#agent-as-module">Agent as Module</a></li><li><a href="#system-prompt-code-block-syntax">System Prompt (Code Block Syntax)</a></li><li><a href="#tools-class-like-definitions">Tools (Class-Like Definitions)</a></li><li class="toc-nested"><a href="#delegation-keywords">Delegation keywords</a></li><li><a href="#sub-agents-deeper-nesting-with-">Sub-Agents (Deeper Nesting with ====)</a></li></ul><!--/--></nav><!--/--></aside><!--/--></div></div>
+  <script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input", "keydown", "change"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs-->
+    <script type="module" src="/assets/client-7rswe7e0.js"></script>
+</body>
+</html>

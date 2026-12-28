@@ -1,0 +1,122 @@
+# Authoring and Embedding Blueprints
+
+How a blueprint folder is structured, how it becomes an embedded deterministic Blood asset bundle, and how to add or modify official blueprints safely.
+
+---
+
+## Anatomy of a blueprint folder
+
+A blueprint is a directory — the directory name **is** the blueprint name — containing any mix of these entries:
+
+| Entry                       | Role                                                                                                                                                                                                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main.ss`                   | **Required.** The SoupyScript entry point executed for every container render. A blueprint missing `main.ss` fails generation with the `E101` diagnostic.                                                                                                                                               |
+| `<name>.teso`               | TemplateSoup templates, referenced by `render-file "<name>" as "<output>"` (the `.teso` extension is implicit in the lookup). Templates can carry their own front matter (`/include-if`, `/include-for`, `/file-name`).                                                                                 |
+| `<name>.ss`                 | Additional SoupyScript files pulled in with `import-file` (e.g. `typescript.imports` resolves `typescript.imports.teso`/`.ss` candidates).                                                                                                                                                              |
+| `_root_/`                   | The root-copy convention: everything under `_root_/` is rendered to the output root `/` automatically before `main.ss` executes. Dotfiles (`.gitignore`, `.env`), the `Dockerfile`, and executable scripts like `gradlew` live here because output paths cannot otherwise escape the working directory. |
+| static folders (`libs/`, …) | Plain asset trees copied verbatim with `copy-folder` or rendered template-by-template with `render-folder`.                                                                                                                                                                                             |
+| `_modifiers_/<name>.teso`   | Custom modifier scripts: unknown modifier resolution checks `_modifiers_/` before failing, extending the `                                                                                                                                                                                              |
+
+### `main.ss` front matter
+
+The leading front-matter block (between `-----` fences) serves two purposes:
+
+```text
+-----
+Product-name : Example Product
+Company-name : Example Company
+symbols-to-load : typescript, mongodb_typescript
+-----
+```
+
+1. **Default configuration values.** Each `key : value` pair is seeded into the generation context as a string variable before execution. The model's own `main.tconfig` values and container variables layer on top — blueprint front matter is the fallback, which is why blueprints ship neutral `Example Product`/`Example Company` placeholders.
+1. **`symbols-to-load`.** A comma-separated list of language symbol libraries loaded into the context. Valid values are `typescript`, `mongodb_typescript`, `java`, and `noMocking`. They switch the behavior of the `typename` and `default-value` modifiers (TypeScript vs Java type names and defaults) and mock-data generation.
+
+### Scripting model in one paragraph
+
+`main.ss` is line-oriented SoupyScript: `for`/`if`/`func` blocks, `set`/`set-str` assignments (multi-line `set-str` blocks interpolate `{{ expr }}` inline), `render-file`/`render-folder`/`copy-folder`/`copy-file` artifact statements, `announce` logging, and `fatal-error` for deterministic aborts. Templates see the model through wrapper objects — `@container`, `module`, `entity`, `property`, `api`, `service`, `view` — whose exact member sets are documented in the [modelhike scripting reference](/reference/templates/index.md). Output paths are always relative to `working_dir`, which scripts retarget with `set working_dir = ...` or multi-line `set-str` composition.
+
+---
+
+## The deterministic embedding pipeline
+
+`tools/embed_blueprints.blood` regenerates `src/embedded/*.blood` from `resources/blueprints/`. Run it from the package directory with:
+
+```sh
+blood run modelhike_blueprints.embedding.main
+```
+
+It is deterministic: same resource tree, same generated Blood source, byte for byte. Blood has no compile-time file access (`@deriver` runs pure code with no `std.sys.Fs`), so the bundles are generated by this Blood tool and committed; the tests pin the result.
+
+### What the generator does
+
+1. **Sorted recursive walk.** `Fs.list` recursion collects files, skips `.DS_Store`, and sorts by path components — the same order Python `Path` comparisons produce (`base-service-files/...` before `base-service-files-src/...`). Asset order in the bundle is therefore stable across platforms.
+1. **SHA-256 per asset.** `std.crypto.sha256` + `std.enc.hex_32` over the exact file bytes becomes the `EmbeddedAsset.sha256` integrity digest.
+1. **POSIX mode capture.** `Fs.stat(path).mode & 0o7777` preserves the full permission bits as a decimal `u32` — this is how `gradlew` keeps its executable bit (mode `493` = `0o755`) through embedding, artifact metadata, and dry-run inspection.
+1. **Text vs binary classification.** Files passing `std.bytes.validate_utf8` embed as `modelhike.AssetContent.text(...)`; anything else (e.g. `gradle-wrapper.jar`) embeds as `modelhike.AssetContent.binary_base64(...)` via `std.enc.base64_str` and decodes back to exact bytes at runtime.
+1. **Blood string escaping.** The emitter escapes `\`, `"`, newline, carriage return, tab, control characters below `0x20` as `\uXXXX`, and — critically — `$` as `$$`, because `$` starts interpolation in Blood string literals. Without that rule every template variable would corrupt the generated source.
+1. **One private constructor per asset** (`<symbol>_asset_<idx>`) plus one public accessor `embedded_<symbol>() -> modelhike.BlueprintAssetBundle` that pushes assets in sorted order into `BlueprintAssetBundle.new("<name>", assets)`.
+1. **Generated test pins.** `src/embedded/embedded_tests.blood` is emitted alongside the bundles: canonical name ordering and `has_blueprint` membership, per-bundle asset counts, and per-asset SHA-256 digest, mode, text/binary classification, and executable-bit assertions. Updating resources and regenerating updates the tests automatically.
+1. **Generated finder.** `src/official_finder.blood` is emitted from the same `blueprint_specs()` table: `blueprints_available()` lists the names in order and `bundle(name)` dispatches to each `embedded_<symbol>()`.
+1. **Capability manifest.** Every official blueprint directory must contain `blueprint.json` matching `modelhike.BlueprintCapabilities` with `schemaVersion: 1` and `name` equal to the directory name. The embedding tool validates this before writing bundles and embeds the manifest as a regular bundle asset; `BlueprintAssetBundle.capabilities()` decodes it at runtime and `OfficialBlueprintFinder.capabilities(name)` wraps it.
+
+The blueprint table at the top of the tool maps directory names to Blood symbols:
+
+```blood
+priv fn blueprint_specs() -> Vec<BlueprintSpec> {
+    [
+        BlueprintSpec { dir: "playground-mock-backend-js", symbol: "playground_mock_backend_js" },
+        BlueprintSpec { dir: "playground-mock-ui-js", symbol: "playground_mock_ui_js" },
+        BlueprintSpec { dir: "api-nestjs-monorepo", symbol: "api_nestjs_monorepo" },
+        BlueprintSpec { dir: "api-springboot-monorepo", symbol: "api_springboot_monorepo" },
+        BlueprintSpec { dir: "web-react-app", symbol: "web_react_app" },
+    ].to_vec()
+}
+```
+
+### Regenerating
+
+```sh
+blood run modelhike_blueprints.embedding.main
+# generated src/embedded/playground_mock_backend_js.blood assets=8 bytes=...
+# generated src/embedded/playground_mock_ui_js.blood assets=7 bytes=...
+# generated src/embedded/api_nestjs_monorepo.blood assets=51 bytes=...
+# generated src/embedded/api_springboot_monorepo.blood assets=43 bytes=...
+# generated src/embedded/web_react_app.blood assets=17 bytes=...
+```
+
+Always regenerate after touching `resources/blueprints/` — the generated tests pin every asset's digest, mode, and classification, so a stale embed fails the suite.
+
+---
+
+## Adding a new official blueprint
+
+1. **Create the source folder** `resources/blueprints/<new-blueprint>/` with a valid `main.ss`, templates, `_root_/` assets, and static files. Mark scripts executable with `chmod +x` before embedding if their executable bit matters — the mode is captured at embed time and carried on copied artifacts as metadata.
+1. **Register it in `tools/embed_blueprints.blood`** — add a `BlueprintSpec { dir: "<new-blueprint>", symbol: "<new_blueprint_symbol>" }` entry to `blueprint_specs()`.
+1. **Regenerate** with `blood run modelhike_blueprints.embedding.main` and verify the reported asset count. This updates `src/embedded/<symbol>.blood`, `src/embedded/embedded_tests.blood` (counts, digests, modes, classification, finder contract), and `src/official_finder.blood` (canonical list and `bundle(name)` dispatch).
+1. **Extend `src/official_finder_tests.blood`** only with blueprint-specific behavior checks (smoke execution); the spec-derived contracts are already covered by the generated tests.
+
+## Modifying an existing blueprint
+
+1. Edit only `resources/blueprints/<name>/` — never `src/embedded/*.blood` by hand.
+1. Regenerate with `blood run modelhike_blueprints.embedding.main`.
+1. The generated `src/embedded/embedded_tests.blood` refreshes its counts, digests, modes, and classification pins automatically; update hand-written behavior tests in `src/official_finder_tests.blood` only when behavior or expectations changed.
+1. Run the full verification gate below.
+
+## Testing blueprints locally
+
+| Method                                                                     | What it proves                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BLOOD_NO_VERDICT_CACHE=1 blood test`                                      | Finder contract, asset counts, SHA-256 integrity, binary round-trip, mode preservation, `main.ss` smoke execution against a fixture model — all in memory.                                                      |
+| `blood run modelhike_blueprints.main`                                      | End-to-end dry-run render of the first container of the built-in Registry model; `--blueprint all` smokes every blueprint, `--input <file>` uses your own model, `--output <dir>` persists for real inspection. |
+| `modelhike dry-run --input <model-dir>` (from the `modelhike-cli` package) | The production engine path: blueprint resolution through `OfficialBlueprintFinder`, full validation diagnostics, artifact tree preview.                                                                         |
+| `modelhike dry-run --blueprints <dir>`                                     | Overlay testing: a local blueprint directory shadows or extends the official set without recompiling anything.                                                                                                  |
+
+## Verification gate
+
+```sh
+blood run modelhike_blueprints.embedding.main   # after resource edits
+blood check
+blood lint modelhike_blueprints
+BLOOD_NO_VERDICT_CACHE=1 blood test
+```

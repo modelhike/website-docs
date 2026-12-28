@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a1128">
+  <link rel="preload" href="/brand/wremena-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/brand/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Rules | ModelHike Docs</title>
+  <meta name="description" content="Rules reference for ModelHike.">
+  <link rel="canonical" href="https://docs.modelhike.com/reference/dsl/rules/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ModelHike Docs">
+  <meta property="og:title" content="Rules | ModelHike Docs">
+  <meta property="og:description" content="Rules reference for ModelHike.">
+  <meta property="og:url" content="https://docs.modelhike.com/reference/dsl/rules/">
+  <meta property="og:image" content="https://docs.modelhike.com/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rules | ModelHike Docs">
+  <meta name="twitter:description" content="Rules reference for ModelHike.">
+  <meta name="twitter:image" content="https://docs.modelhike.com/brand/og.png">
+  <link rel="icon" href="/brand/modelhike-mark.svg">
+  <link rel="alternate" type="text/markdown" href="/reference/dsl/rules/index.md">
+  <link rel="stylesheet" href="/assets/client-4ypp2epz.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.modelhike.com/#organization","name":"ModelHike","url":"https://modelhike.com/","logo":"https://docs.modelhike.com/brand/modelhike-mark.svg"},{"@type":"WebSite","@id":"https://docs.modelhike.com/#website","name":"ModelHike Docs","url":"https://docs.modelhike.com","publisher":{"@id":"https://docs.modelhike.com/#organization"}},{"@type":"TechArticle","headline":"Rules | ModelHike Docs","description":"Rules reference for ModelHike.","url":"https://docs.modelhike.com/reference/dsl/rules/","mainEntityOfPage":"https://docs.modelhike.com/reference/dsl/rules/","isPartOf":{"@id":"https://docs.modelhike.com/#website"},"publisher":{"@id":"https://docs.modelhike.com/#organization"}}]}</script>
+</head>
+<body>
+  <div id="docs-root"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><div class="masthead-inner"><a class="wordmark" href="/" aria-label="ModelHike documentation home"><span class="brand-icon" aria-hidden="true"></span>ModelHike <span class="brand-docs">Docs</span></a><div id="search-island" class="island"><button data-hk="search-00" type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><dialog data-hk="search-01" class="search-dialog" aria-labelledby="search-title"><h2 id="search-title" class="sr-only">Search documentation</h2><div class="search-dialog-top"><span class="search-icon search-input-icon" aria-hidden="true"></span><form role="search"><input aria-label="Search query" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" aria-activedescendant="search-result-0" placeholder="Search commands, guides, and syntax…" type="search" role="combobox" value=""></form><button class="search-close" type="button" aria-label="Close search"><kbd>esc</kbd></button></div><div class="search-results"><div class="search-results-head"><span class="search-results-label">Jump to</span><!--$--><!--/--></div><!--$--><!--/--><ul id="search-results" role="listbox" aria-label="Search results"><li data-hk="search-040" id="search-result-0" role="option" aria-selected="true"><a href="/model-lab/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Try the model lab</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-043" id="search-result-1" role="option" aria-selected="false"><a href="/quickstart/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Quickstart</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-046" id="search-result-2" role="option" aria-selected="false"><a href="/reference/cli/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>CLI commands</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-049" id="search-result-3" role="option" aria-selected="false"><a href="/reference/dsl/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>DSL specifications</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li></ul></div><div class="search-footer" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span class="search-footer-spacer"></span><span>ModelHike Docs</span></div></dialog></div><a class="github-link" href="https://github.com/modelhike/modelhike-monorepo">GitHub <span aria-hidden="true">↗</span></a></div><nav class="masthead-nav" aria-label="Primary"><a href="/guides/model/">Guides</a><a href="/reference/cli/" aria-current="page">Reference</a><a href="/blueprints/">Blueprints</a><a href="/model-lab/">Model lab</a></nav></header><div class="site-grid"><aside class="desktop-nav"><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav></aside><div class="mobile-navigation"><details class="mobile-nav"><summary>Browse documentation</summary><!--$--><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav><!--/--></details></div><main id="main" class="doc-content" tabindex="-1"><!--$--><div class="breadcrumb-bar"><p class="breadcrumb"><a href="/">Docs</a><span aria-hidden="true">/</span><!--$--><a href="/reference/dsl/">DSL specifications</a><!--/--><span aria-hidden="true">/</span><span aria-current="page">Rules</span></p></div><!--/--><!--$--><div class="mobile-doc-actions"><div class="doc-actions" role="group" aria-label="Page actions"><!--$--><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/rules/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/rules.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/rules/index.md">Markdown</a></div></div><!--/--><!--$--><details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#why-rules">Why Rules?</a></li><li><a href="#new-element-rules-block">New Element: Rules Block</a></li><li><a href="#rule-types-overview">Rule Types Overview</a></li><li><a href="#1-conditional-rules-whenthen">1. Conditional Rules (when/then)</a></li><li class="toc-nested"><a href="#syntax">Syntax</a></li><li class="toc-nested"><a href="#hit-policies">Hit Policies</a></li><li class="toc-nested"><a href="#multi-action-rules">Multi-action rules</a></li><li><a href="#2-decision-tables">2. Decision Tables</a></li><li class="toc-nested"><a href="#syntax-1">Syntax</a></li><li class="toc-nested"><a href="#why-tables-matter">Why tables matter</a></li><li><a href="#3-decision-trees">3. Decision Trees</a></li><li class="toc-nested"><a href="#syntax-mapping-folder-tree---decision-tree">Syntax Mapping (folder tree -> decision tree)</a></li><li class="toc-nested"><a href="#before--after-loan-eligibility">Before / After: Loan Eligibility</a></li><li class="toc-nested"><a href="#when-a-leaf-needs-multiple-actions">When a leaf needs multiple actions</a></li><li class="toc-nested"><a href="#two-level-branching-tax-bracket-example">Two-level branching (Tax Bracket example)</a></li><li class="toc-nested"><a href="#flat-conditions-replacing-overkill-if-else">Flat conditions (replacing overkill if-else)</a></li><li class="toc-nested"><a href="#tree-vs-table-vs-conditional-rules-vs-if-else">Tree vs Table vs Conditional Rules vs If-Else</a></li><li class="toc-nested"><a href="#parser-notes">Parser Notes</a></li><li class="toc-nested"><a href="#ascii-fallback">ASCII Fallback</a></li><li><a href="#4-scoring-rules">4. Scoring Rules</a></li><li class="toc-nested"><a href="#syntax-2">Syntax</a></li><li><a href="#5-matchingfiltering-rules">5. Matching/Filtering Rules</a></li><li class="toc-nested"><a href="#syntax-3">Syntax</a></li><li class="toc-nested"><a href="#another-example-ticket-assignment">Another example: Ticket Assignment</a></li><li><a href="#6-formula-rules">6. Formula Rules</a></li><li class="toc-nested"><a href="#syntax-4">Syntax</a></li><li><a href="#7-constraint-rules-cross-entity-validation">7. Constraint Rules (Cross-Entity Validation)</a></li><li class="toc-nested"><a href="#syntax-5">Syntax</a></li><li><a href="#8-rule-composition-decision-chains">8. Rule Composition (Decision Chains)</a></li><li class="toc-nested"><a href="#syntax-6">Syntax</a></li><li><a href="#invoking-rules-from-flows">Invoking Rules from Flows</a></li><li><a href="#invoking-rules-from-lifecycle-entryexit">Invoking Rules from Lifecycle Entry/Exit</a></li><li><a href="#rules-vs-codelogic-vs-flow">Rules vs Codelogic vs Flow</a></li><li><a href="#hit-policy-visual-reference">Hit Policy Visual Reference</a></li><li><a href="#comprehensive-example-e-commerce-pricing-engine">Comprehensive Example: E-Commerce Pricing Engine</a></li><li class="toc-nested"><a href="#what-this-demonstrates">What this demonstrates</a></li><li><a href="#what-the-blueprint-emits">What the Blueprint Emits</a></li><li><a href="#updated-coverage-assessment">Updated Coverage Assessment</a></li></ul></nav></details><!--/--><!--$--><article ><h1 id="modelhike-rules-dsl-declare-your-decisions" >ModelHike Rules DSL: Declare Your Decisions</h1><p ><strong >Informed by:</strong> DMN (Decision Model and Notation), Drools DRL, FEEL expressions, decision tables, decision trees</p><hr /><h2 id="why-rules" ><a class="heading-link" href="#why-rules"><!--$-->Why Rules?<!--/--><span aria-hidden="true">#</span></a></h2><p >The unified Flow DSL handles state machines and orchestration. The entity DSL handles data and APIs. But the hardest 5-10% of business logic isn't flow or data. It's <strong >decisions</strong>: pricing, eligibility, risk scoring, routing, allocation, compliance checks, discount calculations, insurance premiums, loan approvals.</p><p >This logic currently falls through to imperative codelogic (<code >|> IF / |> ELSE / assign</code>). But decisions are fundamentally declarative: given these inputs, evaluate these conditions, produce this output. They shouldn't be coded. They should be declared.</p><hr /><h2 id="new-element-rules-block" ><a class="heading-link" href="#new-element-rules-block"><!--$-->New Element: Rules Block<!--/--><span aria-hidden="true">#</span></a></h2><p >Rules use a <code >??????</code> underline. The <code >?</code> character literally means "question", which is what a decision answers.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Rule Set Name</span>
+<span class="mh-cmt">?????????????</span></code></pre></div><p >The <code >?</code> underline joins the visual family:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Element</th><th >Underline</th><th >Suggests</th></tr></thead><tbody ><tr ><td >Class</td><td ><code >=====</code></td><td >Structure, definition</td></tr><tr ><td >DTO</td><td ><code >/===/</code></td><td >Projection, slicing</td></tr><tr ><td >UIView</td><td ><code >~~~~</code></td><td >Visual, screen</td></tr><tr ><td >Flow</td><td ><code >>>>>>></code></td><td >Direction, progression</td></tr><tr ><td >Infra</td><td ><code >++++++</code></td><td >Infrastructure, nodes</td></tr><tr ><td ><strong >Rules</strong></td><td ><code >??????</code></td><td ><strong >Decision, question, evaluation</strong></td></tr></tbody></table></div><p >Rules blocks live inside modules, alongside classes, DTOs, and flows. Rules can also be invoked from flows using <code >decide @"Rule Set Name" with (inputs) -> result</code>.</p><hr /><h2 id="rule-types-overview" ><a class="heading-link" href="#rule-types-overview"><!--$-->Rule Types Overview<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Type</th><th >Use when</th><th >Section</th></tr></thead><tbody ><tr ><td ><strong >Conditional rules</strong> (when/then)</td><td >Simple if-this-then-that business rules</td><td >1</td></tr><tr ><td ><strong >Decision table</strong></td><td >Tabular multi-condition evaluation with hit policies</td><td >2</td></tr><tr ><td ><strong >Decision tree</strong></td><td >Nested hierarchical branching</td><td >3</td></tr><tr ><td ><strong >Scoring rules</strong></td><td >Weighted criteria evaluation producing a score</td><td >4</td></tr><tr ><td ><strong >Matching/filtering rules</strong></td><td >Multi-criteria entity matching with ranking</td><td >5</td></tr><tr ><td ><strong >Formula rules</strong></td><td >Named calculations with conditional branches</td><td >6</td></tr><tr ><td ><strong >Constraint rules</strong></td><td >Cross-entity validation beyond single-field constraints</td><td >7</td></tr><tr ><td ><strong >Rule composition</strong></td><td >Chaining decisions: output of one feeds input of another</td><td >8</td></tr></tbody></table></div><hr /><h2 id="1-conditional-rules-whenthen" ><a class="heading-link" href="#1-conditional-rules-whenthen"><!--$-->1. Conditional Rules (when/then)<!--/--><span aria-hidden="true">#</span></a></h2><p >The simplest form. Each rule has a name, a condition, and actions. Rules fire independently.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Discount Module ===</span>
+
+<span class="mh-name">Customer Discount Rules</span>
+<span class="mh-cmt">???????????????????????</span>
+<span class="c-key">@ input::</span> customer: <span class="mh-type">Customer</span>, order: <span class="mh-type">Order</span>
+<span class="c-key">@ output::</span> discount: <span class="mh-type">Float</span>
+
+<span class="c-key">rule</span> loyaltyDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.yearsActive &gt;= <span class="c-num">5</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discount = <span class="c-num">10</span>%
+
+<span class="c-key">rule</span> bulkDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.items.count &gt;= <span class="c-num">100</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discount = <span class="c-num">18</span>%
+
+<span class="c-key">rule</span> bulkDiscountMedium
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.items.count &gt;= <span class="c-num">50</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discount = <span class="c-num">12</span>%
+
+<span class="c-key">rule</span> bulkDiscountSmall
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.items.count &gt;= <span class="c-num">10</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discount = <span class="c-num">5</span>%
+
+<span class="c-key">rule</span> newCustomerWelcome
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.ordersCount == <span class="c-num">0</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discount = <span class="c-num">15</span>%
+
+<span class="c-key">rule</span> noDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: <span class="c-key">otherwise</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discount = <span class="c-num">0</span>%
+
+priority: loyaltyDiscount &gt; bulkDiscount &gt; bulkDiscountMedium &gt; bulkDiscountSmall &gt; newCustomerWelcome &gt; noDiscount</code></pre></div><h3 id="syntax" ><a class="heading-link" href="#syntax"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >@ input::</code> declares what data the rule set evaluates against.</li><li ><code >@ output::</code> declares what the rule set produces.</li><li ><code >rule name</code> starts a rule. <code >|</code> block scoping for body.</li><li ><code >| when:</code> is the condition (uses ModelHike expression syntax).</li><li ><code >| then:</code> is the action (assignment, call, notify, emit, etc.).</li><li ><code >| otherwise</code> matches when no other rule matched (default/fallback).</li><li ><code >priority:</code> declares explicit ordering. Higher priority rules are evaluated first. First matching rule wins (unless hit policy says otherwise).</li></ul><h3 id="hit-policies" ><a class="heading-link" href="#hit-policies"><!--$-->Hit Policies<!--/--><span aria-hidden="true">#</span></a></h3><p >Borrowed from DMN. Declared on the rules block:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Customer Discount Rules</span>
+<span class="mh-cmt">???????????????????????</span>
+<span class="c-key">@ hit::</span> first               <span class="mh-cmt">-- first matching rule wins (default)</span></code></pre></div><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Hit Policy</th><th >Meaning</th></tr></thead><tbody ><tr ><td ><code >first</code></td><td >First matching rule wins. Rules evaluated in priority order. <strong >(Default)</strong></td></tr><tr ><td ><code >unique</code></td><td >Exactly one rule must match. Error if zero or multiple match.</td></tr><tr ><td ><code >any</code></td><td >Multiple rules may match but must all produce the same output. Error on conflict.</td></tr><tr ><td ><code >collect</code></td><td >All matching rules fire. Outputs collected as a list.</td></tr><tr ><td ><code >collect sum</code></td><td >All matching rules fire. Numeric outputs are summed.</td></tr><tr ><td ><code >collect max</code></td><td >All matching rules fire. Maximum output wins.</td></tr><tr ><td ><code >collect min</code></td><td >All matching rules fire. Minimum output wins.</td></tr><tr ><td ><code >priority</code></td><td >All matching rules fire. Output with highest priority wins.</td></tr></tbody></table></div><h3 id="multi-action-rules" ><a class="heading-link" href="#multi-action-rules"><!--$-->Multi-action rules<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="c-key">rule</span> fraudAlert
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.total &gt; <span class="c-num">10000</span> &amp;&amp; customer.country in riskCountries
+<span class="mh-rule">|</span> <span class="c-key">then</span>:
+<span class="mh-rule">|</span> | assign risk = <span class="c-str">&quot;HIGH&quot;</span>
+<span class="mh-rule">|</span> | notify team(<span class="mh-type">Fraud</span>), template: fraud_alert
+<span class="mh-rule">|</span> | emit <span class="mh-type">FraudAlertRaised</span>
+<span class="mh-rule">|</span> | call holdOrder(order.id)</code></pre></div><p ><code >| then:</code> can be a single-line assignment or a <code >|</code> block with multiple actions using the same keywords as flow/codelogic.</p><hr /><h2 id="2-decision-tables" ><a class="heading-link" href="#2-decision-tables"><!--$-->2. Decision Tables<!--/--><span aria-hidden="true">#</span></a></h2><p >Tabular rules where each row is a rule. Columns are inputs and outputs. Directly inspired by DMN decision tables.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Shipping Module ===</span>
+
+<span class="mh-name">Shipping Rate Table</span>
+<span class="mh-cmt">???????????????????</span>
+<span class="c-key">@ hit::</span> first
+<span class="c-key">@ input::</span> weight: <span class="mh-type">Float</span>, destination: <span class="mh-type">String</span>, memberTier: <span class="mh-type">String</span>
+<span class="c-key">@ output::</span> rate: <span class="mh-type">Float</span>, carrier: <span class="mh-type">String</span>
+
+<span class="mh-rule">|</span> weight     | destination  | memberTier   || rate   | carrier     |
+<span class="mh-rule">|</span> <span class="mh-cmt">---------- | ------------ | ------------ || ------ | ----------- |</span>
+<span class="mh-rule">|</span> &lt; <span class="c-num">1</span>        | <span class="c-str">&quot;DOMESTIC&quot;</span>   | -            || <span class="c-num">5.99</span>   | <span class="c-str">&quot;USPS&quot;</span>      |
+<span class="mh-rule">|</span> <span class="c-num">1</span>..<span class="c-num">5</span>       | <span class="c-str">&quot;DOMESTIC&quot;</span>   | -            || <span class="c-num">9.99</span>   | <span class="c-str">&quot;USPS&quot;</span>      |
+<span class="mh-rule">|</span> <span class="c-num">5</span>..<span class="c-num">20</span>      | <span class="c-str">&quot;DOMESTIC&quot;</span>   | -            || <span class="c-num">14.99</span>  | <span class="c-str">&quot;UPS&quot;</span>       |
+<span class="mh-rule">|</span> &gt; <span class="c-num">20</span>       | <span class="c-str">&quot;DOMESTIC&quot;</span>   | -            || <span class="c-num">24.99</span>  | <span class="c-str">&quot;UPS&quot;</span>       |
+<span class="mh-rule">|</span> &lt; <span class="c-num">1</span>        | <span class="c-str">&quot;INTL&quot;</span>       | -            || <span class="c-num">15.99</span>  | <span class="c-str">&quot;FedEx&quot;</span>     |
+<span class="mh-rule">|</span> <span class="c-num">1</span>..<span class="c-num">5</span>       | <span class="c-str">&quot;INTL&quot;</span>       | -            || <span class="c-num">29.99</span>  | <span class="c-str">&quot;FedEx&quot;</span>     |
+<span class="mh-rule">|</span> &gt; <span class="c-num">5</span>        | <span class="c-str">&quot;INTL&quot;</span>       | -            || <span class="c-num">49.99</span>  | <span class="c-str">&quot;DHL&quot;</span>       |
+<span class="mh-rule">|</span> -          | <span class="c-str">&quot;DOMESTIC&quot;</span>   | <span class="c-str">&quot;PREMIUM&quot;</span>    || <span class="c-num">0.00</span>   | <span class="c-str">&quot;UPS&quot;</span>       |
+<span class="mh-rule">|</span> -          | <span class="c-str">&quot;INTL&quot;</span>       | <span class="c-str">&quot;PREMIUM&quot;</span>    || <span class="c-num">0.00</span>   | <span class="c-str">&quot;DHL&quot;</span>       |</code></pre></div><h3 id="syntax-1" ><a class="heading-link" href="#syntax-1"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >||</code> separates input columns from output columns. Visual divider.</li><li ><code >-</code> in a cell means "any value" (don't care / wildcard).</li><li ><code >&lt; 1</code>, <code >1..5</code>, <code >> 20</code> are range expressions (FEEL-inspired).</li><li ><code >"DOMESTIC"</code> is an exact match.</li><li >Rows are evaluated top to bottom. Hit policy determines behavior.</li><li >The header row names match <code >@ input::</code> and <code >@ output::</code> parameters.</li></ul><h3 id="why-tables-matter" ><a class="heading-link" href="#why-tables-matter"><!--$-->Why tables matter<!--/--><span aria-hidden="true">#</span></a></h3><p >The shipping rate example is 9 rows. The imperative equivalent is 9 nested <code >if/else</code> branches, typically 40-60 lines. More importantly: a business user can read and modify the table without touching code.</p><hr /><h2 id="3-decision-trees" ><a class="heading-link" href="#3-decision-trees"><!--$-->3. Decision Trees<!--/--><span aria-hidden="true">#</span></a></h2><p >Hierarchical branching where each level narrows the decision. Uses a visual tree syntax inspired by the <code >tree</code> command's folder output. The tree IS the visual. Every branch, every leaf, the shape of the decision is the shape of the text.</p><h3 id="syntax-mapping-folder-tree---decision-tree" ><a class="heading-link" href="#syntax-mapping-folder-tree---decision-tree"><!--$-->Syntax Mapping (folder tree -> decision tree)<!--/--><span aria-hidden="true">#</span></a></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Folder tree</th><th >Decision tree</th></tr></thead><tbody ><tr ><td ><code >├── subfolder/</code></td><td ><code >├──[ condition</code> (branching condition, has siblings)</td></tr><tr ><td ><code >└── subfolder/</code></td><td ><code >└──[ condition</code> (last branch at this level)</td></tr><tr ><td ><code >│</code></td><td ><code >│</code> (vertical continuation line)</td></tr><tr ><td ><code >├── file.txt</code></td><td ><code >├── action</code> (leaf: set a value, one-liner)</td></tr><tr ><td >Multi-line file content</td><td ><code >├── action</code> + <code >│  | block</code> for multi-line actions</td></tr></tbody></table></div><p >Rules:</p><ul ><li ><code >├──[</code> and <code >└──[</code> open condition branches (the <code >[</code> signals opening a guard). No closing bracket needed; the condition runs to end of line.</li><li >Lines without <code >[</code> are leaf actions (assignments, calls, etc.).</li><li >Multi-line action blocks use <code >|</code> prefix under the leaf.</li><li >The ruleset header (<code >??????</code>) is the root. No root folder line needed.</li><li >Indent depth = tree depth. Standard <code >│   </code> prefix for continuation.</li></ul><h3 id="before--after-loan-eligibility" ><a class="heading-link" href="#before--after-loan-eligibility"><!--$-->Before / After: Loan Eligibility<!--/--><span aria-hidden="true">#</span></a></h3><p >The same logic as deeply nested if-else versus the visual tree:</p><p ><strong >Old (codelogic if-else):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>|&gt; IF applicant.creditScore &gt;= 750
+| |&gt; IF loanAmount &lt;= 500000
+| | decision = &quot;APPROVED&quot;, maxAmount = 500000, rate = 3.5%
+| |&gt; ELSE
+| | decision = &quot;REFER&quot;, maxAmount = 500000, rate = 4.0%
+|&gt; ELSEIF applicant.creditScore &gt;= 650
+| |&gt; IF applicant.debtToIncome &lt; 0.36
+| | |&gt; IF loanAmount &lt;= 300000
+...</code></pre></div><p ><strong >New (visual tree):</strong></p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Lending Module ===</span>
+
+<span class="mh-name">Loan Eligibility Tree</span>
+<span class="mh-cmt">?????????????????????</span>
+<span class="c-key">@ input::</span> applicant: <span class="mh-type">Applicant</span>, loanAmount: <span class="mh-type">Float</span>
+<span class="c-key">@ output::</span> decision: <span class="mh-type">String</span>, maxAmount: <span class="mh-type">Float</span>, rate: <span class="mh-type">Float</span>
+
+├──[ applicant.creditScore &gt;= <span class="c-num">750</span>
+│   ├──[ loanAmount &lt;= <span class="c-num">500000</span>
+│   │   └── decision = <span class="c-str">&quot;APPROVED&quot;</span>, maxAmount = <span class="c-num">500000</span>, rate = <span class="c-num">3.5</span>%
+│   └──[ loanAmount &gt; <span class="c-num">500000</span>
+│       └── decision = <span class="c-str">&quot;REFER&quot;</span>, maxAmount = <span class="c-num">500000</span>, rate = <span class="c-num">4.0</span>%
+├──[ applicant.creditScore &gt;= <span class="c-num">650</span>
+│   ├──[ applicant.debtToIncome &lt; <span class="c-num">0.36</span>
+│   │   ├──[ loanAmount &lt;= <span class="c-num">300000</span>
+│   │   │   └── decision = <span class="c-str">&quot;APPROVED&quot;</span>, maxAmount = <span class="c-num">300000</span>, rate = <span class="c-num">5.0</span>%
+│   │   └──[ loanAmount &gt; <span class="c-num">300000</span>
+│   │       └── decision = <span class="c-str">&quot;DENIED&quot;</span>, maxAmount = <span class="c-num">300000</span>, rate = <span class="c-num">0</span>
+│   └──[ applicant.debtToIncome &gt;= <span class="c-num">0.36</span>
+│       └── decision = <span class="c-str">&quot;DENIED&quot;</span>, maxAmount = <span class="c-num">0</span>, rate = <span class="c-num">0</span>
+├──[ applicant.creditScore &gt;= <span class="c-num">500</span>
+│   ├──[ applicant.hasCoSigner
+│   │   └── decision = <span class="c-str">&quot;APPROVED&quot;</span>, maxAmount = <span class="c-num">100000</span>, rate = <span class="c-num">8.5</span>%
+│   └──[ !applicant.hasCoSigner
+│       └── decision = <span class="c-str">&quot;DENIED&quot;</span>, maxAmount = <span class="c-num">0</span>, rate = <span class="c-num">0</span>
+└──[ <span class="c-key">otherwise</span>
+    └── decision = <span class="c-str">&quot;DENIED&quot;</span>, maxAmount = <span class="c-num">0</span>, rate = <span class="c-num">0</span></code></pre></div><p >You can literally see the tree. Every branch. Every leaf. The shape of the decision is the shape of the text.</p><h3 id="when-a-leaf-needs-multiple-actions" ><a class="heading-link" href="#when-a-leaf-needs-multiple-actions"><!--$-->When a leaf needs multiple actions<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Fraud Response Tree</span>
+<span class="mh-cmt">???????????????????</span>
+<span class="c-key">@ input::</span> transaction: <span class="mh-type">Transaction</span>, customer: <span class="mh-type">Customer</span>
+<span class="c-key">@ output::</span> action: <span class="mh-type">String</span>, riskLevel: <span class="mh-type">String</span>
+
+├──[ transaction.amount &gt; <span class="c-num">50000</span> &amp;&amp; customer.country in highRiskCountries
+│   └── action = <span class="c-str">&quot;BLOCK&quot;</span>, riskLevel = <span class="c-str">&quot;CRITICAL&quot;</span>
+│       | notify team(<span class="mh-type">Fraud</span>), template: fraud_critical
+│       | call holdTransaction(transaction.id)
+│       | emit <span class="mh-type">FraudAlertCritical</span>
+├──[ transaction.amount &gt; <span class="c-num">10000</span> &amp;&amp; customer.accountAge &lt; <span class="c-num">30</span>.days
+│   └── action = <span class="c-str">&quot;REVIEW&quot;</span>, riskLevel = <span class="c-str">&quot;HIGH&quot;</span>
+│       | notify team(<span class="mh-type">Fraud</span>), template: fraud_review
+│       | call flagForManualReview(transaction.id)
+├──[ transaction.velocity &gt; <span class="c-num">5</span>.perHour
+│   └── action = <span class="c-str">&quot;THROTTLE&quot;</span>, riskLevel = <span class="c-str">&quot;MEDIUM&quot;</span>
+│       | call applyRateLimit(customer.id)
+└──[ <span class="c-key">otherwise</span>
+    └── action = <span class="c-str">&quot;ALLOW&quot;</span>, riskLevel = <span class="c-str">&quot;LOW&quot;</span></code></pre></div><p >The <code >|</code> block under a leaf contains additional side effects. Same <code >|</code> scoping convention as everywhere else in ModelHike.</p><h3 id="two-level-branching-tax-bracket-example" ><a class="heading-link" href="#two-level-branching-tax-bracket-example"><!--$-->Two-level branching (Tax Bracket example)<!--/--><span aria-hidden="true">#</span></a></h3><p >When the decision branches on one field, then on a second field inside each branch, the tree makes the hierarchy explicit. A decision table would also work, but the tree communicates "first determine filing status, THEN determine bracket." A table treats all inputs as equal:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Tax Bracket Rules</span>
+<span class="mh-cmt">?????????????????</span>
+<span class="c-key">@ input::</span> income: <span class="mh-type">Float</span>, filingStatus: <span class="mh-type">String</span>
+<span class="c-key">@ output::</span> taxRate: <span class="mh-type">Float</span>, bracket: <span class="mh-type">String</span>
+
+├──[ filingStatus == <span class="c-str">&quot;SINGLE&quot;</span>
+│   ├──[ income &lt;= <span class="c-num">11000</span>
+│   │   └── taxRate = <span class="c-num">10</span>%, bracket = <span class="c-str">&quot;10%&quot;</span>
+│   ├──[ income &lt;= <span class="c-num">44725</span>
+│   │   └── taxRate = <span class="c-num">12</span>%, bracket = <span class="c-str">&quot;12%&quot;</span>
+│   ├──[ income &lt;= <span class="c-num">95375</span>
+│   │   └── taxRate = <span class="c-num">22</span>%, bracket = <span class="c-str">&quot;22%&quot;</span>
+│   ├──[ income &lt;= <span class="c-num">182100</span>
+│   │   └── taxRate = <span class="c-num">24</span>%, bracket = <span class="c-str">&quot;24%&quot;</span>
+│   ├──[ income &lt;= <span class="c-num">231250</span>
+│   │   └── taxRate = <span class="c-num">32</span>%, bracket = <span class="c-str">&quot;32%&quot;</span>
+│   ├──[ income &lt;= <span class="c-num">578125</span>
+│   │   └── taxRate = <span class="c-num">35</span>%, bracket = <span class="c-str">&quot;35%&quot;</span>
+│   └──[ income &gt; <span class="c-num">578125</span>
+│       └── taxRate = <span class="c-num">37</span>%, bracket = <span class="c-str">&quot;37%&quot;</span>
+└──[ filingStatus == <span class="c-str">&quot;MARRIED_JOINTLY&quot;</span>
+    ├──[ income &lt;= <span class="c-num">22000</span>
+    │   └── taxRate = <span class="c-num">10</span>%, bracket = <span class="c-str">&quot;10%&quot;</span>
+    ├──[ income &lt;= <span class="c-num">89450</span>
+    │   └── taxRate = <span class="c-num">12</span>%, bracket = <span class="c-str">&quot;12%&quot;</span>
+    ├──[ income &lt;= <span class="c-num">190750</span>
+    │   └── taxRate = <span class="c-num">22</span>%, bracket = <span class="c-str">&quot;22%&quot;</span>
+    └──[ income &gt; <span class="c-num">190750</span>
+        └── taxRate = <span class="c-num">24</span>%, bracket = <span class="c-str">&quot;24%&quot;</span></code></pre></div><h3 id="flat-conditions-replacing-overkill-if-else" ><a class="heading-link" href="#flat-conditions-replacing-overkill-if-else"><!--$-->Flat conditions (replacing overkill if-else)<!--/--><span aria-hidden="true">#</span></a></h3><p >When there's only one level of branching and each branch just sets values, the tree is cleaner than <code >|> IF / |> ELSEIF</code>:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Support Tier Routing</span>
+<span class="mh-cmt">????????????????????</span>
+<span class="c-key">@ input::</span> customer: <span class="mh-type">Customer</span>
+<span class="c-key">@ output::</span> queue: <span class="mh-type">String</span>, sla: <span class="mh-type">Duration</span>
+
+├──[ customer.tier == <span class="c-str">&quot;ENTERPRISE&quot;</span>
+│   └── queue = <span class="c-str">&quot;enterprise-support&quot;</span>, sla = <span class="c-num">1</span> hour
+├──[ customer.tier == <span class="c-str">&quot;PRO&quot;</span>
+│   └── queue = <span class="c-str">&quot;priority-support&quot;</span>, sla = <span class="c-num">4</span> hours
+├──[ customer.tier == <span class="c-str">&quot;FREE&quot;</span> &amp;&amp; customer.accountAge &gt; <span class="c-num">1</span>.year
+│   └── queue = <span class="c-str">&quot;standard-support&quot;</span>, sla = <span class="c-num">24</span> hours
+└──[ <span class="c-key">otherwise</span>
+    └── queue = <span class="c-str">&quot;general-queue&quot;</span>, sla = <span class="c-num">48</span> hours</code></pre></div><p >Four branches of visual tree vs ~12 lines of <code >|> IF / |> ELSEIF / |> ELSE</code>. The structure is instant.</p><h3 id="tree-vs-table-vs-conditional-rules-vs-if-else" ><a class="heading-link" href="#tree-vs-table-vs-conditional-rules-vs-if-else"><!--$-->Tree vs Table vs Conditional Rules vs If-Else<!--/--><span aria-hidden="true">#</span></a></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Pattern</th><th >Use when</th></tr></thead><tbody ><tr ><td ><strong >Decision table</strong></td><td >Multiple input columns combine to determine output. Conditions are orthogonal (any combo possible).</td></tr><tr ><td ><strong >Decision tree</strong></td><td >Conditions are hierarchical. You branch on one thing, then branch again inside that branch. The "shape" of the decision matters.</td></tr><tr ><td ><strong >Conditional rules</strong> (when/then)</td><td >Independent rules with priority. Rules don't nest; they compete.</td></tr><tr ><td ><strong >Simple if-else</strong> (<code >|> IF</code>)</td><td >Inside codelogic method bodies or flow blocks where you need imperative control flow, not a named reusable decision.</td></tr></tbody></table></div><p >The key signal: <strong >if the conditions are nested/hierarchical, use a tree. If the conditions are flat/orthogonal, use a table.</strong></p><p >Use the <strong >tree</strong> when conditions are hierarchical (branch on one thing, then branch again inside that branch). Use a <strong >decision table</strong> when conditions are flat/orthogonal (any combination of inputs maps to an output). Use <strong ><code >|> IF</code></strong> inside codelogic method bodies or flow blocks for imperative control flow, not named reusable decisions.</p><h3 id="parser-notes" ><a class="heading-link" href="#parser-notes"><!--$-->Parser Notes<!--/--><span aria-hidden="true">#</span></a></h3><p >Tree characters used by the parser:</p><ul ><li ><code >├</code> (U+251C, BOX DRAWINGS LIGHT VERTICAL AND RIGHT)</li><li ><code >└</code> (U+2514, BOX DRAWINGS LIGHT UP AND RIGHT)</li><li ><code >│</code> (U+2502, BOX DRAWINGS LIGHT VERTICAL)</li><li ><code >─</code> (U+2500, BOX DRAWINGS LIGHT HORIZONTAL)</li></ul><p >The parser looks for:</p><ol ><li ><code >├──[</code> or <code >└──[</code> at any indent level = condition node (branch).</li><li ><code >├──</code> or <code >└──</code> without <code >[</code> = leaf node (action).</li><li ><code >│</code> at line start = vertical continuation (skip during parsing, used for visual alignment).</li><li ><code >|</code> after a leaf = multi-line action block (same <code >|</code> convention as rest of ModelHike).</li></ol><p >Condition nodes gather their children (deeper-indented lines) until the next sibling at the same depth or the end of the tree.</p><p >The <code >[</code> on condition lines is NOT closed. This is intentional. Closing brackets would add visual noise and the condition naturally terminates at end-of-line. This mirrors how ModelHike's <code >{ constraints }</code> work on property lines.</p><h3 id="ascii-fallback" ><a class="heading-link" href="#ascii-fallback"><!--$-->ASCII Fallback<!--/--><span aria-hidden="true">#</span></a></h3><p >For environments that can't render box-drawing characters, an ASCII equivalent is accepted by the parser:</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>+--[ applicant.creditScore &gt;= 750
+|   +--[ loanAmount &lt;= 500000
+|   |   \-- decision = &quot;APPROVED&quot;, rate = 3.5%
+|   \--[ loanAmount &gt; 500000
+|       \-- decision = &quot;REFER&quot;, rate = 4.0%
+\--[ otherwise
+    \-- decision = &quot;DENIED&quot;, rate = 0</code></pre></div><p ><code >+--[</code> for branch, <code >\--</code> for last branch/leaf, <code >|</code> for continuation. The parser accepts both box-drawing and ASCII forms.</p><hr /><h2 id="4-scoring-rules" ><a class="heading-link" href="#4-scoring-rules"><!--$-->4. Scoring Rules<!--/--><span aria-hidden="true">#</span></a></h2><p >Weighted criteria evaluation that produces a numeric score. Used for risk assessment, lead scoring, credit scoring, matching quality.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Risk Module ===</span>
+
+<span class="mh-name">Customer Risk Score</span>
+<span class="mh-cmt">???????????????????</span>
+<span class="c-key">@ input::</span> customer: <span class="mh-type">Customer</span>, order: <span class="mh-type">Order</span>
+<span class="c-key">@ output::</span> riskScore: <span class="mh-type">Int</span>, riskLevel: <span class="mh-type">String</span>
+<span class="c-key">@ score::</span> range <span class="c-num">0</span>..<span class="c-num">100</span>
+
+score transactionSize
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.total &gt; <span class="c-num">50000</span>
+<span class="mh-rule">|</span> points: <span class="c-num">30</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.total &gt; <span class="c-num">10000</span>
+<span class="mh-rule">|</span> points: <span class="c-num">15</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.total &gt; <span class="c-num">1000</span>
+<span class="mh-rule">|</span> points: <span class="c-num">5</span>
+
+score countryRisk
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.country in highRiskCountries
+<span class="mh-rule">|</span> points: <span class="c-num">25</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.country in mediumRiskCountries
+<span class="mh-rule">|</span> points: <span class="c-num">10</span>
+
+score accountAge
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.createdAt &lt; <span class="c-num">30</span>.days.ago
+<span class="mh-rule">|</span> points: <span class="c-num">20</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.createdAt &lt; <span class="c-num">90</span>.days.ago
+<span class="mh-rule">|</span> points: <span class="c-num">10</span>
+
+score velocityCheck
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.ordersLast24h &gt; <span class="c-num">10</span>
+<span class="mh-rule">|</span> points: <span class="c-num">25</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.ordersLast24h &gt; <span class="c-num">5</span>
+<span class="mh-rule">|</span> points: <span class="c-num">15</span>
+
+classify riskLevel
+<span class="mh-rule">|</span> <span class="c-key">when</span>: riskScore &gt;= <span class="c-num">70</span> <span class="mh-rule">-&gt;</span> <span class="c-str">&quot;CRITICAL&quot;</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: riskScore &gt;= <span class="c-num">40</span> <span class="mh-rule">-&gt;</span> <span class="c-str">&quot;HIGH&quot;</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: riskScore &gt;= <span class="c-num">20</span> <span class="mh-rule">-&gt;</span> <span class="c-str">&quot;MEDIUM&quot;</span>
+<span class="mh-rule">|</span> <span class="c-key">otherwise</span>             <span class="mh-rule">-&gt;</span> <span class="c-str">&quot;LOW&quot;</span></code></pre></div><h3 id="syntax-2" ><a class="heading-link" href="#syntax-2"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >score name</code> declares a scoring criterion. Multiple <code >| when: / | points:</code> pairs within.</li><li >All matching score rules contribute points (additive by default).</li><li ><code >@ score:: range 0..100</code> caps the total score.</li><li ><code >classify</code> maps the final score to a category using threshold ranges.</li><li >The blueprint emits a function that evaluates all criteria, sums points, classifies, and returns the result.</li></ul><hr /><h2 id="5-matchingfiltering-rules" ><a class="heading-link" href="#5-matchingfiltering-rules"><!--$-->5. Matching/Filtering Rules<!--/--><span aria-hidden="true">#</span></a></h2><p >Multi-criteria entity matching with filtering, scoring, and ranking. For recommendations, assignment, eligibility matching.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Clinical Module ===</span>
+
+<span class="mh-name">Trial Match Rules</span>
+<span class="mh-cmt">?????????????????</span>
+<span class="c-key">@ input::</span> patient: <span class="mh-type">Patient</span>
+<span class="c-key">@ output::</span> matches: <span class="mh-type">Trial</span>[]
+<span class="c-key">@ source::</span> <span class="mh-type">Trial</span> where status == <span class="c-str">&quot;RECRUITING&quot;</span>
+
+filter
+<span class="mh-rule">|</span> include: patient.age in trial.ageRange
+<span class="mh-rule">|</span> include: patient.diagnosis in trial.diagnosisCodes
+<span class="mh-rule">|</span> exclude: patient.medications intersects trial.excludedMedications
+<span class="mh-rule">|</span> include: distance(patient.location, trial.siteLocation) &lt;= trial.maxRadiusKm
+
+rank
+<span class="mh-rule">|</span> by: trial.capacityRemaining / trial.capacityTotal desc    <span class="mh-cmt">-- prefer trials with more spots</span>
+<span class="mh-rule">|</span> by: distance(patient.location, trial.siteLocation) asc    <span class="mh-cmt">-- prefer closer trials</span>
+<span class="mh-rule">|</span> by: trial.phase desc                                       <span class="mh-cmt">-- prefer later-phase trials</span>
+
+limit: <span class="c-num">5</span></code></pre></div><h3 id="syntax-3" ><a class="heading-link" href="#syntax-3"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >@ source::</code> declares the collection to match against (with optional filter).</li><li ><code >filter</code> block: <code >| include:</code> keeps entities matching the condition. <code >| exclude:</code> removes them.</li><li ><code >rank</code> block: <code >| by:</code> expressions with <code >asc</code> or <code >desc</code>. Multiple criteria in priority order.</li><li ><code >limit:</code> caps the number of results.</li></ul><h3 id="another-example-ticket-assignment" ><a class="heading-link" href="#another-example-ticket-assignment"><!--$-->Another example: Ticket Assignment<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Ticket Assignment Rules</span>
+<span class="mh-cmt">???????????????????????</span>
+<span class="c-key">@ input::</span> ticket: <span class="mh-type">SupportTicket</span>
+<span class="c-key">@ output::</span> assignee: <span class="mh-type">Agent</span>
+<span class="c-key">@ source::</span> <span class="mh-type">Agent</span> where status == <span class="c-str">&quot;ONLINE&quot;</span>
+
+filter
+<span class="mh-rule">|</span> include: ticket.skillRequired in agent.skills
+<span class="mh-rule">|</span> include: agent.currentLoad &lt; agent.maxLoad
+<span class="mh-rule">|</span> include: overlap(ticket.timezone, agent.timezone) &gt;= <span class="c-num">4</span>    <span class="mh-cmt">-- at least 4 hours overlap</span>
+
+rank
+<span class="mh-rule">|</span> by: relevance(ticket.skillRequired, agent.skills) desc    <span class="mh-cmt">-- best skill match first</span>
+<span class="mh-rule">|</span> by: agent.currentLoad asc                                  <span class="mh-cmt">-- least loaded first</span>
+<span class="mh-rule">|</span> by: agent.avgResolutionTime asc                            <span class="mh-cmt">-- fastest resolver first</span>
+
+limit: <span class="c-num">1</span></code></pre></div><hr /><h2 id="6-formula-rules" ><a class="heading-link" href="#6-formula-rules"><!--$-->6. Formula Rules<!--/--><span aria-hidden="true">#</span></a></h2><p >Named calculations with conditional branches. For pricing, tax, premium calculations, derived values.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Insurance Module ===</span>
+
+<span class="mh-name">Premium Calculation</span>
+<span class="mh-cmt">???????????????????</span>
+<span class="c-key">@ input::</span> applicant: <span class="mh-type">Applicant</span>, coverage: <span class="mh-type">CoverageSelection</span>
+<span class="c-key">@ output::</span> monthlyPremium: <span class="mh-type">Float</span>
+
+<span class="mh-mark">=</span> <span class="mh-key">basePremium</span> : <span class="mh-type">Float</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">IF</span> applicant.age &lt; <span class="c-num">30</span>
+<span class="mh-rule">|</span> basePremium = <span class="c-num">150.00</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> applicant.age &lt; <span class="c-num">50</span>
+<span class="mh-rule">|</span> basePremium = <span class="c-num">250.00</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> applicant.age &lt; <span class="c-num">65</span>
+<span class="mh-rule">|</span> basePremium = <span class="c-num">400.00</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSE</span>
+<span class="mh-rule">|</span> basePremium = <span class="c-num">650.00</span>
+
+<span class="mh-mark">=</span> <span class="mh-key">coverageMultiplier</span> : <span class="mh-type">Float</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;BASIC&quot;</span>    <span class="mh-rule">-&gt;</span> <span class="c-num">1.0</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;STANDARD&quot;</span> <span class="mh-rule">-&gt;</span> <span class="c-num">1.5</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;PREMIUM&quot;</span>  <span class="mh-rule">-&gt;</span> <span class="c-num">2.2</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;PLATINUM&quot;</span> <span class="mh-rule">-&gt;</span> <span class="c-num">3.0</span>
+<span class="mh-rule">|</span> using: coverage.level
+
+<span class="mh-mark">=</span> <span class="mh-key">riderAdjustment</span> : <span class="mh-type">Float</span> = sum(coverage.riders, rider <span class="mh-rule">-&gt;</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;DENTAL&quot;</span>   <span class="mh-rule">-&gt;</span> <span class="c-num">25.00</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;VISION&quot;</span>   <span class="mh-rule">-&gt;</span> <span class="c-num">15.00</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;MENTAL&quot;</span>   <span class="mh-rule">-&gt;</span> <span class="c-num">35.00</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;WELLNESS&quot;</span> <span class="mh-rule">-&gt;</span> <span class="c-num">20.00</span>
+)
+
+<span class="mh-mark">=</span> <span class="mh-key">smokerSurcharge</span> : <span class="mh-type">Float</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">IF</span> applicant.smoker
+<span class="mh-rule">|</span> smokerSurcharge = basePremium * <span class="c-num">0.40</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSE</span>
+<span class="mh-rule">|</span> smokerSurcharge = <span class="c-num">0</span>
+
+<span class="mh-mark">=</span> <span class="mh-key">regionFactor</span> : <span class="mh-type">Float</span>
+<span class="mh-rule">|</span> lookup: regionRateTable(applicant.<span class="c-key">state</span>)
+
+monthlyPremium = (basePremium * coverageMultiplier + riderAdjustment + smokerSurcharge) * regionFactor</code></pre></div><h3 id="syntax-4" ><a class="heading-link" href="#syntax-4"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >= name : Type</code> declares an intermediate calculation (reuses ModelHike's calculated field syntax).</li><li ><code >|> IF / |> ELSE</code> for conditional assignment (reuses codelogic).</li><li ><code >| "VALUE" -> result</code> is a lookup/mapping table (inline decision table for a single input).</li><li ><code >| using: field</code> specifies which input the mapping table evaluates against.</li><li ><code >| lookup: table(key)</code> references an external lookup table or formula.</li><li >The final line is the output formula combining all intermediates.</li><li >Formulas are pure: no side effects, no state mutation. Just inputs to output.</li></ul><hr /><h2 id="7-constraint-rules-cross-entity-validation" ><a class="heading-link" href="#7-constraint-rules-cross-entity-validation"><!--$-->7. Constraint Rules (Cross-Entity Validation)<!--/--><span aria-hidden="true">#</span></a></h2><p >Validation that spans multiple entities, aggregates, or temporal conditions. Beyond what single-field <code >{ constraints }</code> can express.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== HR Module ===</span>
+
+<span class="mh-name">PTO Booking Constraints</span>
+<span class="mh-cmt">???????????????????????</span>
+<span class="c-key">@ input::</span> employee: <span class="mh-type">Employee</span>, request: <span class="mh-type">PTORequest</span>
+<span class="c-key">@ output::</span> allowed: <span class="mh-type">Boolean</span>, reason: <span class="mh-type">String</span>
+
+<span class="c-key">constraint</span> noBlackout
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Cannot book PTO during company blackout periods</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: request.dates overlaps companyCalendar.blackoutDates
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Requested dates fall within a company blackout period&quot;</span>
+
+<span class="c-key">constraint</span> noConflict
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Cannot conflict with mandatory meetings</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: request.dates overlaps employee.mandatoryMeetings
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Conflicts with mandatory meeting on {overlap.date}&quot;</span>
+
+<span class="c-key">constraint</span> minimumStaffing
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Team must maintain minimum staffing</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: countAvailable(employee.team, request.dates) &lt; employee.team.minStaffing
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Team would fall below minimum staffing of {employee.team.minStaffing}&quot;</span>
+
+<span class="c-key">constraint</span> allocationRemaining
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Cannot exceed annual allocation</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: employee.ptoUsedThisYear + request.days &gt; employee.annualPTOAllowance
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Would exceed annual PTO allowance ({employee.annualPTOAllowance - employee.ptoUsedThisYear} days remaining)&quot;</span>
+
+<span class="c-key">constraint</span> advanceNotice
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Must book at least N days in advance</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: request.startDate - today() &lt; employee.team.minAdvanceNoticeDays
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Must book at least {employee.team.minAdvanceNoticeDays} days in advance&quot;</span>
+
+<span class="mh-cmt">// If all constraints pass:</span>
+allowed = <span class="c-key">true</span></code></pre></div><h3 id="syntax-5" ><a class="heading-link" href="#syntax-5"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >constraint name</code> declares a named constraint rule.</li><li ><code >| when:</code> is the violation condition (when this is true, the constraint is violated).</li><li ><code >| reject:</code> is the rejection message (supports <code >{interpolation}</code>).</li><li >All constraints are evaluated (unlike conditional rules which short-circuit on first match). Every violation is collected.</li><li >The output <code >allowed</code> is true only if no constraint fires.</li><li >The blueprint emits a validator that returns all violations, not just the first.</li></ul><hr /><h2 id="8-rule-composition-decision-chains" ><a class="heading-link" href="#8-rule-composition-decision-chains"><!--$-->8. Rule Composition (Decision Chains)<!--/--><span aria-hidden="true">#</span></a></h2><p >Large decisions are composed of smaller decisions. The output of one feeds the input of another. Inspired by DMN Decision Requirements Diagrams (DRDs).</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Lending Module ===</span>
+
+<span class="mh-cmt">// Individual decision components</span>
+
+<span class="mh-name">Credit Assessment</span>
+<span class="mh-cmt">?????????????????</span>
+<span class="c-key">@ input::</span> applicant: <span class="mh-type">Applicant</span>
+<span class="c-key">@ output::</span> creditGrade: <span class="mh-type">String</span>, creditLimit: <span class="mh-type">Float</span>
+<span class="mh-cmt">// ... (rules inside)</span>
+
+<span class="mh-name">Affordability Check</span>
+<span class="mh-cmt">???????????????????</span>
+<span class="c-key">@ input::</span> applicant: <span class="mh-type">Applicant</span>, loanAmount: <span class="mh-type">Float</span>, creditLimit: <span class="mh-type">Float</span>
+<span class="c-key">@ output::</span> affordable: <span class="mh-type">Boolean</span>, maxMonthlyPayment: <span class="mh-type">Float</span>
+<span class="mh-cmt">// ... (rules inside)</span>
+
+<span class="mh-name">Fraud Risk Score</span>
+<span class="mh-cmt">????????????????</span>
+<span class="c-key">@ input::</span> applicant: <span class="mh-type">Applicant</span>, loanAmount: <span class="mh-type">Float</span>
+<span class="c-key">@ output::</span> riskScore: <span class="mh-type">Int</span>, riskLevel: <span class="mh-type">String</span>
+<span class="mh-cmt">// ... (scoring rules inside)</span>
+
+<span class="mh-cmt">// Composed decision</span>
+
+<span class="mh-name">Loan Decision</span>
+<span class="mh-cmt">?????????????</span>
+<span class="c-key">@ input::</span> applicant: <span class="mh-type">Applicant</span>, loanAmount: <span class="mh-type">Float</span>
+<span class="c-key">@ output::</span> decision: <span class="mh-type">String</span>, rate: <span class="mh-type">Float</span>, conditions: <span class="mh-type">String</span>[]
+
+<span class="mh-cmt">// Chain: credit -&gt; affordability -&gt; fraud -&gt; final decision</span>
+decide @<span class="c-str">&quot;Credit Assessment&quot;</span> with (applicant) <span class="mh-rule">-&gt;</span> creditResult
+decide @<span class="c-str">&quot;Affordability Check&quot;</span> with (applicant, loanAmount, creditResult.creditLimit) <span class="mh-rule">-&gt;</span> affordResult
+decide @<span class="c-str">&quot;Fraud Risk Score&quot;</span> with (applicant, loanAmount) <span class="mh-rule">-&gt;</span> fraudResult
+
+<span class="mh-rule">|</span>&gt; <span class="mh-type">IF</span> fraudResult.riskLevel == <span class="c-str">&quot;CRITICAL&quot;</span>
+<span class="mh-rule">|</span> decision = <span class="c-str">&quot;DENIED&quot;</span>, rate = <span class="c-num">0</span>, conditions = [<span class="c-str">&quot;Fraud risk too high&quot;</span>]
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> !affordResult.affordable
+<span class="mh-rule">|</span> decision = <span class="c-str">&quot;DENIED&quot;</span>, rate = <span class="c-num">0</span>, conditions = [<span class="c-str">&quot;Fails affordability check&quot;</span>]
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> creditResult.creditGrade == <span class="c-str">&quot;A&quot;</span>
+<span class="mh-rule">|</span> decision = <span class="c-str">&quot;APPROVED&quot;</span>, rate = <span class="c-num">3.5</span>%, conditions = []
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> creditResult.creditGrade == <span class="c-str">&quot;B&quot;</span>
+<span class="mh-rule">|</span> decision = <span class="c-str">&quot;APPROVED&quot;</span>, rate = <span class="c-num">5.5</span>%, conditions = [<span class="c-str">&quot;Requires collateral&quot;</span>]
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> creditResult.creditGrade == <span class="c-str">&quot;C&quot;</span>
+<span class="mh-rule">|</span> decision = <span class="c-str">&quot;CONDITIONAL&quot;</span>, rate = <span class="c-num">8.0</span>%, conditions = [<span class="c-str">&quot;Requires co-signer&quot;</span>, <span class="c-str">&quot;Max 60-month term&quot;</span>]
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSE</span>
+<span class="mh-rule">|</span> decision = <span class="c-str">&quot;DENIED&quot;</span>, rate = <span class="c-num">0</span>, conditions = [<span class="c-str">&quot;Credit grade too low&quot;</span>]</code></pre></div><h3 id="syntax-6" ><a class="heading-link" href="#syntax-6"><!--$-->Syntax<!--/--><span aria-hidden="true">#</span></a></h3><ul ><li ><code >decide @"Rule Set Name" with (inputs) -> result</code> invokes another rule set. Same pattern as <code >run @"Flow Name"</code> in the flow DSL.</li><li >Results are bound to variables and used in subsequent decisions.</li><li >The final block uses <code >|> IF</code> to produce the output from the composed results.</li><li >The blueprint generates a Decision Requirements Diagram (DRD) from the <code >decide</code> chain.</li></ul><hr /><h2 id="invoking-rules-from-flows" ><a class="heading-link" href="#invoking-rules-from-flows"><!--$-->Invoking Rules from Flows<!--/--><span aria-hidden="true">#</span></a></h2><p >Rules can be called from within <code >>>>>>></code> flow blocks:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Loan Application Flow</span>
+<span class="mh-cmt">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span>
+
+<span class="mh-cmt">// ...</span>
+
+==&gt; <span class="mh-type">Step</span> <span class="c-num">1</span>: <span class="mh-type">Evaluate</span> <span class="mh-type">Application</span>
+
+decide @<span class="c-str">&quot;Loan Decision&quot;</span> with (applicant, amount) <span class="mh-rule">-&gt;</span> loanResult
+
+<span class="mh-rule">|</span>&gt; <span class="mh-type">IF</span> loanResult.decision == <span class="c-str">&quot;DENIED&quot;</span>
+<span class="mh-rule">|</span> <span class="mh-rule">\__</span> <span class="mh-type">SUBMITTED</span> <span class="mh-rule">-&gt;</span> <span class="mh-type">REJECTED</span> : deny <span class="mh-inv">{denialReason = loanResult.conditions[0]}</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSEIF</span> loanResult.decision == <span class="c-str">&quot;CONDITIONAL&quot;</span>
+<span class="mh-rule">|</span> <span class="mh-rule">\__</span> <span class="mh-type">SUBMITTED</span> <span class="mh-rule">-&gt;</span> <span class="mh-type">CONDITIONAL_APPROVAL</span> : conditionalApprove
+<span class="mh-rule">|</span> system ~~&gt; <span class="mh-type">Applicant</span> : notify(conditional_approval, loanResult.conditions)
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSE</span>
+<span class="mh-rule">|</span> <span class="mh-rule">\__</span> <span class="mh-type">SUBMITTED</span> <span class="mh-rule">-&gt;</span> <span class="mh-type">APPROVED</span> : approve
+end</code></pre></div><p ><code >decide @"Name"</code> works like <code >run @"Name"</code> but calls a rules block instead of a flow block. The difference: <code >run</code> triggers orchestration (may involve waits, participants, async). <code >decide</code> is synchronous evaluation: inputs in, output out, no side effects beyond the output.</p><hr /><h2 id="invoking-rules-from-lifecycle-entryexit" ><a class="heading-link" href="#invoking-rules-from-lifecycle-entryexit"><!--$-->Invoking Rules from Lifecycle Entry/Exit<!--/--><span aria-hidden="true">#</span></a></h2><p >Rules can also be called from state entry actions:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="c-key">state</span> <span class="mh-type">SUBMITTED</span>
+<span class="mh-rule">|</span> entry / decide @<span class="c-str">&quot;Fraud Risk Score&quot;</span> with (applicant, amount) <span class="mh-rule">-&gt;</span> fraudResult
+<span class="mh-rule">|</span> entry / emit <span class="mh-type">ApplicationSubmitted</span></code></pre></div><hr /><h2 id="rules-vs-codelogic-vs-flow" ><a class="heading-link" href="#rules-vs-codelogic-vs-flow"><!--$-->Rules vs Codelogic vs Flow<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Concern</th><th >Rules (<code >??????</code>)</th><th >Flow (<code >>>>>>></code>)</th><th >Codelogic (<code >---</code> / <code >```</code>)</th></tr></thead><tbody ><tr ><td ><strong >Purpose</strong></td><td >Evaluate inputs, produce output</td><td >Orchestrate sequences across participants</td><td >Implement imperative method bodies</td></tr><tr ><td ><strong >Side effects?</strong></td><td >No (pure evaluation)</td><td >Yes (state changes, notifications, waits)</td><td >Yes (DB writes, HTTP calls)</td></tr><tr ><td ><strong >Duration</strong></td><td >Instant (single evaluation)</td><td >Minutes to days</td><td >Single method call</td></tr><tr ><td ><strong >Reusable?</strong></td><td >Via <code >decide @"Name"</code></td><td >Via <code >run @"Name"</code></td><td >Via <code >call</code></td></tr><tr ><td ><strong >Who reads it?</strong></td><td >Business analysts, compliance</td><td >Product managers, ops</td><td >Developers</td></tr><tr ><td ><strong >Generates</strong></td><td >Rule engine config, validator, scorer</td><td >State machine, orchestrator</td><td >Target-language method</td></tr></tbody></table></div><hr /><h2 id="hit-policy-visual-reference" ><a class="heading-link" href="#hit-policy-visual-reference"><!--$-->Hit Policy Visual Reference<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>@ hit:: first      -- Stop at first match (default)
+@ hit:: unique     -- Exactly one rule must match
+@ hit:: any        -- Multiple may match; must agree on output
+@ hit:: collect    -- All matches collected as list
+@ hit:: collect sum  -- All matches summed
+@ hit:: collect max  -- Maximum of all matches
+@ hit:: collect min  -- Minimum of all matches
+@ hit:: priority   -- All matches; highest-priority output wins</code></pre></div><hr /><h2 id="comprehensive-example-e-commerce-pricing-engine" ><a class="heading-link" href="#comprehensive-example-e-commerce-pricing-engine"><!--$-->Comprehensive Example: E-Commerce Pricing Engine<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Pricing Module ===</span>
+
+<span class="mh-cmt">// ---- Lookup: Contract rates ----</span>
+
+<span class="mh-name">Contract Rate Lookup</span>
+<span class="mh-cmt">????????????????????</span>
+<span class="c-key">@ input::</span> customer: <span class="mh-type">Customer</span>, product: <span class="mh-type">Product</span>
+<span class="c-key">@ output::</span> contractRate: <span class="mh-type">Float</span>?
+
+<span class="mh-rule">|</span> customer.tier | product.category || contractRate |
+<span class="mh-rule">|</span> <span class="mh-cmt">------------- | ---------------- || ------------ |</span>
+<span class="mh-rule">|</span> <span class="c-str">&quot;ENTERPRISE&quot;</span>  | <span class="c-str">&quot;COMPUTE&quot;</span>        || <span class="c-num">0.85</span>         |
+<span class="mh-rule">|</span> <span class="c-str">&quot;ENTERPRISE&quot;</span>  | <span class="c-str">&quot;STORAGE&quot;</span>        || <span class="c-num">0.80</span>         |
+<span class="mh-rule">|</span> <span class="c-str">&quot;ENTERPRISE&quot;</span>  | <span class="c-str">&quot;NETWORK&quot;</span>        || <span class="c-num">0.90</span>         |
+<span class="mh-rule">|</span> <span class="c-str">&quot;STRATEGIC&quot;</span>   | -                || <span class="c-num">0.75</span>         |
+<span class="mh-rule">|</span> -             | -                || nil          |
+
+<span class="mh-cmt">// ---- Scoring: Discount eligibility ----</span>
+
+<span class="mh-name">Discount Score</span>
+<span class="mh-cmt">??????????????</span>
+<span class="c-key">@ input::</span> customer: <span class="mh-type">Customer</span>, order: <span class="mh-type">Order</span>
+<span class="c-key">@ output::</span> discountScore: <span class="mh-type">Int</span>
+<span class="c-key">@ score::</span> range <span class="c-num">0</span>..<span class="c-num">100</span>
+
+score volume
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.items.count &gt;= <span class="c-num">100</span>
+<span class="mh-rule">|</span> points: <span class="c-num">40</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.items.count &gt;= <span class="c-num">50</span>
+<span class="mh-rule">|</span> points: <span class="c-num">25</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: order.items.count &gt;= <span class="c-num">20</span>
+<span class="mh-rule">|</span> points: <span class="c-num">10</span>
+
+score loyalty
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.yearsActive &gt;= <span class="c-num">10</span>
+<span class="mh-rule">|</span> points: <span class="c-num">30</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.yearsActive &gt;= <span class="c-num">5</span>
+<span class="mh-rule">|</span> points: <span class="c-num">20</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.yearsActive &gt;= <span class="c-num">2</span>
+<span class="mh-rule">|</span> points: <span class="c-num">10</span>
+
+score annualSpend
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.annualSpend &gt;= <span class="c-num">1000000</span>
+<span class="mh-rule">|</span> points: <span class="c-num">30</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.annualSpend &gt;= <span class="c-num">500000</span>
+<span class="mh-rule">|</span> points: <span class="c-num">20</span>
+<span class="mh-rule">|</span> <span class="c-key">when</span>: customer.annualSpend &gt;= <span class="c-num">100000</span>
+<span class="mh-rule">|</span> points: <span class="c-num">10</span>
+
+<span class="mh-cmt">// ---- Conditional: Discount tiers from score ----</span>
+
+<span class="mh-name">Discount Tier Rules</span>
+<span class="mh-cmt">???????????????????</span>
+<span class="c-key">@ input::</span> discountScore: <span class="mh-type">Int</span>
+<span class="c-key">@ output::</span> discountPercent: <span class="mh-type">Float</span>
+<span class="c-key">@ hit::</span> first
+
+<span class="c-key">rule</span> platinumDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: discountScore &gt;= <span class="c-num">80</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discountPercent = <span class="c-num">25</span>%
+
+<span class="c-key">rule</span> goldDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: discountScore &gt;= <span class="c-num">60</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discountPercent = <span class="c-num">18</span>%
+
+<span class="c-key">rule</span> silverDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: discountScore &gt;= <span class="c-num">40</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discountPercent = <span class="c-num">12</span>%
+
+<span class="c-key">rule</span> bronzeDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: discountScore &gt;= <span class="c-num">20</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discountPercent = <span class="c-num">5</span>%
+
+<span class="c-key">rule</span> noDiscount
+<span class="mh-rule">|</span> <span class="c-key">when</span>: <span class="c-key">otherwise</span>
+<span class="mh-rule">|</span> <span class="c-key">then</span>: discountPercent = <span class="c-num">0</span>%
+
+<span class="mh-cmt">// ---- Constraint: Price floor ----</span>
+
+<span class="mh-name">Price Floor Constraints</span>
+<span class="mh-cmt">???????????????????????</span>
+<span class="c-key">@ input::</span> lineItems: <span class="mh-type">LineItem</span>[], proposedTotal: <span class="mh-type">Float</span>
+<span class="c-key">@ output::</span> allowed: <span class="mh-type">Boolean</span>, adjustedTotal: <span class="mh-type">Float</span>
+
+<span class="c-key">constraint</span> aboveCost
+<span class="mh-rule">|</span> <span class="c-key">when</span>: proposedTotal &lt; sum(lineItems.costPrice) * <span class="c-num">1.15</span>
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Price below cost-plus-15% floor&quot;</span>
+
+adjustedTotal = max(proposedTotal, sum(lineItems.costPrice) * <span class="c-num">1.15</span>)
+allowed = <span class="c-key">true</span>
+
+<span class="mh-cmt">// ---- Composed: Final price ----</span>
+
+<span class="mh-name">Order Pricing</span>
+<span class="mh-cmt">?????????????</span>
+<span class="c-key">@ input::</span> customer: <span class="mh-type">Customer</span>, order: <span class="mh-type">Order</span>
+<span class="c-key">@ output::</span> finalTotal: <span class="mh-type">Float</span>, discountApplied: <span class="mh-type">Float</span>, pricingNotes: <span class="mh-type">String</span>[]
+
+decide @<span class="c-str">&quot;Contract Rate Lookup&quot;</span> with (customer, order.items[<span class="c-num">0</span>].product) <span class="mh-rule">-&gt;</span> contractResult
+decide @<span class="c-str">&quot;Discount Score&quot;</span> with (customer, order) <span class="mh-rule">-&gt;</span> scoreResult
+decide @<span class="c-str">&quot;Discount Tier Rules&quot;</span> with (scoreResult.discountScore) <span class="mh-rule">-&gt;</span> tierResult
+
+<span class="mh-rule">|</span>&gt; <span class="mh-type">IF</span> contractResult.contractRate != nil
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Contract rate takes precedence over discount tiers</span>
+<span class="mh-rule">|</span> assign finalTotal = order.subtotal * contractResult.contractRate
+<span class="mh-rule">|</span> assign discountApplied = <span class="c-num">1.0</span> - contractResult.contractRate
+<span class="mh-rule">|</span> assign pricingNotes = [<span class="c-str">&quot;Contract rate applied&quot;</span>]
+<span class="mh-rule">|</span>&gt; <span class="mh-type">ELSE</span>
+<span class="mh-rule">|</span> assign finalTotal = order.subtotal * (<span class="c-num">1.0</span> - tierResult.discountPercent)
+<span class="mh-rule">|</span> assign discountApplied = tierResult.discountPercent
+<span class="mh-rule">|</span> assign pricingNotes = [<span class="c-str">&quot;Discount tier: &quot;</span> + tierResult.discountPercent + <span class="c-str">&quot;%&quot;</span>]
+
+decide @<span class="c-str">&quot;Price Floor Constraints&quot;</span> with (order.items, finalTotal) <span class="mh-rule">-&gt;</span> floorResult
+
+<span class="mh-rule">|</span>&gt; <span class="mh-type">IF</span> !floorResult.allowed
+<span class="mh-rule">|</span> assign finalTotal = floorResult.adjustedTotal
+<span class="mh-rule">|</span> assign pricingNotes = pricingNotes + [<span class="c-str">&quot;Adjusted to price floor&quot;</span>]</code></pre></div><h3 id="what-this-demonstrates" ><a class="heading-link" href="#what-this-demonstrates"><!--$-->What this demonstrates<!--/--><span aria-hidden="true">#</span></a></h3><ol ><li ><strong >Four rule types composed together.</strong> Decision table (Contract Rate Lookup), scoring (Discount Score), conditional rules (Discount Tier Rules), constraints (Price Floor), and a composed decision (Order Pricing) that chains them all.</li><li ><strong >A business analyst can read every rule set.</strong> The Contract Rate table is literally a table. The scoring criteria are named and pointed. The discount tiers are thresholds. The constraint is a named guardrail.</li><li ><strong ><code >decide @"Name"</code> chains decisions.</strong> Order Pricing calls four sub-decisions in sequence, threading outputs to inputs. The blueprint generates a Decision Requirements Diagram (DRD) from this chain.</li><li ><strong >No imperative code.</strong> The entire pricing engine: contract negotiation, volume scoring, loyalty evaluation, tier resolution, floor enforcement. All declarative. All auditable. All modifiable by non-developers.</li><li ><strong >This replaces ~300 lines of service code</strong> in a typical <code >PricingService.calculateOrderPrice()</code> method that nobody wants to touch because changing one condition might break three others.</li></ol><hr /><h2 id="what-the-blueprint-emits" ><a class="heading-link" href="#what-the-blueprint-emits"><!--$-->What the Blueprint Emits<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Rule type</th><th >Output</th></tr></thead><tbody ><tr ><td >Conditional rules</td><td >Rule engine config (Drools DRL, or native if/else chain with priority ordering)</td></tr><tr ><td >Decision table</td><td >Table evaluator with hit policy enforcement</td></tr><tr ><td >Decision tree</td><td >Nested evaluator with path tracing for audit</td></tr><tr ><td >Scoring rules</td><td >Score calculator with per-criterion breakdown</td></tr><tr ><td >Matching rules</td><td >Filter + rank pipeline with result limiting</td></tr><tr ><td >Formula rules</td><td >Pure function with intermediate calculations</td></tr><tr ><td >Constraint rules</td><td >Validator returning all violations (not just first)</td></tr><tr ><td >Rule composition</td><td >Orchestrator calling sub-decisions in order, with DRD diagram</td></tr></tbody></table></div><p >All rule types also generate:</p><ul ><li ><strong >Audit trail</strong>: which rules fired, with what inputs, producing what outputs</li><li ><strong >Test scaffolding</strong>: one test case per rule, with boundary values</li><li ><strong >Documentation</strong>: human-readable rule catalog per module</li><li ><strong >DMN export</strong> (optional): for organizations using DMN-compliant tools</li></ul><hr /><h2 id="updated-coverage-assessment" ><a class="heading-link" href="#updated-coverage-assessment"><!--$-->Updated Coverage Assessment<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Layer</th><th >Coverage</th><th >What handles it</th></tr></thead><tbody ><tr ><td >Structure (schema, API, CRUD, mapping)</td><td >100% declarative</td><td >Entity + DTO + <code ># APIs</code> + <code >@ apis::</code></td></tr><tr ><td >Flow (state machines, workflows, approvals)</td><td >100% declarative</td><td ><code >>>>>>></code> unified flow DSL</td></tr><tr ><td >Cross-cutting (auth, audit, cache, i18n, etc.)</td><td >100% declarative</td><td ><code >@ annotations</code> + tags + mixins</td></tr><tr ><td ><strong >Business rules (pricing, eligibility, allocation)</strong></td><td ><strong >100% declarative</strong></td><td ><strong ><code >??????</code> rules DSL</strong></td></tr><tr ><td >Genuinely imperative (novel algorithms, perf-critical)</td><td >Imperative escape hatch</td><td >Codelogic <code >---</code> / <code >```</code></td></tr></tbody></table></div><p ><strong >The remaining imperative slice is now ~2-3%.</strong> Novel algorithms (custom sort, graph traversal, ML inference). Performance-critical hot paths. Hardware-specific optimizations. Things where the "how" IS the value.</p><p >Everything else: <strong >Declare your entire app.</strong></p></article><!--/--><!--$--><nav class="lesson-navigation" aria-label="Continue reading"><!--$--><a href="/reference/dsl/flows/" rel="prev"><span><span aria-hidden="true">← </span>Previous</span><strong>Flows</strong></a><!--/--><!--$--><a class="next-lesson" href="/reference/dsl/config/" rel="next"><span>Next<span aria-hidden="true"> →</span></span><strong>Configuration</strong></a><!--/--></nav><!--/--></main><!--$--><aside class="contents page-rail" aria-label="Page tools"><!--$--><div class="doc-actions doc-actions-vertical" role="group" aria-label="Page actions"><!--$--><span class="doc-actions-label">Page</span><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/rules/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/rules.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/rules/index.md">Markdown</a></div><!--/--><!--$--><nav aria-label="On this page" class="toc"><strong>On this page</strong><!--$--><ul><li><a href="#why-rules">Why Rules?</a></li><li><a href="#new-element-rules-block">New Element: Rules Block</a></li><li><a href="#rule-types-overview">Rule Types Overview</a></li><li><a href="#1-conditional-rules-whenthen">1. Conditional Rules (when/then)</a></li><li class="toc-nested"><a href="#syntax">Syntax</a></li><li class="toc-nested"><a href="#hit-policies">Hit Policies</a></li><li class="toc-nested"><a href="#multi-action-rules">Multi-action rules</a></li><li><a href="#2-decision-tables">2. Decision Tables</a></li><li class="toc-nested"><a href="#syntax-1">Syntax</a></li><li class="toc-nested"><a href="#why-tables-matter">Why tables matter</a></li><li><a href="#3-decision-trees">3. Decision Trees</a></li><li class="toc-nested"><a href="#syntax-mapping-folder-tree---decision-tree">Syntax Mapping (folder tree -> decision tree)</a></li><li class="toc-nested"><a href="#before--after-loan-eligibility">Before / After: Loan Eligibility</a></li><li class="toc-nested"><a href="#when-a-leaf-needs-multiple-actions">When a leaf needs multiple actions</a></li><li class="toc-nested"><a href="#two-level-branching-tax-bracket-example">Two-level branching (Tax Bracket example)</a></li><li class="toc-nested"><a href="#flat-conditions-replacing-overkill-if-else">Flat conditions (replacing overkill if-else)</a></li><li class="toc-nested"><a href="#tree-vs-table-vs-conditional-rules-vs-if-else">Tree vs Table vs Conditional Rules vs If-Else</a></li><li class="toc-nested"><a href="#parser-notes">Parser Notes</a></li><li class="toc-nested"><a href="#ascii-fallback">ASCII Fallback</a></li><li><a href="#4-scoring-rules">4. Scoring Rules</a></li><li class="toc-nested"><a href="#syntax-2">Syntax</a></li><li><a href="#5-matchingfiltering-rules">5. Matching/Filtering Rules</a></li><li class="toc-nested"><a href="#syntax-3">Syntax</a></li><li class="toc-nested"><a href="#another-example-ticket-assignment">Another example: Ticket Assignment</a></li><li><a href="#6-formula-rules">6. Formula Rules</a></li><li class="toc-nested"><a href="#syntax-4">Syntax</a></li><li><a href="#7-constraint-rules-cross-entity-validation">7. Constraint Rules (Cross-Entity Validation)</a></li><li class="toc-nested"><a href="#syntax-5">Syntax</a></li><li><a href="#8-rule-composition-decision-chains">8. Rule Composition (Decision Chains)</a></li><li class="toc-nested"><a href="#syntax-6">Syntax</a></li><li><a href="#invoking-rules-from-flows">Invoking Rules from Flows</a></li><li><a href="#invoking-rules-from-lifecycle-entryexit">Invoking Rules from Lifecycle Entry/Exit</a></li><li><a href="#rules-vs-codelogic-vs-flow">Rules vs Codelogic vs Flow</a></li><li><a href="#hit-policy-visual-reference">Hit Policy Visual Reference</a></li><li><a href="#comprehensive-example-e-commerce-pricing-engine">Comprehensive Example: E-Commerce Pricing Engine</a></li><li class="toc-nested"><a href="#what-this-demonstrates">What this demonstrates</a></li><li><a href="#what-the-blueprint-emits">What the Blueprint Emits</a></li><li><a href="#updated-coverage-assessment">Updated Coverage Assessment</a></li></ul><!--/--></nav><!--/--></aside><!--/--></div></div>
+  <script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input", "keydown", "change"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs-->
+    <script type="module" src="/assets/client-7rswe7e0.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Open HelpDesk in the playground
+
+Use the same [HelpDesk model](/examples/helpdesk.modelhike) as the generation guides. The offline playground starts with the ticket lifecycle loaded.
+
+## Start the playground
+
+After [building the CLI](/quickstart/index.md#get-the-repository-and-build-modelhike), run this from the repository root:
+
+```sh
+bin/modelhike wasm-playground --no-open \
+  --input web/website-docs-markdoc/public/examples/helpdesk.modelhike
+```
+
+Open <http://127.0.0.1:4801>. The fixture menu should select `web/website-docs-markdoc/public/examples/helpdesk`. The editor begins with the `HelpDesk` container, and the state graph includes `OPEN`, `IN_PROGRESS`, and `RESOLVED`. Open **Spec & Code → Generated files** to browse the React, NestJS, or Spring Boot output; click a file to fetch its content.
+
+**An older playground session is already running**
+
+Stop that command with Ctrl-C, start the command above, and refresh the browser. To keep both sessions, add `--port 4802` to the HelpDesk command and open <http://127.0.0.1:4802>.
+
+## Load your own HelpDesk edits
+
+To test the file you wrote, pass its path to the same command. For the modeling tutorial, use `--input out/learn-modeling/helpdesk.modelhike`. You can also paste your edits into **Model source** and run verification in the browser.
+
+[Verify the HelpDesk lifecycle](/guides/verify/index.md) · [Playground command reference](/reference/cli/index.md#wasm-playground)

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a1128">
+  <link rel="preload" href="/brand/wremena-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/brand/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>UI views | ModelHike Docs</title>
+  <meta name="description" content="UI views reference for ModelHike.">
+  <link rel="canonical" href="https://docs.modelhike.com/reference/dsl/ui-views/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ModelHike Docs">
+  <meta property="og:title" content="UI views | ModelHike Docs">
+  <meta property="og:description" content="UI views reference for ModelHike.">
+  <meta property="og:url" content="https://docs.modelhike.com/reference/dsl/ui-views/">
+  <meta property="og:image" content="https://docs.modelhike.com/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UI views | ModelHike Docs">
+  <meta name="twitter:description" content="UI views reference for ModelHike.">
+  <meta name="twitter:image" content="https://docs.modelhike.com/brand/og.png">
+  <link rel="icon" href="/brand/modelhike-mark.svg">
+  <link rel="alternate" type="text/markdown" href="/reference/dsl/ui-views/index.md">
+  <link rel="stylesheet" href="/assets/client-4ypp2epz.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.modelhike.com/#organization","name":"ModelHike","url":"https://modelhike.com/","logo":"https://docs.modelhike.com/brand/modelhike-mark.svg"},{"@type":"WebSite","@id":"https://docs.modelhike.com/#website","name":"ModelHike Docs","url":"https://docs.modelhike.com","publisher":{"@id":"https://docs.modelhike.com/#organization"}},{"@type":"TechArticle","headline":"UI views | ModelHike Docs","description":"UI views reference for ModelHike.","url":"https://docs.modelhike.com/reference/dsl/ui-views/","mainEntityOfPage":"https://docs.modelhike.com/reference/dsl/ui-views/","isPartOf":{"@id":"https://docs.modelhike.com/#website"},"publisher":{"@id":"https://docs.modelhike.com/#organization"}}]}</script>
+</head>
+<body>
+  <div id="docs-root"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><div class="masthead-inner"><a class="wordmark" href="/" aria-label="ModelHike documentation home"><span class="brand-icon" aria-hidden="true"></span>ModelHike <span class="brand-docs">Docs</span></a><div id="search-island" class="island"><button data-hk="search-00" type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><dialog data-hk="search-01" class="search-dialog" aria-labelledby="search-title"><h2 id="search-title" class="sr-only">Search documentation</h2><div class="search-dialog-top"><span class="search-icon search-input-icon" aria-hidden="true"></span><form role="search"><input aria-label="Search query" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" aria-activedescendant="search-result-0" placeholder="Search commands, guides, and syntax…" type="search" role="combobox" value=""></form><button class="search-close" type="button" aria-label="Close search"><kbd>esc</kbd></button></div><div class="search-results"><div class="search-results-head"><span class="search-results-label">Jump to</span><!--$--><!--/--></div><!--$--><!--/--><ul id="search-results" role="listbox" aria-label="Search results"><li data-hk="search-040" id="search-result-0" role="option" aria-selected="true"><a href="/model-lab/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Try the model lab</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-043" id="search-result-1" role="option" aria-selected="false"><a href="/quickstart/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Quickstart</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-046" id="search-result-2" role="option" aria-selected="false"><a href="/reference/cli/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>CLI commands</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-049" id="search-result-3" role="option" aria-selected="false"><a href="/reference/dsl/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>DSL specifications</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li></ul></div><div class="search-footer" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span class="search-footer-spacer"></span><span>ModelHike Docs</span></div></dialog></div><a class="github-link" href="https://github.com/modelhike/modelhike-monorepo">GitHub <span aria-hidden="true">↗</span></a></div><nav class="masthead-nav" aria-label="Primary"><a href="/guides/model/">Guides</a><a href="/reference/cli/" aria-current="page">Reference</a><a href="/blueprints/">Blueprints</a><a href="/model-lab/">Model lab</a></nav></header><div class="site-grid"><aside class="desktop-nav"><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav></aside><div class="mobile-navigation"><details class="mobile-nav"><summary>Browse documentation</summary><!--$--><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav><!--/--></details></div><main id="main" class="doc-content" tabindex="-1"><!--$--><div class="breadcrumb-bar"><p class="breadcrumb"><a href="/">Docs</a><span aria-hidden="true">/</span><!--$--><a href="/reference/dsl/">DSL specifications</a><!--/--><span aria-hidden="true">/</span><span aria-current="page">UI views</span></p></div><!--/--><!--$--><div class="mobile-doc-actions"><div class="doc-actions" role="group" aria-label="Page actions"><!--$--><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/ui-views/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/uiview.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/ui-views/index.md">Markdown</a></div></div><!--/--><!--$--><details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#new-element-pages-and-views">New Element: Pages and Views</a></li><li><a href="#pages-vs-views">Pages vs Views</a></li><li><a href="#1-basic-view-with-bound-object">1. Basic View with Bound Object</a></li><li><a href="#2-explicit-control-types">2. Explicit Control Types</a></li><li class="toc-nested"><a href="#control-type-catalog">Control Type Catalog</a></li><li><a href="#3-field-prefixes">3. Field Prefixes</a></li><li class="toc-nested"><a href="#display-label">Display Label</a></li><li><a href="#4-computed-controls-and-search">4. Computed Controls and Search</a></li><li class="toc-nested"><a href="#search-at-entity-level">Search at Entity Level</a></li><li><a href="#5-object-binding-and-conditional-display">5. Object Binding and Conditional Display</a></li><li><a href="#6-layout-attributes">6. Layout Attributes</a></li><li class="toc-nested"><a href="#available-layout-attributes">Available Layout Attributes</a></li><li><a href="#7-sections-within-a-view">7. Sections within a View</a></li><li><a href="#8-composite-views-view-of-views">8. Composite Views (View-of-Views)</a></li><li class="toc-nested"><a href="#full-page-layout-example">Full page layout example</a></li><li><a href="#9-init-method">9. Init Method</a></li><li><a href="#10-actions-block">10. Actions Block</a></li><li class="toc-nested"><a href="#action-syntax">Action Syntax</a></li><li class="toc-nested"><a href="#common-event-types">Common Event Types</a></li><li><a href="#11-navigation">11. Navigation</a></li><li><a href="#12-conditional-visibility-and-validation">12. Conditional Visibility and Validation</a></li><li><a href="#13-full-page-example-order-management">13. Full Page Example: Order Management</a></li><li><a href="#14-form-validation-wiring">14. Form Validation Wiring</a></li><li><a href="#15-responsive-and-theme">15. Responsive and Theme</a></li><li><a href="#what-the-blueprint-emits">What the Blueprint Emits</a></li><li><a href="#visual-summary-element-underline-family">Visual Summary: Element Underline Family</a></li></ul></nav></details><!--/--><!--$--><article ><h1 id="modelhike-uiview-dsl-specification" >ModelHike UIView DSL Specification</h1><p ><strong >Principle:</strong> UIView layout is declared like data models. Controls are properties. Types are widget types. Names are labels. The view IS the spec.</p><hr /><h2 id="new-element-pages-and-views" ><a class="heading-link" href="#new-element-pages-and-views"><!--$-->New Element: Pages and Views<!--/--><span aria-hidden="true">#</span></a></h2><p >UIViews use the <code >/;;;;;/</code> underline. The semicolons evoke a screen or panel divider.</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>Page Title (page)
+/;;;;;;;;;;;;;;;;/
+
+View Title (bound objects) #tags (attributes)
+/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</code></pre></div><p >The <code >/;;;;;/</code> underline joins the visual family:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Element</th><th >Underline</th><th >Suggests</th></tr></thead><tbody ><tr ><td >Class</td><td ><code >=====</code></td><td >Structure, definition</td></tr><tr ><td >DTO</td><td ><code >/===/</code></td><td >Projection, slicing</td></tr><tr ><td >UIView (old)</td><td ><code >~~~~</code></td><td >Visual, screen</td></tr><tr ><td >Flow</td><td ><code >>>>>>></code></td><td >Direction, progression</td></tr><tr ><td >Rules</td><td ><code >??????</code></td><td >Decision, evaluation</td></tr><tr ><td ><strong >UIView</strong></td><td ><code >/;;;;;/</code></td><td ><strong >Screen, panel, interface</strong></td></tr></tbody></table></div><hr /><h2 id="pages-vs-views" ><a class="heading-link" href="#pages-vs-views"><!--$-->Pages vs Views<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Concept</th><th >Role</th><th >Contains</th></tr></thead><tbody ><tr ><td ><strong >Page</strong></td><td >Top-level routable screen</td><td >Views, layout, navigation</td></tr><tr ><td ><strong >View</strong></td><td >Reusable UI component</td><td >Controls, bindings, actions</td></tr></tbody></table></div><p >Pages have <code >(page)</code> attribute. Views are everything else. Views can be nested inside pages or composed into other views.</p><hr /><h2 id="1-basic-view-with-bound-object" ><a class="heading-link" href="#1-basic-view-with-bound-object"><!--$-->1. Basic View with Bound Object<!--/--><span aria-hidden="true">#</span></a></h2><p >A view binds to one or more data objects. Its fields project from those objects, just like DTOs use <code >.</code> prefix.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Order Module ===</span>
+
+<span class="mh-name">Order Detail View (Order)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">.</span> orderId                          <span class="mh-cmt">-- derived as read-only text (Id type)</span>
+<span class="mh-mark">.</span> customer name                    <span class="mh-cmt">-- derived as text (String type)</span>
+<span class="mh-mark">.</span> status                           <span class="mh-cmt">-- derived as badge/chip (from valid value set)</span>
+<span class="mh-mark">.</span> total                            <span class="mh-cmt">-- derived as formatted currency (Float type)</span>
+<span class="mh-mark">.</span> items                            <span class="mh-cmt">-- derived as table/list (collection type)</span></code></pre></div><p ><strong >Key idea:</strong> When a field is left as <code >. fieldName</code> with no explicit type, the control is <strong >derived from the data type</strong> of the bound entity field. The display label defaults to the field name (humanised by the blueprint). Supply a quoted string after the name to override it:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-mark">.</span> <span class="mh-key">dueDate &quot;Deadline&quot;</span> : <span class="mh-type">DatePicker</span>       <span class="mh-cmt">-- when the order must be fulfilled</span>
+<span class="mh-mark">.</span> customerId <span class="c-str">&quot;Account #&quot;</span>                <span class="mh-cmt">-- label differs from field name; control derived from Id type</span></code></pre></div><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Entity field type</th><th >Derived UI control</th></tr></thead><tbody ><tr ><td ><code >String</code></td><td >Text input (or read-only text in detail views)</td></tr><tr ><td ><code >Int</code>, <code >Float</code></td><td >Numeric input</td></tr><tr ><td ><code >Boolean</code></td><td >Toggle / checkbox</td></tr><tr ><td ><code >Date</code></td><td >Date picker</td></tr><tr ><td ><code >DateTime</code></td><td >Date-time picker</td></tr><tr ><td ><code >Id</code></td><td >Read-only text</td></tr><tr ><td ><code >Text</code></td><td >Textarea</td></tr><tr ><td ><code >Reference@Type</code></td><td >Lookup / autocomplete</td></tr><tr ><td ><code >String &lt;"A","B","C"></code></td><td >Dropdown (from valid value set)</td></tr><tr ><td ><code >Type[]</code> (collection)</td><td >Table / list</td></tr><tr ><td ><code >(backend)</code> fields</td><td >Excluded from view</td></tr></tbody></table></div><hr /><h2 id="2-explicit-control-types" ><a class="heading-link" href="#2-explicit-control-types"><!--$-->2. Explicit Control Types<!--/--><span aria-hidden="true">#</span></a></h2><p >Override the derived control by specifying a type after <code >:</code>.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Edit View (Order) (two-column-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">.</span> orderId                                     <span class="mh-cmt">-- read-only text (Id)</span>
+<span class="mh-mark">.</span> <span class="mh-key">customer</span> : <span class="mh-type">Lookup</span>                           <span class="mh-cmt">-- explicit lookup control</span>
+<span class="mh-mark">.</span> <span class="mh-key">status</span> : <span class="mh-type">Dropdown</span>                           <span class="mh-cmt">-- explicit dropdown</span>
+<span class="mh-mark">.</span> <span class="mh-key">priority</span> : <span class="mh-type">RadioGroup</span>                       <span class="mh-cmt">-- radio buttons instead of dropdown</span>
+<span class="mh-mark">.</span> <span class="mh-key">notes</span> : <span class="mh-type">RichText</span>                            <span class="mh-cmt">-- rich text editor instead of plain textarea</span>
+<span class="mh-mark">.</span> <span class="mh-key">dueDate</span> : <span class="mh-type">DatePicker</span>                        <span class="mh-cmt">-- explicit (same as derived, but stated)</span>
+<span class="mh-mark">.</span> <span class="mh-key">tags</span> : <span class="mh-type">TagInput</span>                             <span class="mh-cmt">-- tag chips with autocomplete</span>
+<span class="mh-mark">.</span> <span class="mh-key">attachments</span> : <span class="mh-type">FileUpload</span> (accept=<span class="c-str">&quot;pdf,docx&quot;</span>, maxSize=10MB)</code></pre></div><p >Explicit control types override derivation. Attributes in <code >( )</code> after the type add control-specific config.</p><h3 id="control-type-catalog" ><a class="heading-link" href="#control-type-catalog"><!--$-->Control Type Catalog<!--/--><span aria-hidden="true">#</span></a></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Control Type</th><th >Renders as</th></tr></thead><tbody ><tr ><td ><code >Text</code></td><td >Single-line text input</td></tr><tr ><td ><code >Textarea</code></td><td >Multi-line text input</td></tr><tr ><td ><code >RichText</code></td><td >Rich text editor (markdown or WYSIWYG)</td></tr><tr ><td ><code >Number</code></td><td >Numeric input with step/min/max</td></tr><tr ><td ><code >Currency</code></td><td >Formatted currency input</td></tr><tr ><td ><code >Dropdown</code></td><td >Select dropdown (options from valid value set or bound collection)</td></tr><tr ><td ><code >RadioGroup</code></td><td >Radio button group</td></tr><tr ><td ><code >Checkbox</code></td><td >Single checkbox (boolean)</td></tr><tr ><td ><code >CheckboxGroup</code></td><td >Multi-select checkboxes</td></tr><tr ><td ><code >Toggle</code></td><td >Toggle switch (boolean)</td></tr><tr ><td ><code >DatePicker</code></td><td >Calendar date selector</td></tr><tr ><td ><code >DateTimePicker</code></td><td >Date + time selector</td></tr><tr ><td ><code >DateRange</code></td><td >Start/end date pair</td></tr><tr ><td ><code >TimePicker</code></td><td >Time-only selector</td></tr><tr ><td ><code >Lookup</code></td><td >Search-as-you-type for references</td></tr><tr ><td ><code >Autocomplete</code></td><td >Text input with suggestions</td></tr><tr ><td ><code >TagInput</code></td><td >Tag chips with add/remove</td></tr><tr ><td ><code >FileUpload</code></td><td >File upload with type/size constraints</td></tr><tr ><td ><code >ImageUpload</code></td><td >Image upload with preview</td></tr><tr ><td ><code >Slider</code></td><td >Range slider</td></tr><tr ><td ><code >Rating</code></td><td >Star rating</td></tr><tr ><td ><code >ColorPicker</code></td><td >Color selector</td></tr><tr ><td ><code >Table</code></td><td >Data table (for collections)</td></tr><tr ><td ><code >List</code></td><td >Simple list display</td></tr><tr ><td ><code >Card</code></td><td >Card display (for single objects)</td></tr><tr ><td ><code >Badge</code></td><td >Status badge/chip</td></tr><tr ><td ><code >Avatar</code></td><td >User avatar</td></tr><tr ><td ><code >Map</code></td><td >Map with location pin</td></tr><tr ><td ><code >Chart</code></td><td >Embedded chart</td></tr><tr ><td ><code >Hidden</code></td><td >Hidden field (in form, not displayed)</td></tr><tr ><td ><code >Label</code></td><td >Read-only display text</td></tr><tr ><td ><code >Link</code></td><td >Clickable link</td></tr><tr ><td ><code >Button</code></td><td >Action button</td></tr><tr ><td ><code >Search</code></td><td >Search input with field bindings</td></tr><tr ><td ><code >Filter</code></td><td >Filter control with field bindings</td></tr></tbody></table></div><hr /><h2 id="3-field-prefixes" ><a class="heading-link" href="#3-field-prefixes"><!--$-->3. Field Prefixes<!--/--><span aria-hidden="true">#</span></a></h2><p >Reuses ModelHike's property prefix convention with UI-specific meanings:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Prefix</th><th >Meaning</th><th >Example</th></tr></thead><tbody ><tr ><td ><code >.</code></td><td ><strong >Bound field</strong> from parent object. Control derived or explicit.</td><td ><code >. orderId</code></td></tr><tr ><td ><code >*</code></td><td ><strong >Required control.</strong> Validation enforced.</td><td ><code >* email : Text</code></td></tr><tr ><td ><code >-</code></td><td ><strong >Optional control.</strong> No validation.</td><td ><code >- notes : Textarea</code></td></tr><tr ><td ><code >=</code></td><td ><strong >Computed/derived control.</strong> Not directly bound to a field.</td><td ><code >= search : Search => orderId, customerName</code></td></tr><tr ><td ><code >+</code></td><td ><strong >Standalone control.</strong> Not bound to any object. UI-only element.</td><td ><code >+ submitButton : Button</code></td></tr></tbody></table></div><h3 id="display-label" ><a class="heading-link" href="#display-label"><!--$-->Display Label<!--/--><span aria-hidden="true">#</span></a></h3><p >An optional quoted string immediately after the field/control name sets an explicit display label. Without it, the blueprint derives the label from the field name (camelCase → Title Case).</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-mark">.</span> <span class="mh-key">dueDate &quot;Deadline&quot;</span> : <span class="mh-type">DatePicker</span>           <span class="mh-cmt">-- label differs from field name</span>
+<span class="mh-mark">*</span> <span class="mh-key">firstName &quot;First Name&quot;</span> : <span class="mh-type">Text</span>             <span class="mh-cmt">-- label matches field name (optional, explicit)</span>
+<span class="mh-mark">+</span> <span class="mh-key">saveButton &quot;Save Changes&quot;</span> : <span class="mh-type">Button</span>        <span class="mh-cmt">-- standalone controls always need a label</span>
+<span class="mh-mark">=</span> <span class="mh-key">dateFilter &quot;Order Date Range&quot;</span> : <span class="mh-type">DateRange</span> =&gt; createdAt</code></pre></div><p >The full line grammar is:</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>prefix name [&quot;Display Label&quot;] [: ControlType] [(attributes)] [-- description]</code></pre></div><p >All parts after <code >name</code> are optional. <code >--</code> is exclusively for descriptions and is never used to specify a label.</p><hr /><h2 id="4-computed-controls-and-search" ><a class="heading-link" href="#4-computed-controls-and-search"><!--$-->4. Computed Controls and Search<!--/--><span aria-hidden="true">#</span></a></h2><p >Controls that derive from logic rather than direct field binding:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Search View (Order) (search-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">=</span> <span class="mh-key">search</span> : <span class="mh-type">Search</span> =&gt; orderId, customerName, status
+<span class="mh-mark">=</span> <span class="mh-key">dateFilter</span> : <span class="mh-type">DateRange</span> =&gt; createdAt
+<span class="mh-mark">=</span> <span class="mh-key">statusFilter</span> : <span class="mh-type">Filter</span> =&gt; status
+<span class="mh-mark">=</span> <span class="mh-key">exportButton &quot;Export CSV&quot;</span> : <span class="mh-type">Button</span>
+
+<span class="mh-mark">.</span> orderId
+<span class="mh-mark">.</span> customer name
+<span class="mh-mark">.</span> <span class="mh-key">status</span> : <span class="mh-type">Badge</span>
+<span class="mh-mark">.</span> <span class="mh-key">total</span> : <span class="mh-type">Currency</span>
+<span class="mh-mark">.</span> createdAt
+
+<span class="c-key">@ display::</span> <span class="mh-type">Table</span>
+<span class="c-key">@ pagination::</span> cursor, pageSize = <span class="c-num">25</span>
+<span class="c-key">@ sort::</span> createdAt desc, total desc</code></pre></div><ul ><li ><code >= search : Search => orderId, customerName, status</code> creates a search input that queries across the listed fields.</li><li ><code >= dateFilter : DateRange => createdAt</code> creates a date range filter bound to <code >createdAt</code>.</li><li ><code >= statusFilter : Filter => status</code> creates a filter dropdown auto-populated from the <code >status</code> valid value set.</li><li ><code >=></code> binds a computed control to entity fields it operates on.</li><li ><code >@ display:: Table</code> tells the blueprint to render bound fields as a data table.</li><li ><code >@ pagination::</code> and <code >@ sort::</code> configure table behavior.</li></ul><h3 id="search-at-entity-level" ><a class="heading-link" href="#search-at-entity-level"><!--$-->Search at Entity Level<!--/--><span aria-hidden="true">#</span></a></h3><p >For a control to search a field, the entity must mark it searchable:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order </span><span class="mh-tag">#searchable</span>
+<span class="mh-cmt">=====</span>
+<span class="mh-mark">*</span> <span class="mh-key">orderId</span> : <span class="mh-type">Id</span>                    <span class="mh-tag">#searchable</span>
+<span class="mh-mark">*</span> <span class="mh-key">customerName</span> : <span class="mh-type">String</span>           <span class="mh-tag">#searchable</span>
+<span class="mh-mark">*</span> <span class="mh-key">status</span> : <span class="mh-type">String</span>                 <span class="mh-tag">#searchable</span></code></pre></div><p >The <code >#searchable</code> tag on properties declares which fields participate in search. The view's <code >Search => field1, field2</code> binds to these. The blueprint wires the search API, index queries, and result rendering.</p><hr /><h2 id="5-object-binding-and-conditional-display" ><a class="heading-link" href="#5-object-binding-and-conditional-display"><!--$-->5. Object Binding and Conditional Display<!--/--><span aria-hidden="true">#</span></a></h2><p >Views bind to objects listed in parentheses. Bound controls are only populated when their object has a value.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Customer Detail View (Customer, Address?, RecentOrders?)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-cmt">-- Customer fields are always shown (Customer is required binding)</span>
+<span class="mh-mark">.</span> name
+<span class="mh-mark">.</span> email
+<span class="mh-mark">.</span> <span class="mh-key">tier</span> : <span class="mh-type">Badge</span>
+
+<span class="mh-cmt">-- Address fields shown only when Address is loaded (? = optional binding)</span>
+<span class="mh-mark">.</span> street
+<span class="mh-mark">.</span> city
+<span class="mh-mark">.</span> <span class="mh-key">country</span> : <span class="mh-type">Dropdown</span>
+
+<span class="mh-cmt">-- RecentOrders shown only after lookup (? = optional binding)</span>
+<span class="mh-mark">.</span> <span class="mh-key">orders</span> : <span class="mh-type">Table</span>
+<span class="mh-rule">|</span> columns: orderId, date, total, status
+<span class="mh-rule">|</span> row-action: navigate @<span class="c-str">&quot;Order Detail Page&quot;</span> with (order.orderId)</code></pre></div><ul ><li ><code >Customer</code> in parentheses = required binding. Controls from Customer are always rendered.</li><li ><code >Address?</code> = optional binding. Controls from Address render only when the object is non-null.</li><li ><code >RecentOrders?</code> = optional binding. The orders table appears only after an action loads the data.</li></ul><p >The <code >?</code> suffix signals conditional display. The blueprint emits show/hide logic based on binding state.</p><hr /><h2 id="6-layout-attributes" ><a class="heading-link" href="#6-layout-attributes"><!--$-->6. Layout Attributes<!--/--><span aria-hidden="true">#</span></a></h2><p >Layout hints are attributes on the view header:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Form View (Order) (two-column-layout, card-style)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span></code></pre></div><h3 id="available-layout-attributes" ><a class="heading-link" href="#available-layout-attributes"><!--$-->Available Layout Attributes<!--/--><span aria-hidden="true">#</span></a></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Attribute</th><th >Meaning</th></tr></thead><tbody ><tr ><td ><code >single-column-layout</code></td><td >All controls stacked vertically</td></tr><tr ><td ><code >two-column-layout</code></td><td >Controls in two columns</td></tr><tr ><td ><code >three-column-layout</code></td><td >Controls in three columns</td></tr><tr ><td ><code >horizontal-layout</code></td><td >Children arranged horizontally</td></tr><tr ><td ><code >grid-layout</code></td><td >CSS grid-based layout</td></tr><tr ><td ><code >card-style</code></td><td >Wrapped in a card container</td></tr><tr ><td ><code >compact</code></td><td >Reduced spacing</td></tr><tr ><td ><code >full-width</code></td><td >Spans full container width</td></tr><tr ><td ><code >sidebar-layout</code></td><td >Main content + sidebar</td></tr><tr ><td ><code >split-layout</code></td><td >Two equal panels</td></tr><tr ><td ><code >responsive</code></td><td >Adapts to screen size (default for all)</td></tr></tbody></table></div><hr /><h2 id="7-sections-within-a-view" ><a class="heading-link" href="#7-sections-within-a-view"><!--$-->7. Sections within a View<!--/--><span aria-hidden="true">#</span></a></h2><p >Group related controls into named sections:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Customer Edit View (Customer) (two-column-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+
+<span class="mh-type">Personal</span> <span class="mh-type">Information</span>:
+<span class="mh-mark">*</span> <span class="mh-key">firstName</span> : <span class="mh-type">Text</span> (span=<span class="c-num">1</span>)
+<span class="mh-mark">*</span> <span class="mh-key">lastName</span> : <span class="mh-type">Text</span> (span=<span class="c-num">1</span>)
+<span class="mh-mark">*</span> <span class="mh-key">email</span> : <span class="mh-type">Text</span> (span=<span class="c-num">2</span>)                      <span class="mh-cmt">-- spans both columns</span>
+<span class="mh-mark">-</span> <span class="mh-key">phone</span> : <span class="mh-type">Text</span>
+
+<span class="mh-type">Account</span> <span class="mh-type">Settings</span>:
+<span class="mh-mark">*</span> <span class="mh-key">tier</span> : <span class="mh-type">Dropdown</span>
+<span class="mh-mark">-</span> <span class="mh-key">referralCode</span> : <span class="mh-type">Text</span>
+<span class="mh-mark">.</span> <span class="mh-key">createdAt</span> : <span class="mh-type">Label</span>                           <span class="mh-cmt">-- read-only display</span>
+
+<span class="mh-type">Preferences</span>:
+<span class="mh-mark">-</span> <span class="mh-key">language</span> : <span class="mh-type">Dropdown</span> &lt;<span class="c-str">&quot;en&quot;</span>, <span class="c-str">&quot;es&quot;</span>, <span class="c-str">&quot;fr&quot;</span>, <span class="c-str">&quot;ja&quot;</span>&gt;
+<span class="mh-mark">-</span> <span class="mh-key">timezone</span> : <span class="mh-type">Dropdown</span>
+<span class="mh-mark">-</span> <span class="mh-key">notifications</span> : <span class="mh-type">Toggle</span></code></pre></div><p ><code >Section Name:</code> (text followed by a colon on its own line) creates a visual section header. Controls below it belong to that section until the next section header or end of view. This avoids conflict with <code >-- text</code> which is ModelHike's description/comment syntax.</p><p ><code >(span=2)</code> makes a control span multiple columns in a multi-column layout.</p><hr /><h2 id="8-composite-views-view-of-views" ><a class="heading-link" href="#8-composite-views-view-of-views"><!--$-->8. Composite Views (View-of-Views)<!--/--><span aria-hidden="true">#</span></a></h2><p >Views can contain other views for complex layouts:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Management View (horizontal-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">*</span> <span class="mh-key">leftSidebar</span> : @<span class="c-str">&quot;Order Filter Sidebar&quot;</span> (width=250px)
+<span class="mh-mark">*</span> <span class="mh-key">center</span> : @<span class="c-str">&quot;Order List View&quot;</span> (flex=<span class="c-num">1</span>)
+<span class="mh-mark">*</span> <span class="mh-key">rightPanel</span> : @<span class="c-str">&quot;Order Detail View&quot;</span> (width=400px, collapsible)</code></pre></div><p ><code >@"View Name"</code> references another view by name. Layout attributes on each slot control sizing.</p><h3 id="full-page-layout-example" ><a class="heading-link" href="#full-page-layout-example"><!--$-->Full page layout example<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Management Page (page) (sidebar-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="c-key">@ route::</span> /orders
+<span class="c-key">@ title::</span> <span class="mh-type">Order</span> <span class="mh-type">Management</span>
+<span class="c-key">@ roles::</span> [admin, ops, finance]
+<span class="c-key">@ breadcrumb::</span> <span class="mh-type">Home</span> &gt; <span class="mh-type">Orders</span>
+
+<span class="mh-mark">*</span> <span class="mh-key">navigation</span> : @<span class="c-str">&quot;App Navigation&quot;</span> (position=top)
+<span class="mh-mark">*</span> <span class="mh-key">sidebar</span> : @<span class="c-str">&quot;Order Filter Sidebar&quot;</span> (width=280px, collapsible)
+<span class="mh-mark">*</span> <span class="mh-key">main</span> : @<span class="c-str">&quot;Order List View&quot;</span> (flex=<span class="c-num">1</span>)
+<span class="mh-mark">*</span> <span class="mh-key">detail</span> : @<span class="c-str">&quot;Order Detail Drawer&quot;</span> (width=480px, drawer, hidden)
+
+<span class="mh-cmt"># Actions</span>
+## sidebar.filter-changed
+<span class="mh-rule">|</span> call refreshOrderList(sidebar.filters)
+
+## main.row-click (order: <span class="mh-type">Order</span>)
+<span class="mh-rule">|</span> assign detail.binding = order
+<span class="mh-rule">|</span> call showDrawer(<span class="c-str">&quot;detail&quot;</span>)
+
+## main.create-button click
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order Create Page&quot;</span>
+<span class="mh-cmt">#</span></code></pre></div><hr /><h2 id="9-init-method" ><a class="heading-link" href="#9-init-method"><!--$-->9. Init Method<!--/--><span aria-hidden="true">#</span></a></h2><p >The <code >init</code> method runs when the view loads. Uses the same codelogic syntax:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Detail View (Order, AuditLog?) (card-style)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">.</span> <span class="mh-key">orderId</span> : <span class="mh-type">Label</span>
+<span class="mh-mark">.</span> <span class="mh-key">customer name</span> : <span class="mh-type">Label</span>
+<span class="mh-mark">.</span> <span class="mh-key">status</span> : <span class="mh-type">Badge</span>
+<span class="mh-mark">.</span> <span class="mh-key">items</span> : <span class="mh-type">Table</span>
+<span class="mh-mark">.</span> <span class="mh-key">auditEntries</span> : <span class="mh-type">Table</span>                       <span class="mh-cmt">-- shows when AuditLog is loaded</span>
+
+<span class="mh-name">init(orderId: Id)</span>
+<span class="mh-cmt">-----------------</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">DB</span> <span class="mh-type">Order</span>
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">WHERE</span> o <span class="mh-rule">-&gt;</span> o.id == orderId
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">INCLUDE</span> customer, items
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">FIRST</span>
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">LET</span> order = _
+<span class="mh-name">assign self.binding = order</span>
+<span class="mh-cmt">---</span></code></pre></div><p ><code >init</code> follows the standard ModelHike method syntax (setext header + dash underline). It populates the view's object bindings.</p><hr /><h2 id="10-actions-block" ><a class="heading-link" href="#10-actions-block"><!--$-->10. Actions Block<!--/--><span aria-hidden="true">#</span></a></h2><p >The <code ># Actions</code> block handles UI events. Similar to <code ># APIs</code> but for user interactions.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Edit View (Order) (two-column-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">.</span> <span class="mh-key">orderId</span> : <span class="mh-type">Label</span>
+<span class="mh-mark">*</span> <span class="mh-key">customer</span> : <span class="mh-type">Lookup</span>
+<span class="mh-mark">*</span> <span class="mh-key">items</span> : <span class="mh-type">Table</span> (editable, addable, removable)
+<span class="mh-mark">.</span> <span class="mh-key">status</span> : <span class="mh-type">Badge</span>
+<span class="mh-mark">-</span> <span class="mh-key">notes</span> : <span class="mh-type">RichText</span>
+<span class="mh-mark">+</span> <span class="mh-key">saveButton &quot;Save Order&quot;</span> : <span class="mh-type">Button</span>
+<span class="mh-mark">+</span> <span class="mh-key">cancelButton &quot;Cancel&quot;</span> : <span class="mh-type">Button</span> (style=secondary)
+<span class="mh-mark">+</span> <span class="mh-key">submitButton &quot;Submit for Approval&quot;</span> : <span class="mh-type">Button</span> (style=primary)
+
+<span class="mh-cmt"># Actions</span>
+
+## saveButton click
+<span class="mh-rule">|</span> call orderService.save(self.binding)
+<span class="mh-rule">|</span> notify user, template: order_saved
+
+## cancelButton click
+<span class="mh-rule">|</span> navigate back
+
+## submitButton click <span class="mh-inv">{self.binding.items.count &gt; 0}</span>
+<span class="mh-rule">|</span> call orderService.submit(self.binding.orderId)
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order Detail Page&quot;</span> with (self.binding.orderId)
+
+## items row-add
+<span class="mh-rule">|</span> assign newItem = <span class="mh-type">LineItem</span>(quantity: <span class="c-num">1</span>)
+<span class="mh-rule">|</span> call self.binding.items.append(newItem)
+
+## items row-remove (item: <span class="mh-type">LineItem</span>)
+<span class="mh-rule">|</span> call self.binding.items.remove(item)
+
+## customer lookup-select (selected: <span class="mh-type">Customer</span>)
+<span class="mh-rule">|</span> assign self.binding.customer = selected
+<span class="mh-rule">|</span> call refreshShippingOptions(selected.region)
+
+<span class="mh-cmt">#</span></code></pre></div><h3 id="action-syntax" ><a class="heading-link" href="#action-syntax"><!--$-->Action Syntax<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>## controlName eventType {optional guard}
+| action lines</code></pre></div><ul ><li ><code >## controlName eventType</code> binds to a UI event.</li><li ><code >{guard}</code> is an optional condition (matches ModelHike constraint syntax). The action only fires if the guard is true.</li><li ><code >|</code> block lines contain actions: <code >call</code>, <code >assign</code>, <code >navigate</code>, <code >notify</code>, <code >emit</code>, <code >run</code>, <code >decide</code>.</li></ul><h3 id="common-event-types" ><a class="heading-link" href="#common-event-types"><!--$-->Common Event Types<!--/--><span aria-hidden="true">#</span></a></h3><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Event</th><th >Applies to</th><th >Meaning</th></tr></thead><tbody ><tr ><td ><code >click</code></td><td >Button, Link</td><td >User clicked</td></tr><tr ><td ><code >change</code></td><td >Any input</td><td >Value changed</td></tr><tr ><td ><code >submit</code></td><td >Form</td><td >Form submitted</td></tr><tr ><td ><code >focus</code> / <code >blur</code></td><td >Any input</td><td >Focus gained/lost</td></tr><tr ><td ><code >row-click</code></td><td >Table</td><td >Row selected</td></tr><tr ><td ><code >row-add</code> / <code >row-remove</code></td><td >Table (editable)</td><td >Row added/removed</td></tr><tr ><td ><code >row-edit</code></td><td >Table (editable)</td><td >Cell edited</td></tr><tr ><td ><code >lookup-select</code></td><td >Lookup</td><td >Item selected from dropdown</td></tr><tr ><td ><code >filter-changed</code></td><td >Filter, Search</td><td >Filter criteria changed</td></tr><tr ><td ><code >file-selected</code></td><td >FileUpload</td><td >File chosen</td></tr><tr ><td ><code >sort-changed</code></td><td >Table</td><td >Sort order changed</td></tr><tr ><td ><code >page-changed</code></td><td >Table (paginated)</td><td >Page navigation</td></tr><tr ><td ><code >drag-drop</code></td><td >Sortable list</td><td >Item reordered</td></tr><tr ><td ><code >toggle</code></td><td >Toggle</td><td >Toggled on/off</td></tr></tbody></table></div><hr /><h2 id="11-navigation" ><a class="heading-link" href="#11-navigation"><!--$-->11. Navigation<!--/--><span aria-hidden="true">#</span></a></h2><p >Navigate between pages:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code>## viewOrder click (order: <span class="mh-type">Order</span>)
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order Detail Page&quot;</span> with (order.orderId)
+
+## backButton click
+<span class="mh-rule">|</span> navigate back
+
+## createButton click
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order Create Page&quot;</span></code></pre></div><p ><code >navigate @"Page Name" with (params)</code> routes to a named page with parameters. <code >navigate back</code> goes to the previous page.</p><hr /><h2 id="12-conditional-visibility-and-validation" ><a class="heading-link" href="#12-conditional-visibility-and-validation"><!--$-->12. Conditional Visibility and Validation<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Form View (Order) (two-column-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">*</span> <span class="mh-key">orderType</span> : <span class="mh-type">RadioGroup</span> &lt;<span class="c-str">&quot;STANDARD&quot;</span>, <span class="c-str">&quot;RUSH&quot;</span>, <span class="c-str">&quot;CUSTOM&quot;</span>&gt;
+
+<span class="mh-type">Standard</span> <span class="mh-type">Fields</span>:
+<span class="mh-mark">*</span> <span class="mh-key">items</span> : <span class="mh-type">Table</span>
+
+<span class="mh-type">Rush</span> <span class="mh-type">Fields</span> (orderType == <span class="c-str">&quot;RUSH&quot;</span>):
+*? rushFee : <span class="mh-type">Currency</span> (visible-<span class="c-key">when</span>=orderType:<span class="c-str">&quot;RUSH&quot;</span>)
+*? rushDeadline : <span class="mh-type">DatePicker</span> (visible-<span class="c-key">when</span>=orderType:<span class="c-str">&quot;RUSH&quot;</span>)
+
+<span class="mh-type">Custom</span> <span class="mh-type">Fields</span> (orderType == <span class="c-str">&quot;CUSTOM&quot;</span>):
+*? customSpec : <span class="mh-type">FileUpload</span> (visible-<span class="c-key">when</span>=orderType:<span class="c-str">&quot;CUSTOM&quot;</span>, accept=<span class="c-str">&quot;pdf&quot;</span>)
+*? designNotes : <span class="mh-type">RichText</span> (visible-<span class="c-key">when</span>=orderType:<span class="c-str">&quot;CUSTOM&quot;</span>)</code></pre></div><ul ><li ><code >(visible-when=field:"value")</code> shows/hides the control based on another field's value.</li><li ><code >*?</code> is conditional required: required only when visible.</li><li >Validation from entity constraints (<code >{ min, max, pattern }</code>) is automatically wired to the corresponding controls.</li></ul><hr /><h2 id="13-full-page-example-order-management" ><a class="heading-link" href="#13-full-page-example-order-management"><!--$-->13. Full Page Example: Order Management<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Order UI Module ===</span>
+
+<span class="mh-cmt">// ---- Reusable view: Filter Sidebar ----</span>
+
+<span class="mh-name">Order Filter Sidebar (compact)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">=</span> <span class="mh-key">search</span> : <span class="mh-type">Search</span> =&gt; orderId, customerName
+<span class="mh-mark">=</span> <span class="mh-key">statusFilter</span> : <span class="mh-type">Filter</span> =&gt; status
+<span class="mh-mark">=</span> <span class="mh-key">dateFilter</span> : <span class="mh-type">DateRange</span> =&gt; createdAt
+<span class="mh-mark">=</span> <span class="mh-key">tierFilter</span> : <span class="mh-type">Filter</span> =&gt; customer.tier
+<span class="mh-mark">+</span> <span class="mh-key">clearButton &quot;Clear Filters&quot;</span> : <span class="mh-type">Button</span> (style=link)
+
+<span class="mh-cmt"># Actions</span>
+## clearButton click
+<span class="mh-rule">|</span> call resetAllFilters()
+<span class="mh-cmt">#</span>
+
+<span class="mh-cmt">// ---- Reusable view: Order List ----</span>
+
+<span class="mh-name">Order List View (Order[])</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="c-key">@ display::</span> <span class="mh-type">Table</span>
+<span class="c-key">@ pagination::</span> cursor, pageSize = <span class="c-num">25</span>
+<span class="c-key">@ sort::</span> createdAt desc
+<span class="c-key">@ empty-state::</span> <span class="c-str">&quot;No orders found. Try adjusting your filters.&quot;</span>
+
+<span class="mh-mark">.</span> <span class="mh-key">orderId</span> : <span class="mh-type">Link</span>
+<span class="mh-mark">.</span> customer name
+<span class="mh-mark">.</span> <span class="mh-key">status</span> : <span class="mh-type">Badge</span>
+<span class="mh-mark">.</span> <span class="mh-key">total</span> : <span class="mh-type">Currency</span>
+<span class="mh-mark">.</span> <span class="mh-key">createdAt</span> : <span class="mh-type">Label</span> (format=relative)    <span class="mh-cmt">-- &quot;3 hours ago&quot;</span>
+<span class="mh-mark">+</span> <span class="mh-key">createButton &quot;+ New Order&quot;</span> : <span class="mh-type">Button</span> (position=header-right)
+
+<span class="mh-cmt"># Actions</span>
+## orderId link-click (order: <span class="mh-type">Order</span>)
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order Detail Page&quot;</span> with (order.orderId)
+
+## createButton click
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order Create Page&quot;</span>
+<span class="mh-cmt">#</span>
+
+<span class="mh-cmt">// ---- Reusable view: Order Detail ----</span>
+
+<span class="mh-name">Order Detail Drawer (Order, Customer?, LineItem[]?) (card-style)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+
+<span class="mh-type">Order</span> <span class="mh-type">Summary</span>:
+<span class="mh-mark">.</span> <span class="mh-key">orderId</span> : <span class="mh-type">Label</span>
+<span class="mh-mark">.</span> <span class="mh-key">status</span> : <span class="mh-type">Badge</span>
+<span class="mh-mark">.</span> <span class="mh-key">createdAt</span> : <span class="mh-type">Label</span> (format=datetime)
+
+<span class="mh-type">Customer</span>:
+<span class="mh-mark">.</span> <span class="mh-key">customer name</span> : <span class="mh-type">Label</span>
+<span class="mh-mark">.</span> <span class="mh-key">customer email</span> : <span class="mh-type">Link</span> (href=<span class="c-str">&quot;mailto:{value}&quot;</span>)
+<span class="mh-mark">.</span> <span class="mh-key">customer tier</span> : <span class="mh-type">Badge</span>
+
+<span class="mh-type">Line</span> <span class="mh-type">Items</span>:
+<span class="mh-mark">.</span> <span class="mh-key">items</span> : <span class="mh-type">Table</span>
+<span class="mh-rule">|</span> columns: name, quantity, unitPrice, total
+<span class="mh-rule">|</span> footer: sum(total)
+
+<span class="mh-type">Actions</span> <span class="mh-type">Bar</span>:
+<span class="mh-mark">+</span> <span class="mh-key">approveButton &quot;Approve&quot;</span> : <span class="mh-type">Button</span> (style=primary, visible-<span class="c-key">when</span>=status:<span class="c-str">&quot;SUBMITTED&quot;</span>)
+<span class="mh-mark">+</span> <span class="mh-key">rejectButton &quot;Reject&quot;</span> : <span class="mh-type">Button</span> (style=danger, visible-<span class="c-key">when</span>=status:<span class="c-str">&quot;SUBMITTED&quot;</span>)
+<span class="mh-mark">+</span> <span class="mh-key">cancelButton &quot;Cancel Order&quot;</span> : <span class="mh-type">Button</span> (style=secondary)
+
+<span class="mh-name">init(orderId: Id)</span>
+<span class="mh-cmt">-----------------</span>
+<span class="mh-rule">|</span>&gt; <span class="mh-type">DB</span> <span class="mh-type">Order</span>
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">WHERE</span> o <span class="mh-rule">-&gt;</span> o.id == orderId
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">INCLUDE</span> customer, items
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">FIRST</span>
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">LET</span> order = _
+<span class="mh-name">assign self.binding = order</span>
+<span class="mh-cmt">---</span>
+
+<span class="mh-cmt"># Actions</span>
+## approveButton click
+<span class="mh-rule">|</span> decide @<span class="c-str">&quot;Order Approval Rules&quot;</span> with (self.binding) <span class="mh-rule">-&gt;</span> result
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">IF</span> result.canApprove
+<span class="mh-rule">|</span> | call orderService.approve(self.binding.orderId)
+<span class="mh-rule">|</span> | notify user, template: order_approved_success
+<span class="mh-rule">|</span> |&gt; <span class="mh-type">ELSE</span>
+<span class="mh-rule">|</span> | notify user, template: cannot_approve, message: result.reason
+<span class="mh-rule">|</span> end
+
+## rejectButton click
+<span class="mh-rule">|</span> call showModal(<span class="c-str">&quot;rejectReasonModal&quot;</span>)
+
+## rejectReasonModal confirm (reason: <span class="mh-type">String</span>)
+<span class="mh-rule">|</span> call orderService.<span class="c-key">reject</span>(self.binding.orderId, reason)
+<span class="mh-rule">|</span> navigate back
+
+## cancelButton click
+<span class="mh-rule">|</span> call showConfirm(<span class="c-str">&quot;Are you sure you want to cancel this order?&quot;</span>)
+
+## cancelConfirm confirmed
+<span class="mh-rule">|</span> call orderService.cancel(self.binding.orderId)
+<span class="mh-rule">|</span> navigate @<span class="c-str">&quot;Order List Page&quot;</span>
+<span class="mh-cmt">#</span>
+
+<span class="mh-cmt">// ---- Page: Order Management (composes the views) ----</span>
+
+<span class="mh-name">Order Management Page (page) (sidebar-layout)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="c-key">@ route::</span> /orders
+<span class="c-key">@ title::</span> <span class="mh-type">Order</span> <span class="mh-type">Management</span>
+<span class="c-key">@ roles::</span> [admin, ops, finance]
+<span class="c-key">@ breadcrumb::</span> <span class="mh-type">Home</span> &gt; <span class="mh-type">Orders</span>
+
+<span class="mh-mark">*</span> <span class="mh-key">navigation</span> : @<span class="c-str">&quot;App Navigation&quot;</span> (position=top)
+<span class="mh-mark">*</span> <span class="mh-key">sidebar</span> : @<span class="c-str">&quot;Order Filter Sidebar&quot;</span> (width=280px, collapsible)
+<span class="mh-mark">*</span> <span class="mh-key">main</span> : @<span class="c-str">&quot;Order List View&quot;</span> (flex=<span class="c-num">1</span>)
+<span class="mh-mark">*</span> <span class="mh-key">detail</span> : @<span class="c-str">&quot;Order Detail Drawer&quot;</span> (width=480px, drawer, hidden)
+
+<span class="mh-cmt"># Actions</span>
+## sidebar filter-changed (filters)
+<span class="mh-rule">|</span> call main.refresh(filters)
+
+## main row-click (order: <span class="mh-type">Order</span>)
+<span class="mh-rule">|</span> call detail.init(order.orderId)
+<span class="mh-rule">|</span> call showDrawer(<span class="c-str">&quot;detail&quot;</span>)
+<span class="mh-cmt">#</span>
+
+<span class="mh-cmt">// ---- Page: Order Detail (standalone) ----</span>
+
+<span class="mh-name">Order Detail Page (page)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="c-key">@ route::</span> /orders/<span class="mh-inv">{orderId}</span>
+<span class="c-key">@ title::</span> <span class="mh-type">Order</span> #<span class="mh-inv">{orderId}</span>
+<span class="c-key">@ roles::</span> [admin, ops, finance]
+<span class="c-key">@ breadcrumb::</span> <span class="mh-type">Home</span> &gt; <span class="mh-type">Orders</span> &gt; #<span class="mh-inv">{orderId}</span>
+
+<span class="mh-mark">*</span> <span class="mh-key">navigation</span> : @<span class="c-str">&quot;App Navigation&quot;</span> (position=top)
+<span class="mh-mark">*</span> <span class="mh-key">content</span> : @<span class="c-str">&quot;Order Detail Drawer&quot;</span> (full-width)
+
+<span class="mh-name">init(orderId: Id)</span>
+<span class="mh-cmt">-----------------</span>
+<span class="mh-name">call content.init(orderId)</span>
+<span class="mh-cmt">---</span></code></pre></div><hr /><h2 id="14-form-validation-wiring" ><a class="heading-link" href="#14-form-validation-wiring"><!--$-->14. Form Validation Wiring<!--/--><span aria-hidden="true">#</span></a></h2><p >Validation rules from entity constraints are automatically applied to view controls:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">// Entity</span>
+<span class="mh-name">Order</span>
+<span class="mh-cmt">=====</span>
+<span class="mh-mark">*</span> <span class="mh-key">total</span> : <span class="mh-type">Float</span> <span class="mh-inv">{ min = 0.01 }</span>
+<span class="mh-mark">*</span> <span class="mh-key">email</span> : <span class="mh-type">String</span> { pattern = ^[\w.-]+@[\w.-]+\.<span class="mh-role">[a-z]</span><span class="mh-inv">{2,}</span>$ }
+<span class="mh-mark">-</span> <span class="mh-key">notes</span> : <span class="mh-type">Text</span> <span class="mh-inv">{ maxLength = 2000 }</span>
+<span class="mh-mark">*</span> <span class="mh-key">status</span> : <span class="mh-type">String</span> &lt;<span class="c-str">&quot;DRAFT&quot;</span>, <span class="c-str">&quot;SUBMITTED&quot;</span>, <span class="c-str">&quot;APPROVED&quot;</span>&gt;
+
+<span class="mh-cmt">// View</span>
+<span class="mh-name">Order Edit View (Order)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="mh-mark">*</span> total                         <span class="mh-cmt">-- min=0.01 constraint auto-wired</span>
+<span class="mh-mark">*</span> email                         <span class="mh-cmt">-- pattern validation auto-wired</span>
+<span class="mh-mark">-</span> notes                         <span class="mh-cmt">-- maxLength=2000 auto-wired</span>
+<span class="mh-mark">*</span> <span class="mh-key">status</span> : <span class="mh-type">Dropdown</span>             <span class="mh-cmt">-- options from valid value set auto-populated</span></code></pre></div><p >The blueprint reads entity constraints (<code >{ min, max, pattern, maxLength }</code>) and valid value sets (<code >&lt;...></code>) and wires them to the corresponding controls. No manual validation code.</p><hr /><h2 id="15-responsive-and-theme" ><a class="heading-link" href="#15-responsive-and-theme"><!--$-->15. Responsive and Theme<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Order Dashboard Page (page) (responsive)</span>
+<span class="mh-cmt">/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;/</span>
+<span class="c-key">@ route::</span> /dashboard
+<span class="c-key">@ theme::</span> dark-compatible
+<span class="c-key">@ breakpoints::</span> mobile=640px, tablet=1024px
+
+<span class="mh-mark">*</span> <span class="mh-key">stats</span> : @<span class="c-str">&quot;Order Stats Bar&quot;</span> (full-width)
+<span class="mh-mark">*</span> <span class="mh-key">content</span> : @<span class="c-str">&quot;Dashboard Grid&quot;</span> (flex=<span class="c-num">1</span>)
+<span class="mh-rule">|</span> mobile: single-column-layout
+<span class="mh-rule">|</span> tablet: two-column-layout
+<span class="mh-rule">|</span> desktop: three-column-layout</code></pre></div><p ><code >@ breakpoints::</code> defines responsive breakpoints. The <code >|</code> block under a view slot overrides layout per breakpoint.</p><hr /><h2 id="what-the-blueprint-emits" ><a class="heading-link" href="#what-the-blueprint-emits"><!--$-->What the Blueprint Emits<!--/--><span aria-hidden="true">#</span></a></h2><p >From view and page declarations:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Output</th><th >Source</th></tr></thead><tbody ><tr ><td ><strong >Component code</strong> (React, Vue, etc.)</td><td >View structure + control types</td></tr><tr ><td ><strong >Form validation</strong></td><td >Entity constraints auto-wired to controls</td></tr><tr ><td ><strong >Data binding</strong></td><td ><code >.</code> field projections from bound objects</td></tr><tr ><td ><strong >Event handlers</strong></td><td ><code ># Actions</code> block</td></tr><tr ><td ><strong >Search/filter</strong></td><td ><code >= search : Search => fields</code></td></tr><tr ><td ><strong >Pagination/sorting</strong></td><td ><code >@ pagination::</code>, <code >@ sort::</code></td></tr><tr ><td ><strong >Conditional visibility</strong></td><td ><code >visible-when</code> attributes + <code >?</code> optional bindings</td></tr><tr ><td ><strong >Routing</strong></td><td ><code >@ route::</code> on pages + <code >navigate</code> in actions</td></tr><tr ><td ><strong >Layout CSS</strong></td><td >Layout attributes (column, grid, sidebar)</td></tr><tr ><td ><strong >Responsive breakpoints</strong></td><td ><code >@ breakpoints::</code> + per-breakpoint overrides</td></tr><tr ><td ><strong >Accessibility</strong></td><td >Labels from explicit <code >"..."</code> or humanised field name; ARIA from control types</td></tr><tr ><td ><strong >OpenAPI client</strong></td><td >Init methods and action API calls</td></tr></tbody></table></div><hr /><h2 id="visual-summary-element-underline-family" ><a class="heading-link" href="#visual-summary-element-underline-family"><!--$-->Visual Summary: Element Underline Family<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>Class          =====         Structure
+DTO            /===/         Projection
+UIView         /;;;;;/       Screen, panel
+Flow           &gt;&gt;&gt;&gt;&gt;&gt;        Direction, progression
+Rules          ??????        Decision, evaluation
+Infra Node     ++++++        Infrastructure
+Method         ------        Behavior (setext)</code></pre></div><p >Every visual shape in the DSL tells you what kind of thing you're looking at before you read a single word.</p></article><!--/--><!--$--><nav class="lesson-navigation" aria-label="Continue reading"><!--$--><a href="/reference/dsl/printables/" rel="prev"><span><span aria-hidden="true">← </span>Previous</span><strong>Printables</strong></a><!--/--><!--$--><a class="next-lesson" href="/reference/dsl/agents/" rel="next"><span>Next<span aria-hidden="true"> →</span></span><strong>Agents</strong></a><!--/--></nav><!--/--></main><!--$--><aside class="contents page-rail" aria-label="Page tools"><!--$--><div class="doc-actions doc-actions-vertical" role="group" aria-label="Page actions"><!--$--><span class="doc-actions-label">Page</span><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/ui-views/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/uiview.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/ui-views/index.md">Markdown</a></div><!--/--><!--$--><nav aria-label="On this page" class="toc"><strong>On this page</strong><!--$--><ul><li><a href="#new-element-pages-and-views">New Element: Pages and Views</a></li><li><a href="#pages-vs-views">Pages vs Views</a></li><li><a href="#1-basic-view-with-bound-object">1. Basic View with Bound Object</a></li><li><a href="#2-explicit-control-types">2. Explicit Control Types</a></li><li class="toc-nested"><a href="#control-type-catalog">Control Type Catalog</a></li><li><a href="#3-field-prefixes">3. Field Prefixes</a></li><li class="toc-nested"><a href="#display-label">Display Label</a></li><li><a href="#4-computed-controls-and-search">4. Computed Controls and Search</a></li><li class="toc-nested"><a href="#search-at-entity-level">Search at Entity Level</a></li><li><a href="#5-object-binding-and-conditional-display">5. Object Binding and Conditional Display</a></li><li><a href="#6-layout-attributes">6. Layout Attributes</a></li><li class="toc-nested"><a href="#available-layout-attributes">Available Layout Attributes</a></li><li><a href="#7-sections-within-a-view">7. Sections within a View</a></li><li><a href="#8-composite-views-view-of-views">8. Composite Views (View-of-Views)</a></li><li class="toc-nested"><a href="#full-page-layout-example">Full page layout example</a></li><li><a href="#9-init-method">9. Init Method</a></li><li><a href="#10-actions-block">10. Actions Block</a></li><li class="toc-nested"><a href="#action-syntax">Action Syntax</a></li><li class="toc-nested"><a href="#common-event-types">Common Event Types</a></li><li><a href="#11-navigation">11. Navigation</a></li><li><a href="#12-conditional-visibility-and-validation">12. Conditional Visibility and Validation</a></li><li><a href="#13-full-page-example-order-management">13. Full Page Example: Order Management</a></li><li><a href="#14-form-validation-wiring">14. Form Validation Wiring</a></li><li><a href="#15-responsive-and-theme">15. Responsive and Theme</a></li><li><a href="#what-the-blueprint-emits">What the Blueprint Emits</a></li><li><a href="#visual-summary-element-underline-family">Visual Summary: Element Underline Family</a></li></ul><!--/--></nav><!--/--></aside><!--/--></div></div>
+  <script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input", "keydown", "change"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs-->
+    <script type="module" src="/assets/client-7rswe7e0.js"></script>
+</body>
+</html>

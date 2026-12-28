@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a1128">
+  <link rel="preload" href="/brand/wremena-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/brand/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Hierarchies | ModelHike Docs</title>
+  <meta name="description" content="Hierarchies reference for ModelHike.">
+  <link rel="canonical" href="https://docs.modelhike.com/reference/dsl/hierarchies/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ModelHike Docs">
+  <meta property="og:title" content="Hierarchies | ModelHike Docs">
+  <meta property="og:description" content="Hierarchies reference for ModelHike.">
+  <meta property="og:url" content="https://docs.modelhike.com/reference/dsl/hierarchies/">
+  <meta property="og:image" content="https://docs.modelhike.com/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hierarchies | ModelHike Docs">
+  <meta name="twitter:description" content="Hierarchies reference for ModelHike.">
+  <meta name="twitter:image" content="https://docs.modelhike.com/brand/og.png">
+  <link rel="icon" href="/brand/modelhike-mark.svg">
+  <link rel="alternate" type="text/markdown" href="/reference/dsl/hierarchies/index.md">
+  <link rel="stylesheet" href="/assets/client-4ypp2epz.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://docs.modelhike.com/#organization","name":"ModelHike","url":"https://modelhike.com/","logo":"https://docs.modelhike.com/brand/modelhike-mark.svg"},{"@type":"WebSite","@id":"https://docs.modelhike.com/#website","name":"ModelHike Docs","url":"https://docs.modelhike.com","publisher":{"@id":"https://docs.modelhike.com/#organization"}},{"@type":"TechArticle","headline":"Hierarchies | ModelHike Docs","description":"Hierarchies reference for ModelHike.","url":"https://docs.modelhike.com/reference/dsl/hierarchies/","mainEntityOfPage":"https://docs.modelhike.com/reference/dsl/hierarchies/","isPartOf":{"@id":"https://docs.modelhike.com/#website"},"publisher":{"@id":"https://docs.modelhike.com/#organization"}}]}</script>
+</head>
+<body>
+  <div id="docs-root"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><div class="masthead-inner"><a class="wordmark" href="/" aria-label="ModelHike documentation home"><span class="brand-icon" aria-hidden="true"></span>ModelHike <span class="brand-docs">Docs</span></a><div id="search-island" class="island"><button data-hk="search-00" type="button" class="search-trigger" aria-haspopup="dialog"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><dialog data-hk="search-01" class="search-dialog" aria-labelledby="search-title"><h2 id="search-title" class="sr-only">Search documentation</h2><div class="search-dialog-top"><span class="search-icon search-input-icon" aria-hidden="true"></span><form role="search"><input aria-label="Search query" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" aria-activedescendant="search-result-0" placeholder="Search commands, guides, and syntax…" type="search" role="combobox" value=""></form><button class="search-close" type="button" aria-label="Close search"><kbd>esc</kbd></button></div><div class="search-results"><div class="search-results-head"><span class="search-results-label">Jump to</span><!--$--><!--/--></div><!--$--><!--/--><ul id="search-results" role="listbox" aria-label="Search results"><li data-hk="search-040" id="search-result-0" role="option" aria-selected="true"><a href="/model-lab/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Try the model lab</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-043" id="search-result-1" role="option" aria-selected="false"><a href="/quickstart/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>Quickstart</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-046" id="search-result-2" role="option" aria-selected="false"><a href="/reference/cli/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>CLI commands</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li><li data-hk="search-049" id="search-result-3" role="option" aria-selected="false"><a href="/reference/dsl/" tabindex="-1"><span class="search-result-icon" aria-hidden="true">#</span><span class="search-result-body"><strong>DSL specifications</strong><!--$--><!--/--><!--$--><!--/--></span><span class="search-result-enter" aria-hidden="true">↵</span></a></li></ul></div><div class="search-footer" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span class="search-footer-spacer"></span><span>ModelHike Docs</span></div></dialog></div><a class="github-link" href="https://github.com/modelhike/modelhike-monorepo">GitHub <span aria-hidden="true">↗</span></a></div><nav class="masthead-nav" aria-label="Primary"><a href="/guides/model/">Guides</a><a href="/reference/cli/" aria-current="page">Reference</a><a href="/blueprints/">Blueprints</a><a href="/model-lab/">Model lab</a></nav></header><div class="site-grid"><aside class="desktop-nav"><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav></aside><div class="mobile-navigation"><details class="mobile-nav"><summary>Browse documentation</summary><!--$--><nav aria-label="Documentation"><section class="nav-group" aria-label="Get started"><p>Get started</p><!--$--><ul><li><a href="/concepts/">Core concepts</a></li><li><a href="/guides/model/">Write your first model</a></li><li><a href="/guides/helpdesk-example/">Complete HelpDesk example</a></li><li><a href="/playground/">Open HelpDesk in the playground</a></li><li><a href="/faq/">FAQ</a></li></ul><!--/--></section><section class="nav-group" aria-label="Learn modeling"><p>Learn modeling</p><!--$--><ul><li><a href="/guides/model-behavior/">Add behavior to your model</a></li><li><a href="/guides/verify/">Verify the HelpDesk lifecycle</a></li></ul><!--/--></section><details class="nav-group nav-disclosure"><summary>Guides</summary><!--$--><ul><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guides/generate/">Generate and inspect files</a></li><li><a href="/guides/review-model-changes/">Review model changes</a></li><li><a href="/guides/nestjs/">Run the HelpDesk REST API</a></li><li><a href="/guides/springboot/">Run the HelpDesk GraphQL API</a></li><li><a href="/troubleshooting/">Troubleshooting</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Blueprints</summary><!--$--><ul><li><a href="/blueprints/">Choose a blueprint</a></li><li><a href="/blueprints/catalog/">Blueprint catalog</a></li><li><a href="/blueprints/authoring/">Author a blueprint</a></li></ul><!--/--></details><details class="nav-group nav-group-active nav-disclosure" open><summary>Reference</summary><!--$--><ul><li><a href="/reference/cli/">CLI commands</a></li><li><a href="/reference/dsl/" aria-current="location">DSL specifications</a></li><li><a href="/reference/pipeline/">Pipeline and diagnostics</a></li><li><a href="/reference/model-space/">Model space</a></li><li><a href="/reference/templates/">Scripting and templates</a></li><li><a href="/reference/verification/">Semantics and verification</a></li><li><a href="/reference/engine/">CLI engine API</a></li></ul><!--/--></details><details class="nav-group nav-disclosure"><summary>Package internals</summary><!--$--><ul><li><a href="/reference/architecture/">Core architecture</a></li><li><a href="/reference/blood/">Use ModelHike with Blood</a></li><li><a href="/reference/wasm/">WASM bridge</a></li><li><a href="/reference/cli-blood/">Use the CLI package with Blood</a></li><li><a href="/reference/playground-server/">Playground server and devtester</a></li><li><a href="/reference/blueprint-api/">Blueprint package API</a></li><li><a href="/reference/regex/api/">Regex builder API</a></li><li><a href="/reference/regex/guides/">Regex builder guides</a></li><li><a href="/reference/regex/engines/">Regex engines and dialects</a></li><li><a href="/reference/regex/performance/">Regex performance</a></li></ul><!--/--></details></nav><!--/--></details></div><main id="main" class="doc-content" tabindex="-1"><!--$--><div class="breadcrumb-bar"><p class="breadcrumb"><a href="/">Docs</a><span aria-hidden="true">/</span><!--$--><a href="/reference/dsl/">DSL specifications</a><!--/--><span aria-hidden="true">/</span><span aria-current="page">Hierarchies</span></p></div><!--/--><!--$--><div class="mobile-doc-actions"><div class="doc-actions" role="group" aria-label="Page actions"><!--$--><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/hierarchies/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/hierarchy.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/hierarchies/index.md">Markdown</a></div></div><!--/--><!--$--><details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#the-core-insight">The Core Insight</a></li><li><a href="#self-referential-entity-pattern">Self-Referential Entity Pattern</a></li><li><a href="#the--hierarchy-section">The # Hierarchy Section</a></li><li class="toc-nested"><a href="#anatomy">Anatomy</a></li><li><a href="#example-1-bill-of-materials-manufacturing">Example 1: Bill of Materials (Manufacturing)</a></li><li class="toc-nested"><a href="#what-explode-does-step-by-step">What explode does, step by step</a></li><li class="toc-nested"><a href="#the-generated-dto">The generated DTO</a></li><li><a href="#example-2-organization-chart-hr">Example 2: Organization Chart (HR)</a></li><li class="toc-nested"><a href="#usage-in-flows-and-rules">Usage in flows and rules</a></li><li><a href="#example-3-chart-of-accounts-finance">Example 3: Chart of Accounts (Finance)</a></li><li><a href="#example-4-category-tree-e-commerce">Example 4: Category Tree (E-Commerce)</a></li><li class="toc-nested"><a href="#move-to-as-a-mutation-operation">Move-to as a mutation operation</a></li><li><a href="#example-5-menu-structure-ui">Example 5: Menu Structure (UI)</a></li><li><a href="#operation-reference">Operation Reference</a></li><li><a href="#section-level-directives">Section-Level Directives</a></li><li><a href="#what-the-blueprint-emits">What the Blueprint Emits</a></li><li><a href="#common-patterns-quick-reference">Common Patterns Quick Reference</a></li></ul></nav></details><!--/--><!--$--><article ><h1 id="modelhike-hierarchy-dsl-specification" >ModelHike Hierarchy DSL Specification</h1><p ><strong >Problem:</strong> Every ERP has recursive tree structures: BOM (Bill of Materials), org charts, chart of accounts, category trees, menu structures, folder hierarchies. Traversing them requires recursive queries (CTEs), depth tracking, cycle detection, and aggregate rollups. Currently all imperative.</p><hr /><h2 id="the-core-insight" ><a class="heading-link" href="#the-core-insight"><!--$-->The Core Insight<!--/--><span aria-hidden="true">#</span></a></h2><p >A hierarchy is an entity that references itself. That's it. <code >Employee.reportsTo -> Employee</code>. <code >Category.parent -> Category</code>. <code >BOMItem.parentItem -> BOMItem</code>. The entity already declares the relationship. What's missing is a way to declare what OPERATIONS you want on that tree.</p><p >The hierarchy DSL doesn't introduce a new underline type. Instead, it adds a <code ># Hierarchy</code> attached section to self-referential entities (like <code ># APIs</code>, <code ># Import</code>, <code ># Export</code>). The section declares which tree operations the blueprint should generate.</p><hr /><h2 id="self-referential-entity-pattern" ><a class="heading-link" href="#self-referential-entity-pattern"><!--$-->Self-Referential Entity Pattern<!--/--><span aria-hidden="true">#</span></a></h2><p >Before you can use <code ># Hierarchy</code>, the entity must have a self-referential structure:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Category</span>
+<span class="mh-cmt">========</span>
+<span class="mh-mark">**</span> <span class="mh-key">id</span>       : <span class="mh-type">Id</span>
+<span class="mh-mark">*</span>  <span class="mh-key">name</span>     : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">parent</span>   : <span class="mh-type">Reference@Category</span>?      <span class="mh-cmt">-- points to same type (? = root has no parent)</span>
+<span class="mh-mark">*</span>  <span class="mh-key">children</span> : <span class="mh-type">Category</span>[]               <span class="mh-cmt">-- inverse: all categories where parent == this</span>
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>    : <span class="mh-type">Int</span>                      <span class="mh-cmt">-- auto-computed depth in tree</span>
+<span class="mh-mark">-</span>  <span class="mh-key">path</span>     : <span class="mh-type">String</span>                   <span class="mh-cmt">-- auto-computed: &quot;Electronics &gt; Phones &gt; Smartphones&quot;</span></code></pre></div><p >The <code >Reference@Category?</code> on <code >parent</code> and <code >Category[]</code> on <code >children</code> establish the tree structure. The <code >?</code> on parent means root nodes have <code >nil</code> parent.</p><hr /><h2 id="the--hierarchy-section" ><a class="heading-link" href="#the--hierarchy-section"><!--$-->The <code ># Hierarchy</code> Section<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">Category</span>
+<span class="mh-cmt">========</span>
+<span class="mh-mark">**</span> <span class="mh-key">id</span>       : <span class="mh-type">Id</span>
+<span class="mh-mark">*</span>  <span class="mh-key">name</span>     : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">parent</span>   : <span class="mh-type">Reference@Category</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">children</span> : <span class="mh-type">Category</span>[]
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>    : <span class="mh-type">Int</span>
+<span class="mh-mark">-</span>  <span class="mh-key">path</span>     : <span class="mh-type">String</span>
+
+<span class="mh-cmt"># Hierarchy</span>
+<span class="c-key">@ parent::</span> parent
+<span class="c-key">@ children::</span> children
+<span class="c-key">@ max-depth::</span> <span class="c-num">20</span>
+<span class="c-key">@ cycle-detection::</span> <span class="c-key">true</span>
+
+ancestors:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- All categories from this node up to the root</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">false</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Category</span>[]
+
+descendants:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- All categories below this node at any depth</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> include-self: <span class="c-key">false</span>
+<span class="mh-rule">|</span> max-depth: <span class="c-num">10</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Category</span>[]
+
+path:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Ordered list from root down to this node</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Category</span>[]
+<span class="mh-rule">|</span> as: name                             <span class="mh-cmt">-- returns [&quot;Electronics&quot;, &quot;Phones&quot;, &quot;Smartphones&quot;]</span>
+
+breadcrumb:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Same as path but returns a formatted string</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">String</span>
+<span class="mh-rule">|</span> format: <span class="c-str">&quot;{name}&quot;</span> joined by <span class="c-str">&quot; &gt; &quot;</span>     <span class="mh-cmt">-- &quot;Electronics &gt; Phones &gt; Smartphones&quot;</span>
+
+subtree-count:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Count of all descendants</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> aggregate: count
+<span class="mh-rule">|</span> returns: <span class="mh-type">Int</span>
+
+<span class="mh-cmt">#</span></code></pre></div><h3 id="anatomy" ><a class="heading-link" href="#anatomy"><!--$-->Anatomy<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code># Hierarchy                    -- opens the hierarchy section
+@ parent:: fieldName           -- which field points to the parent
+@ children:: fieldName         -- which field holds the children (inverse)
+@ max-depth:: N                -- safety limit for all operations
+@ cycle-detection:: true       -- guard against circular references
+
+operationName:                 -- named operation (becomes a generated method/endpoint)
+| direction: up | down         -- traverse toward root or toward leaves
+| include-self: true | false   -- include the starting node in results
+| max-depth: N                 -- override max depth for this operation
+| aggregate: count | sum(field) | min(field) | max(field)  -- aggregate instead of returning nodes
+| returns: Type                -- return type
+| as: fieldName                -- project a single field instead of full entities
+| format: &quot;pattern&quot;            -- format the result as a string
+| multiply: fieldName          -- multiply a quantity at each level (BOM explosion)
+| filter: expression           -- filter nodes during traversal
+
+#                              -- closes the hierarchy section</code></pre></div><hr /><h2 id="example-1-bill-of-materials-manufacturing" ><a class="heading-link" href="#example-1-bill-of-materials-manufacturing"><!--$-->Example 1: Bill of Materials (Manufacturing)<!--/--><span aria-hidden="true">#</span></a></h2><p >The classic ERP hierarchy. A product is made of sub-assemblies, which are made of parts. "Exploding" a BOM means recursively walking the tree and multiplying quantities at each level.</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Manufacturing Module ===</span>
+
+<span class="mh-name">BOM Item</span>
+<span class="mh-cmt">========</span>
+<span class="mh-mark">**</span> <span class="mh-key">id</span>          : <span class="mh-type">Id</span>
+<span class="mh-mark">*</span>  <span class="mh-key">partNumber</span>  : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">name</span>        : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">parent</span>      : <span class="mh-type">Reference@BOM</span> <span class="mh-type">Item</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">components</span>  : <span class="mh-type">BOM</span> <span class="mh-type">Item</span>[]
+<span class="mh-mark">*</span>  <span class="mh-key">quantity</span>    : <span class="mh-type">Float</span> = <span class="c-num">1</span>              <span class="mh-cmt">-- how many of this item per parent unit</span>
+<span class="mh-mark">*</span>  <span class="mh-key">unitCost</span>    : <span class="mh-type">Float</span>
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>       : <span class="mh-type">Int</span>
+<span class="mh-mark">-</span>  <span class="mh-key">path</span>        : <span class="mh-type">String</span>
+
+<span class="mh-cmt"># Hierarchy</span>
+<span class="c-key">@ parent::</span> parent
+<span class="c-key">@ children::</span> components
+<span class="c-key">@ max-depth::</span> <span class="c-num">25</span>
+<span class="c-key">@ cycle-detection::</span> <span class="c-key">true</span>
+
+explode:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Recursive expansion with quantity multiplication</span>
+<span class="mh-rule">|</span> <span class="mh-cmt">-- &quot;10 Bicycles&quot; -&gt; &quot;20 Wheel Assemblies&quot; (2 per bike) -&gt; &quot;720 Spokes&quot; (36 per wheel * 20)</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> multiply: quantity                    <span class="mh-cmt">-- multiply quantity at each depth level</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">BOM</span> <span class="mh-type">Explosion</span>[]
+
+rollup-cost:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Sum cost from leaves up to root</span>
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Each node's cost = unitCost * quantity + sum(children costs)</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> aggregate: sum(unitCost * quantity)
+<span class="mh-rule">|</span> returns: <span class="mh-type">Float</span>
+
+where-used:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Given a part, find all assemblies that contain it (reverse explosion)</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">false</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">BOM</span> <span class="mh-type">Item</span>[]
+
+leaf-parts:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- All parts with no children (raw materials / purchased parts)</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> filter: components.count == <span class="c-num">0</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">BOM</span> <span class="mh-type">Item</span>[]
+
+<span class="mh-cmt">#</span></code></pre></div><h3 id="what-explode-does-step-by-step" ><a class="heading-link" href="#what-explode-does-step-by-step"><!--$-->What <code >explode</code> does, step by step<!--/--><span aria-hidden="true">#</span></a></h3><p >Given this BOM tree:</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>Bicycle (qty: 1)
+├── Frame Assembly (qty: 1)
+│   ├── Frame (qty: 1, cost: $45)
+│   ├── Fork (qty: 1, cost: $25)
+│   └── Headset (qty: 1, cost: $12)
+├── Wheel Assembly (qty: 2)
+│   ├── Rim (qty: 1, cost: $18)
+│   ├── Hub (qty: 1, cost: $15)
+│   └── Spokes (qty: 36, cost: $0.50)
+└── Drivetrain (qty: 1)
+    ├── Chain (qty: 1, cost: $12)
+    ├── Crankset (qty: 1, cost: $35)
+    └── Cassette (qty: 1, cost: $28)</code></pre></div><p >Calling <code >explode(bicycleId, requiredQuantity: 10)</code> produces:</p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>BOM Explosion:
+| Level | Part            | Qty/Parent | Total Qty | Unit Cost | Extended Cost |
+|-------|-----------------|------------|-----------|-----------|---------------|
+| 0     | Bicycle         | 1          | 10        |           |               |
+| 1     | Frame Assembly  | 1          | 10        |           |               |
+| 1     | Wheel Assembly  | 2          | 20        |           |               |
+| 1     | Drivetrain      | 1          | 10        |           |               |
+| 2     | Frame           | 1          | 10        | $45.00    | $450.00       |
+| 2     | Fork            | 1          | 10        | $25.00    | $250.00       |
+| 2     | Headset         | 1          | 10        | $12.00    | $120.00       |
+| 2     | Rim             | 1          | 20        | $18.00    | $360.00       |
+| 2     | Hub             | 1          | 20        | $15.00    | $300.00       |
+| 2     | Spokes          | 36         | 720       | $0.50     | $360.00       |
+| 2     | Chain           | 1          | 10        | $12.00    | $120.00       |
+| 2     | Crankset        | 1          | 10        | $35.00    | $350.00       |
+| 2     | Cassette        | 1          | 10        | $28.00    | $280.00       |</code></pre></div><p >Total Qty = parent's Total Qty * this item's quantity. That's the <code >multiply: quantity</code> directive.</p><h3 id="the-generated-dto" ><a class="heading-link" href="#the-generated-dto"><!--$-->The generated DTO<!--/--><span aria-hidden="true">#</span></a></h3><p >The blueprint auto-generates an explosion result type:</p><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-name">BOM Explosion (BOM Item)</span>
+<span class="mh-cmt">/===/</span>
+<span class="mh-mark">.</span> partNumber
+<span class="mh-mark">.</span> name
+<span class="mh-mark">.</span> level                                <span class="mh-cmt">-- depth in tree (auto-computed)</span>
+<span class="mh-mark">.</span> quantityPer                          <span class="mh-cmt">-- quantity relative to immediate parent</span>
+<span class="mh-mark">.</span> totalQuantity                        <span class="mh-cmt">-- quantity * all ancestor multipliers</span>
+<span class="mh-mark">.</span> unitCost
+<span class="mh-mark">.</span> extendedCost                         <span class="mh-cmt">-- totalQuantity * unitCost</span></code></pre></div><hr /><h2 id="example-2-organization-chart-hr" ><a class="heading-link" href="#example-2-organization-chart-hr"><!--$-->Example 2: Organization Chart (HR)<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== HR Module ===</span>
+
+<span class="mh-name">Employee</span>
+<span class="mh-cmt">========</span>
+<span class="mh-mark">**</span> <span class="mh-key">id</span>             : <span class="mh-type">Id</span>
+<span class="mh-mark">*</span>  <span class="mh-key">name</span>           : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">title</span>          : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">department</span>     : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">reportsTo</span>      : <span class="mh-type">Reference@Employee</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">directReports</span>  : <span class="mh-type">Employee</span>[]
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>          : <span class="mh-type">Int</span>
+<span class="mh-mark">-</span>  <span class="mh-key">path</span>           : <span class="mh-type">String</span>
+
+<span class="mh-cmt"># Hierarchy</span>
+<span class="c-key">@ parent::</span> reportsTo
+<span class="c-key">@ children::</span> directReports
+<span class="c-key">@ max-depth::</span> <span class="c-num">15</span>
+
+management-chain:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- From this employee up to the CEO</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Employee</span>[]
+
+team:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- All direct and indirect reports</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> include-self: <span class="c-key">false</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Employee</span>[]
+
+team-size:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Count of all direct and indirect reports</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> aggregate: count
+<span class="mh-rule">|</span> returns: <span class="mh-type">Int</span>
+
+department-heads:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- All descendants who are department heads</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> filter: title == <span class="c-str">&quot;Department Head&quot;</span> || title == <span class="c-str">&quot;VP&quot;</span> || title == <span class="c-str">&quot;Director&quot;</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Employee</span>[]
+
+org-depth:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- How many levels below this person</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> aggregate: max(level)
+<span class="mh-rule">|</span> returns: <span class="mh-type">Int</span>
+
+<span class="mh-cmt">#</span></code></pre></div><h3 id="usage-in-flows-and-rules" ><a class="heading-link" href="#usage-in-flows-and-rules"><!--$-->Usage in flows and rules<!--/--><span aria-hidden="true">#</span></a></h3><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">// In an approval workflow:</span>
+==&gt; <span class="mh-type">Step</span> <span class="c-num">2</span>: <span class="mh-type">Find</span> <span class="mh-type">Approver</span>
+
+decide @<span class="c-str">&quot;Approval Level Rules&quot;</span> with (purchaseOrder) <span class="mh-rule">-&gt;</span> requiredLevel
+
+<span class="mh-cmt">// Use the hierarchy to find the right person</span>
+call employee.management-chain(submitter.id) <span class="mh-rule">-&gt;</span> chain
+assign approver = chain.find(e <span class="mh-rule">-&gt;</span> e.level &lt;= requiredLevel)</code></pre></div><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">// In a rule set:</span>
+<span class="mh-name">Staffing Constraint Rules</span>
+<span class="mh-cmt">?????????????????????????</span>
+<span class="c-key">@ input::</span> employee: <span class="mh-type">Employee</span>, request: <span class="mh-type">PTORequest</span>
+<span class="c-key">@ output::</span> allowed: <span class="mh-type">Boolean</span>, reason: <span class="mh-type">String</span>
+
+<span class="c-key">constraint</span> minimumStaffing
+<span class="mh-rule">|</span> <span class="c-key">when</span>: employee.team-size(employee.id) - countOnPTO(employee.team, request.dates) &lt; employee.department.minStaffing
+<span class="mh-rule">|</span> <span class="c-key">reject</span>: <span class="c-str">&quot;Team would fall below minimum staffing&quot;</span></code></pre></div><p >The hierarchy operations (<code >management-chain</code>, <code >team-size</code>) are available as callable functions anywhere in ModelHike: flows, rules, lifecycle guards, UI init methods.</p><hr /><h2 id="example-3-chart-of-accounts-finance" ><a class="heading-link" href="#example-3-chart-of-accounts-finance"><!--$-->Example 3: Chart of Accounts (Finance)<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Finance Module ===</span>
+
+<span class="mh-name">Account</span>
+<span class="mh-cmt">=======</span>
+<span class="mh-mark">**</span> <span class="mh-key">accountCode</span>    : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">name</span>           : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">accountType</span>    : <span class="mh-type">String</span> &lt;<span class="c-str">&quot;ASSET&quot;</span>, <span class="c-str">&quot;LIABILITY&quot;</span>, <span class="c-str">&quot;EQUITY&quot;</span>, <span class="c-str">&quot;REVENUE&quot;</span>, <span class="c-str">&quot;EXPENSE&quot;</span>&gt;
+<span class="mh-mark">*</span>  <span class="mh-key">parentAccount</span>  : <span class="mh-type">Reference@Account</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">subAccounts</span>    : <span class="mh-type">Account</span>[]
+<span class="mh-mark">*</span>  <span class="mh-key">balance</span>        : <span class="mh-type">Float</span> = <span class="c-num">0</span>
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>          : <span class="mh-type">Int</span>
+<span class="mh-mark">-</span>  <span class="mh-key">path</span>           : <span class="mh-type">String</span>
+
+<span class="mh-cmt"># Hierarchy</span>
+<span class="c-key">@ parent::</span> parentAccount
+<span class="c-key">@ children::</span> subAccounts
+<span class="c-key">@ max-depth::</span> <span class="c-num">10</span>
+
+rollup-balance:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Sum balances from all descendant accounts up to this account</span>
+<span class="mh-rule">|</span> <span class="mh-cmt">-- E.g., &quot;Total Assets&quot; = sum of all asset sub-accounts recursively</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> aggregate: sum(balance)
+<span class="mh-rule">|</span> returns: <span class="mh-type">Float</span>
+
+account-path:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Full account path: &quot;Assets &gt; Current Assets &gt; Cash &gt; Petty Cash&quot;</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">String</span>
+<span class="mh-rule">|</span> format: <span class="c-str">&quot;{name}&quot;</span> joined by <span class="c-str">&quot; &gt; &quot;</span>
+
+leaf-accounts:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Accounts with no children (where transactions are actually posted)</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> filter: subAccounts.count == <span class="c-num">0</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Account</span>[]
+
+trial-balance:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- All leaf accounts with their balances, grouped by accountType</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> filter: subAccounts.count == <span class="c-num">0</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Account</span>[]
+<span class="mh-rule">|</span> group-by: accountType
+
+<span class="mh-cmt">#</span></code></pre></div><hr /><h2 id="example-4-category-tree-e-commerce" ><a class="heading-link" href="#example-4-category-tree-e-commerce"><!--$-->Example 4: Category Tree (E-Commerce)<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Catalog Module ===</span>
+
+<span class="mh-name">Category</span>
+<span class="mh-cmt">========</span>
+<span class="mh-mark">**</span> <span class="mh-key">id</span>          : <span class="mh-type">Id</span>
+<span class="mh-mark">*</span>  <span class="mh-key">name</span>        : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">slug</span>        : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">parent</span>      : <span class="mh-type">Reference@Category</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">children</span>    : <span class="mh-type">Category</span>[]
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>       : <span class="mh-type">Int</span>
+<span class="mh-mark">-</span>  <span class="mh-key">path</span>        : <span class="mh-type">String</span>
+<span class="mh-mark">-</span>  <span class="mh-key">productCount</span> : <span class="mh-type">Int</span>                  <span class="mh-cmt">-- count of products in this category (direct only)</span>
+
+<span class="mh-cmt"># Hierarchy</span>
+<span class="c-key">@ parent::</span> parent
+<span class="c-key">@ children::</span> children
+<span class="c-key">@ max-depth::</span> <span class="c-num">8</span>
+
+breadcrumb:
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">String</span>
+<span class="mh-rule">|</span> format: <span class="c-str">&quot;{name}&quot;</span> joined by <span class="c-str">&quot; &gt; &quot;</span>
+
+deep-product-count:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Products in this category AND all sub-categories</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> aggregate: sum(productCount)
+<span class="mh-rule">|</span> returns: <span class="mh-type">Int</span>
+
+sibling-categories:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Other categories at the same level under the same parent</span>
+<span class="mh-rule">|</span> direction: none
+<span class="mh-rule">|</span> filter: parent == self.parent &amp;&amp; id != self.id
+<span class="mh-rule">|</span> returns: <span class="mh-type">Category</span>[]
+
+root-category:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- The top-level ancestor</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">false</span>
+<span class="mh-rule">|</span> filter: parent == nil
+<span class="mh-rule">|</span> returns: <span class="mh-type">Category</span>
+
+move-to:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Reparent this category under a new parent</span>
+<span class="mh-rule">|</span> <span class="mh-cmt">-- The blueprint validates: no cycles, max-depth not exceeded</span>
+<span class="mh-rule">|</span> action: reassign parent
+<span class="mh-rule">|</span> validate: no-cycle, max-depth
+
+<span class="mh-cmt">#</span></code></pre></div><h3 id="move-to-as-a-mutation-operation" ><a class="heading-link" href="#move-to-as-a-mutation-operation"><!--$-->Move-to as a mutation operation<!--/--><span aria-hidden="true">#</span></a></h3><p >Most hierarchy operations are reads. <code >move-to</code> is a write: it changes the parent. The <code >action: reassign parent</code> directive tells the blueprint to generate a mutation endpoint that:</p><ol ><li >Validates no circular reference would be created</li><li >Validates max-depth won't be exceeded after the move</li><li >Updates the parent reference</li><li >Recomputes <code >level</code> and <code >path</code> for the moved node and all descendants</li><li >Emits a <code >CategoryMoved</code> event</li></ol><hr /><h2 id="example-5-menu-structure-ui" ><a class="heading-link" href="#example-5-menu-structure-ui"><!--$-->Example 5: Menu Structure (UI)<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>ModelHike</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><a class="try-lab-link" href="/model-lab/" data-try-lab="true">Try in lab</a><!--/--></div></div><pre tabindex="0"><code><span class="mh-cmt">=== Navigation Module ===</span>
+
+<span class="mh-name">Menu Item</span>
+<span class="mh-cmt">=========</span>
+<span class="mh-mark">**</span> <span class="mh-key">id</span>          : <span class="mh-type">Id</span>
+<span class="mh-mark">*</span>  <span class="mh-key">label</span>       : <span class="mh-type">String</span>
+<span class="mh-mark">*</span>  <span class="mh-key">icon</span>        : <span class="mh-type">String</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">route</span>       : <span class="mh-type">String</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">parent</span>      : <span class="mh-type">Reference@Menu</span> <span class="mh-type">Item</span>?
+<span class="mh-mark">*</span>  <span class="mh-key">children</span>    : <span class="mh-type">Menu</span> <span class="mh-type">Item</span>[]
+<span class="mh-mark">*</span>  <span class="mh-key">sortOrder</span>   : <span class="mh-type">Int</span> = <span class="c-num">0</span>
+<span class="mh-mark">-</span>  <span class="mh-key">level</span>       : <span class="mh-type">Int</span>
+<span class="mh-mark">-</span>  <span class="mh-key">visible</span>     : <span class="mh-type">Boolean</span> = <span class="c-key">true</span>
+
+<span class="mh-cmt"># Hierarchy</span>
+<span class="c-key">@ parent::</span> parent
+<span class="c-key">@ children::</span> children
+<span class="c-key">@ max-depth::</span> <span class="c-num">5</span>
+
+full-menu:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Complete menu tree from root, ordered by sortOrder at each level</span>
+<span class="mh-rule">|</span> direction: down
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> filter: visible == <span class="c-key">true</span>
+<span class="mh-rule">|</span> order-by: sortOrder asc
+<span class="mh-rule">|</span> returns: <span class="mh-type">Menu</span> <span class="mh-type">Item</span>[]
+
+menu-path:
+<span class="mh-rule">|</span> <span class="mh-cmt">-- Path from root to this item (for active state highlighting)</span>
+<span class="mh-rule">|</span> direction: up
+<span class="mh-rule">|</span> include-self: <span class="c-key">true</span>
+<span class="mh-rule">|</span> returns: <span class="mh-type">Menu</span> <span class="mh-type">Item</span>[]
+
+<span class="mh-cmt">#</span></code></pre></div><hr /><h2 id="operation-reference" ><a class="heading-link" href="#operation-reference"><!--$-->Operation Reference<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Directive</th><th >Values</th><th >Default</th><th >Purpose</th></tr></thead><tbody ><tr ><td ><code >direction</code></td><td ><code >up</code>, <code >down</code>, <code >none</code></td><td >required</td><td >Which way to traverse</td></tr><tr ><td ><code >include-self</code></td><td ><code >true</code>, <code >false</code></td><td ><code >false</code></td><td >Include the starting node</td></tr><tr ><td ><code >max-depth</code></td><td >integer</td><td >Section-level <code >@ max-depth::</code></td><td >Limit recursion depth</td></tr><tr ><td ><code >returns</code></td><td >Type or Type[]</td><td >required</td><td >Return type</td></tr><tr ><td ><code >aggregate</code></td><td ><code >count</code>, <code >sum(field)</code>, <code >min(field)</code>, <code >max(field)</code></td><td >none</td><td >Aggregate instead of returning nodes</td></tr><tr ><td ><code >multiply</code></td><td >fieldName</td><td >none</td><td >Multiply a quantity at each depth (BOM explosion)</td></tr><tr ><td ><code >filter</code></td><td >expression</td><td >none</td><td >Filter nodes during traversal</td></tr><tr ><td ><code >order-by</code></td><td >field asc/desc</td><td >none</td><td >Order results</td></tr><tr ><td ><code >as</code></td><td >fieldName</td><td >none</td><td >Project single field instead of full entity</td></tr><tr ><td ><code >format</code></td><td ><code >"{field}" joined by "sep"</code></td><td >none</td><td >Format as string</td></tr><tr ><td ><code >group-by</code></td><td >fieldName</td><td >none</td><td >Group results by a field</td></tr><tr ><td ><code >action</code></td><td ><code >reassign parent</code></td><td >none</td><td >Mutation operation (move/reparent)</td></tr><tr ><td ><code >validate</code></td><td ><code >no-cycle</code>, <code >max-depth</code></td><td >none</td><td >Validation rules for mutations</td></tr></tbody></table></div><hr /><h2 id="section-level-directives" ><a class="heading-link" href="#section-level-directives"><!--$-->Section-Level Directives<!--/--><span aria-hidden="true">#</span></a></h2><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Directive</th><th >Purpose</th><th >Example</th></tr></thead><tbody ><tr ><td ><code >@ parent::</code></td><td >Field pointing to parent</td><td ><code >@ parent:: reportsTo</code></td></tr><tr ><td ><code >@ children::</code></td><td >Field holding children</td><td ><code >@ children:: directReports</code></td></tr><tr ><td ><code >@ max-depth::</code></td><td >Global safety limit</td><td ><code >@ max-depth:: 20</code></td></tr><tr ><td ><code >@ cycle-detection::</code></td><td >Guard against circular refs</td><td ><code >@ cycle-detection:: true</code></td></tr></tbody></table></div><hr /><h2 id="what-the-blueprint-emits" ><a class="heading-link" href="#what-the-blueprint-emits"><!--$-->What the Blueprint Emits<!--/--><span aria-hidden="true">#</span></a></h2><p >For each declared operation:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead ><tr ><th >Output</th><th >Source</th></tr></thead><tbody ><tr ><td ><strong >Recursive CTE</strong> (SQL)</td><td ><code >direction: up/down</code> generates <code >WITH RECURSIVE</code> queries</td></tr><tr ><td ><strong >API endpoint</strong></td><td >Each named operation becomes <code >GET /entity/{id}/operationName</code></td></tr><tr ><td ><strong >Depth tracking</strong></td><td ><code >level</code> field auto-populated on insert/update</td></tr><tr ><td ><strong >Path computation</strong></td><td ><code >path</code> field auto-populated as materialized path</td></tr><tr ><td ><strong >Cycle detection</strong></td><td >On insert/update, validates no circular reference</td></tr><tr ><td ><strong >Max depth enforcement</strong></td><td >On insert/update, validates tree doesn't exceed limit</td></tr><tr ><td ><strong >Quantity multiplication</strong></td><td ><code >multiply:</code> generates accumulator logic for BOM explosion</td></tr><tr ><td ><strong >Aggregate computation</strong></td><td ><code >aggregate:</code> generates bottom-up or top-down rollup queries</td></tr><tr ><td ><strong >Filter during traversal</strong></td><td ><code >filter:</code> applies WHERE clause at each recursion level</td></tr><tr ><td ><strong >Reparent mutation</strong></td><td ><code >action: reassign parent</code> generates move endpoint with validation</td></tr><tr ><td ><strong >Event emission</strong></td><td >Mutations emit events: <code >NodeMoved</code>, <code >NodeCreated</code>, <code >NodeDeleted</code></td></tr></tbody></table></div><hr /><h2 id="common-patterns-quick-reference" ><a class="heading-link" href="#common-patterns-quick-reference"><!--$-->Common Patterns Quick Reference<!--/--><span aria-hidden="true">#</span></a></h2><p ><strong >"Get all ancestors" (breadcrumb, management chain):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>ancestors:
+| direction: up
+| include-self: false
+| returns: Entity[]</code></pre></div><p ><strong >"Get all descendants" (team, subtree):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>descendants:
+| direction: down
+| include-self: false
+| returns: Entity[]</code></pre></div><p ><strong >"Formatted path string" (breadcrumb display):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>breadcrumb:
+| direction: up
+| include-self: true
+| returns: String
+| format: &quot;{name}&quot; joined by &quot; &gt; &quot;</code></pre></div><p ><strong >"Count descendants" (team size, subtree count):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>count:
+| direction: down
+| aggregate: count
+| returns: Int</code></pre></div><p ><strong >"Sum up from leaves" (cost rollup, balance rollup):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>rollup:
+| direction: down
+| aggregate: sum(fieldName)
+| returns: Float</code></pre></div><p ><strong >"BOM explosion" (recursive quantity multiplication):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>explode:
+| direction: down
+| include-self: true
+| multiply: quantity
+| returns: Explosion[]</code></pre></div><p ><strong >"Find filtered descendants" (department heads, leaf nodes):</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>filtered:
+| direction: down
+| filter: expression
+| returns: Entity[]</code></pre></div><p ><strong >"Reparent / move node":</strong></p><div class="code-block"><div class="code-bar"><span>Code</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code>move:
+| action: reassign parent
+| validate: no-cycle, max-depth</code></pre></div></article><!--/--><!--$--><nav class="lesson-navigation" aria-label="Continue reading"><!--$--><a href="/reference/dsl/agents/" rel="prev"><span><span aria-hidden="true">← </span>Previous</span><strong>Agents</strong></a><!--/--><!--$--><a class="next-lesson" href="/reference/dsl/attached-sections/" rel="next"><span>Next<span aria-hidden="true"> →</span></span><strong>Attached sections</strong></a><!--/--></nav><!--/--></main><!--$--><aside class="contents page-rail" aria-label="Page tools"><!--$--><div class="doc-actions doc-actions-vertical" role="group" aria-label="Page actions"><!--$--><span class="doc-actions-label">Page</span><!--/--><button class="text-action" type="button" data-copy-page="/reference/dsl/hierarchies/index.md">Copy page</button><a href="https://github.com/modelhike/modelhike/blob/main/dsl/hierarchy.dsl.md"><!--$-->View source<!--/--> <span aria-hidden="true">↗</span></a><a href="/reference/dsl/hierarchies/index.md">Markdown</a></div><!--/--><!--$--><nav aria-label="On this page" class="toc"><strong>On this page</strong><!--$--><ul><li><a href="#the-core-insight">The Core Insight</a></li><li><a href="#self-referential-entity-pattern">Self-Referential Entity Pattern</a></li><li><a href="#the--hierarchy-section">The # Hierarchy Section</a></li><li class="toc-nested"><a href="#anatomy">Anatomy</a></li><li><a href="#example-1-bill-of-materials-manufacturing">Example 1: Bill of Materials (Manufacturing)</a></li><li class="toc-nested"><a href="#what-explode-does-step-by-step">What explode does, step by step</a></li><li class="toc-nested"><a href="#the-generated-dto">The generated DTO</a></li><li><a href="#example-2-organization-chart-hr">Example 2: Organization Chart (HR)</a></li><li class="toc-nested"><a href="#usage-in-flows-and-rules">Usage in flows and rules</a></li><li><a href="#example-3-chart-of-accounts-finance">Example 3: Chart of Accounts (Finance)</a></li><li><a href="#example-4-category-tree-e-commerce">Example 4: Category Tree (E-Commerce)</a></li><li class="toc-nested"><a href="#move-to-as-a-mutation-operation">Move-to as a mutation operation</a></li><li><a href="#example-5-menu-structure-ui">Example 5: Menu Structure (UI)</a></li><li><a href="#operation-reference">Operation Reference</a></li><li><a href="#section-level-directives">Section-Level Directives</a></li><li><a href="#what-the-blueprint-emits">What the Blueprint Emits</a></li><li><a href="#common-patterns-quick-reference">Common Patterns Quick Reference</a></li></ul><!--/--></nav><!--/--></aside><!--/--></div></div>
+  <script>window._$HY||(e=>{let t=e=>e&&e.hasAttribute&&(e.hasAttribute("data-hk")?e:t(e.host&&e.host.nodeType?e.host:e.parentNode));["click", "input", "keydown", "change"].forEach((o=>document.addEventListener(o,(o=>{if(!e.events)return;let s=t(o.composedPath&&o.composedPath()[0]||o.target);s&&!e.completed.has(s)&&e.events.push([s,o])}))))})(_$HY={events:[],completed:new WeakSet,r:{},fe(){}});</script><!--xs-->
+    <script type="module" src="/assets/client-7rswe7e0.js"></script>
+</body>
+</html>
