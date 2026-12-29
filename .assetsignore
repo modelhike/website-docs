@@ -1,9 +1,59 @@
-.git
-.gitignore
-.assetsignore
-.DS_Store
-.wrangler
-node_modules
-README.md
-wrangler.jsonc
-wrangler.toml
+# Never publish repository, tooling, or local-development metadata as static assets.
+# Wrangler uses this file because the export repository root is the assets directory.
+
+# Version-control metadata
+/.git
+/.git/
+**/.git
+**/.git/
+**/.git/**
+/.github
+/.github/
+**/.github/**
+/.gitignore
+/.assetsignore
+
+# macOS, editor, and agent/tooling state
+/.DS_Store
+**/.DS_Store
+/.devin
+/.devin/
+**/.devin/**
+/.vscode
+/.vscode/
+**/.vscode/**
+/.claude
+/.claude/
+**/.claude/**
+/.cursor
+/.cursor/
+**/.cursor/**
+/.agents
+/.agents/
+**/.agents/**
+
+# Wrangler, build, package-manager, and local environment state
+/.wrangler
+/.wrangler/
+**/.wrangler/**
+/.build
+/.build/
+/out
+/out/
+/.dev.vars*
+/.env*
+/.npmrc
+/node_modules
+/node_modules/
+**/node_modules/**
+/wrangler.jsonc
+/wrangler.toml
+/package.json
+/package-lock.json
+/bun.lock
+/bun.lockb
+/pnpm-lock.yaml
+/yarn.lock
+
+# Export repository documentation; generated public documentation remains included.
+/README.md
