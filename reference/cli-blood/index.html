@@ -51,6 +51,10 @@
 }</code></pre></div><p ><code >ModelInput.Content(text)</code> accepts in-memory model text directly — no filesystem touchpoints beyond resolution. The full library surface is documented in the <a href="/reference/engine/" >Engine API reference</a>.</p><h2 id="build--verification" ><a class="heading-link" href="#build--verification"><!--$-->Build &amp; verification<!--/--><span aria-hidden="true">#</span></a></h2><div class="code-block"><div class="code-bar"><span>Shell</span><div class="code-actions"><button class="copy-button" type="button" data-copy="code-block">Copy</button><!--$--><!--/--></div></div><pre tabindex="0"><code><span class="c-key">blood</span> check
 <span class="c-key">blood</span> lint modelhike_cli
 BLOOD_NO_VERDICT_CACHE=1 <span class="c-key">blood</span> test
+
+<span class="c-cmt"># refresh the embedded package version from package.blood after a version change</span>
+<span class="c-key">blood</span> run modelhike_cli.versioning.main
+
 <span class="c-key">blood</span> build modelhike_cli.main <span class="c-type">-o</span> bin/modelhike
 
 <span class="c-cmt"># after rebuilding the modelhike_blueprints WASM artifact or editing web assets</span>

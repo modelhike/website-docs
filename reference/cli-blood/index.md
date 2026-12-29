@@ -56,6 +56,10 @@ for file in preview.files {
 blood check
 blood lint modelhike_cli
 BLOOD_NO_VERDICT_CACHE=1 blood test
+
+# refresh the embedded package version from package.blood after a version change
+blood run modelhike_cli.versioning.main
+
 blood build modelhike_cli.main -o bin/modelhike
 
 # after rebuilding the modelhike_blueprints WASM artifact or editing web assets

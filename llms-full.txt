@@ -492,11 +492,11 @@ ModelHike is a deterministic model-driven code-generation toolchain. You describ
 
 ## Do I need Blood to use ModelHike?
 
-For Homebrew installation, Blood **0.0.25** is used to build the CLI; the installed executable does not need Blood at runtime. Source builds also need Blood, Clang 16 or newer, and `just`. See [Quickstart](/quickstart/index.md) for installation and supported platforms.
+For Homebrew installation, Blood is used to build the CLI (the build selects the toolchain pinned by the release); the installed executable does not need Blood at runtime. Source builds also need Blood, Clang 16 or newer, and `just`. See [Quickstart](/quickstart/index.md) for installation and supported platforms.
 
 ## How do I install ModelHike?
 
-The recommended path is Homebrew: install Blood **0.0.25**, then run `brew install modelhike/tap/modelhike`. Follow the [Quickstart](/quickstart/index.md#install-the-cli) for setup details. Windows users can install through Homebrew on Linux inside [WSL](/windows/index.md).
+The recommended path is Homebrew: install Blood, then run `brew install modelhike/tap/modelhike`. Follow the [Quickstart](/quickstart/index.md#install-the-cli) for setup details. Windows users can install through Homebrew on Linux inside [WSL](/windows/index.md).
 
 ## What is a blueprint?
 
@@ -546,11 +546,10 @@ Restart Windows, open Ubuntu, and create your Linux user when prompted. See [Mic
 
 1. Install Homebrew on Linux in your WSL distribution. Follow the [official instructions](https://docs.brew.sh/Homebrew-on-Linux) and install the listed Linux prerequisites.
 
-1. Install Blood **0.0.25** with the [official installer](https://github.com/anomalyco/blood/releases/tag/v0.0.25):
+1. Install Blood with the [official installer](https://github.com/anomalyco/blood):
 
    ```sh
-   curl -fsSLO https://raw.githubusercontent.com/anomalyco/blood/v0.0.25/tools/install/install.sh
-   sh install.sh --version 0.0.25
+   curl -fsSL https://blood-lang.org/install.sh | sh
    export PATH="$HOME/.blood/bin:$PATH"
    blood --version
    ```
@@ -692,16 +691,15 @@ Want to try it before installing? [Open Live Lab](/lab/index.md) to edit HelpDes
 ### Requirements
 
 - [Homebrew](https://brew.sh/). On Windows, use WSL and [install Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux).
-- Blood **0.0.25** is required while Homebrew builds the CLI. The installed `modelhike` executable is self-contained and does not need Blood at runtime.
+- Blood is required while Homebrew builds the CLI (any recent version; the build selects the pinned toolchain). The installed `modelhike` executable is self-contained and does not need Blood at runtime.
 - [Bun 1.5 or later](https://bun.sh/docs/installation) is needed to install and run the generated React frontend.
 
 The formula supports macOS 15 or later on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux. Intel macOS and native Windows are not supported. For Windows, follow the [WSL setup guide](/windows/index.md).
 
-Install Blood 0.0.25 with its official installer:
+Install Blood with its official installer:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/anomalyco/blood/v0.0.25/tools/install/install.sh
-sh install.sh --version 0.0.25
+curl -fsSL https://blood-lang.org/install.sh | sh
 export PATH="$HOME/.blood/bin:$PATH"
 blood --version
 ```
@@ -714,7 +712,7 @@ eval "$(brew shellenv)"
 modelhike --help
 ```
 
-If Blood 0.0.25 is missing, `brew install` stops and prints these installer instructions. If `modelhike` is not found, run `eval "$(brew shellenv)"` in the current shell. Add the relevant `export` and `eval` lines to your shell startup file if you want them in future terminals.
+If Blood is missing, `brew install` stops and prints installer instructions. If `modelhike` is not found, run `eval "$(brew shellenv)"` in the current shell. Add the relevant `export` and `eval` lines to your shell startup file if you want them in future terminals.
 
 ### Get the example model
 
@@ -770,7 +768,7 @@ A successful build writes `dist/index.html` and bundled assets. Open the preview
 
 ## Build from source
 
-Contributors can build the CLI from the monorepo. This path requires Blood **0.0.25**, Clang **16 or newer**, `just` **1.58.0**, Git, and a POSIX shell:
+Contributors can build the CLI from the monorepo. This path requires Blood, Clang **16 or newer**, `just` **1.58.0**, Git, and a POSIX shell. The checkout pins its compiler; Blood downloads the pinned toolchain on first use:
 
 ```sh
 git clone https://github.com/modelhike/modelhike-monorepo.git
@@ -868,7 +866,7 @@ Review both the model change and the files it affects. Repeat the generation wit
 
 ## Run validation and preview in CI
 
-Provision the CI runner with Homebrew and Blood 0.0.25, then install the released CLI with the [quickstart steps](/quickstart/index.md#install-the-cli). The runner needs network access to install ModelHike and download the model. Run these commands as a CI step:
+Provision the CI runner with Homebrew and Blood, then install the released CLI with the [quickstart steps](/quickstart/index.md#install-the-cli). The runner needs network access to install ModelHike and download the model. Run these commands as a CI step:
 
 ```sh
 set -eu
@@ -998,7 +996,7 @@ URL: /troubleshooting/
 
 ## Source build: Blood refuses the workspace toolchain pin
 
-For a source build, run `blood --version` and use **0.0.25** for this checkout. Newer compilers can reject the pin or the dependency lock. A Homebrew-installed `modelhike` binary is self-contained and does not need Blood at runtime. See the [quickstart prerequisites](/quickstart/index.md#install-the-cli).
+For a source build, run `blood --version`; use the toolchain pinned by this checkout (Blood selects it automatically). Overriding the pin with a newer compiler can reject the pin or the dependency lock. A Homebrew-installed `modelhike` binary is self-contained and does not need Blood at runtime. See the [quickstart prerequisites](/quickstart/index.md#install-the-cli).
 
 If a source-build dependency error asks you to fetch packages, run `just workspace pkg fetch` from the monorepo root with the pinned compiler.
 
@@ -1597,6 +1595,7 @@ Argument parsing and help output are generated by Blood's `std.cli` from the typ
 - `--flag=` with an empty value passes an empty string value to the option.
 - `--format` is case-sensitive and accepts only `human` or `json` for every subcommand except `devtester` (which accepts any value and treats only `json` specially); `wasm-playground` has no `--format` option.
 - `-h` / `--help` prints the generated help and exits `0`; `--help-all` includes hidden arguments.
+- `-V` / `--version` prints the package version as plain text (the `version:` value from `package.blood`) on stdout and exits `0`. It is a global early-exit flag and may appear before or after a subcommand.
 - `--` ends option parsing and treats following tokens as positionals.
 
 ### Usage errors
@@ -4821,6 +4820,10 @@ for file in preview.files {
 blood check
 blood lint modelhike_cli
 BLOOD_NO_VERDICT_CACHE=1 blood test
+
+# refresh the embedded package version from package.blood after a version change
+blood run modelhike_cli.versioning.main
+
 blood build modelhike_cli.main -o bin/modelhike
 
 # after rebuilding the modelhike_blueprints WASM artifact or editing web assets
